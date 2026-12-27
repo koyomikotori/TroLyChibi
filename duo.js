@@ -19,22 +19,24 @@ const duo = {
   step() {
     if (this.now) { this.now.step(); return; }
     if (T < this.next) return; const q = this.pair(); if (!q) { this.next = T + 2; return; }
-    this.next = T + rand(22, 50) / Math.max(1, pets.length - 1); const r = playOf(q[0], q[1]); if (r && T > (this.nextPlay || 0) && !world.busy && !cfg.dungYen) { this.nextPlay = T + rand(240, 420); if (startPlay(r)) return; } // mặc đúng bộ thì lâu lâu tự diễn chung if (T > tea.nextAuto && !q[0].perch && !world.busy) { tea.nextAuto = T + rand(900, 1600); this.play('tea', q); return; }
+    this.next = T + rand(22, 50) / Math.max(1, pets.length - 1); const r = playOf(q[0], q[1]); if (r && T > (this.nextPlay || 0) && !world.busy && !cfg.dungYen) { this.nextPlay = T + rand(240, 420); if (startPlay(r)) return; } // mặc đúng bộ thì lâu lâu tự diễn chung
+    if (!world.busy && Math.random() < 0.3) { const l = pets.filter((p) => p.perch === q[0].perch && this.free(p)); if (l.length > 2 && !q[0].perch) { this.play(pick(TRIO), l.slice(0, 3)); return; } } // đủ ba bạn thì chơi cả nhóm
+    if (T > tea.nextAuto && !q[0].perch && !world.busy) { tea.nextAuto = T + rand(900, 1600); this.play('tea', q); return; }
     this.play(pick(['chat', 'chat', 'hifive', 'dance', 'hug', 'tag', 'gift']), q);
   },
   play(name, q) {
-    if (!SCENES[name] || pets.length < 2 || playing()) return false;
+    const n = TRIO.includes(name) ? 3 : 2; if (!SCENES[name] || pets.length < n || playing()) return false;
     if (this.now) this.now.cancel();
     if (!q) { // theo lệnh từ menu: gọi hai bạn bất kỳ không bận, xuống đất rồi chơi
-      const l = pets.filter((p) => !BUSY.includes(p.state)).sort(() => Math.random() - 0.5).slice(0, 2); if (l.length < 2) return false; q = l;
-      if (q[0].perch !== q[1].perch) { for (const p of q) if (p.perch) p.drop(); setTimeout(() => { if (q.every((p) => pets.includes(p) && !BUSY.includes(p.state))) this.play(name, q); }, 1800); return true; }
+      const l = pets.filter((p) => !BUSY.includes(p.state)).sort(() => Math.random() - 0.5).slice(0, n); if (l.length < n) return false; q = l;
+      if (q.some((p) => p.perch !== q[0].perch)) { for (const p of q) if (p.perch) p.drop(); setTimeout(() => { if (q.every((p) => pets.includes(p) && !BUSY.includes(p.state))) this.play(name, q); }, 1800); return true; }
     }
-    const [a, b] = q; a.interrupt(); b.interrupt(); a.chaseEnd = b.chaseEnd = 0;
-    const gen = SCENES[name](a, b); let wait = null, until = 0;
+    q = q.slice(0, n); for (const p of q) { p.interrupt(); p.chaseEnd = 0; }
+    const gen = SCENES[name](...q); let wait = null, until = 0;
     const me = { name, cancel: () => { if (duo.now !== me) return; duo.now = null; try { gen.return(); } catch {} // chạy phần dọn dẹp của màn đang diễn
-        for (const p of [a, b]) { p.script = null; p.goal = null; if (!BUSY.includes(p.state)) p.set('idle', rand(1, 2)); } },
+        for (const p of q) { p.script = null; p.goal = null; if (!BUSY.includes(p.state)) p.set('idle', rand(1, 2)); } },
       step: () => { if (wait && !wait() && T < until) return; const n = gen.next(); if (n.done) { me.cancel(); return; } const v = n.value; if (typeof v === 'number') { wait = () => false; until = T + v; } else { wait = v; until = T + 14; } } };
-    a.script = b.script = me; this.now = me; return true;
+    for (const p of q) p.script = me; this.now = me; return true;
   }
 };
 const face = (a, b) => { a.dir = b.x > a.x ? 1 : -1; b.dir = -a.dir; };

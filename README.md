@@ -6,7 +6,7 @@ Các bạn chibi đi lại, trò chuyện và chơi đùa trên màn hình Windo
 
 ## Có gì
 
-- **Hai nhân vật** Linh Nhi và Lunette, thả thêm được nhân vật tự vẽ.
+- **Ba nhân vật** Linh Nhi, Lunette và Mai, thả thêm được nhân vật tự vẽ.
 - Leo cửa sổ, ngồi xem cùng khi bạn làm việc, che ô lúc trời mưa, nặn người tuyết, nhảy theo nhạc.
 - **6 mini game:** cho ăn, đuổi bắt, hứng sao, lật thẻ, đấu súng nút bần, câu cá.
 - Tủ đồ hơn 100 món, 15 bộ trang phục có tiết mục riêng, 4 vở diễn chung.

@@ -5,7 +5,7 @@ window.createVoice = function () {
   const FORM = { a: [1000, 1650], ă: [950, 1700], â: [700, 1500], e: [720, 2400], ê: [520, 2650], i: [370, 3100], y: [370, 3100], o: [760, 1200], ô: [530, 950], ơ: [620, 1500], u: [400, 900], ư: [430, 1550] };
   const TONE = { '\u0301': [1, 1.1, 1.38], '\u0300': [0.96, 0.86, 0.76], '\u0309': [0.96, 0.76, 1.06], '\u0303': [1.05, 0.86, 1.42], '\u0323': [0.94, 0.82, 0.7] };
   const FLAT = [1.04, 1.06, 1.03];
-  const WHO = { linhnhi: { f0: 345, rate: 1 }, lunette: { f0: 415, rate: 0.9, gain: 0.66 } };
+  const WHO = { linhnhi: { f0: 345, rate: 1 }, lunette: { f0: 415, rate: 0.9, gain: 0.66 }, mai: { f0: 375, rate: 1.1, gain: 0.85 } };
   const MOOD = { ngu: [0.8, 0.62], te: [0.82, 0.68], roi: [1.1, 0.95], nem: [1.25, 1.1], keo: [1.14, 1.12], mua: [1.08, 1], xoa: [1.06, 0.88], nhay: [1.18, 1.1], day: [1.05, 1.15] };
   const NUM = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
   const readNum = (n) => n < 10 ? NUM[n] : n < 20 ? 'mười' + (n % 10 ? ' ' + NUM[n % 10] : '') : n < 100 ? NUM[Math.floor(n / 10)] + ' mươi' + (n % 10 ? ' ' + NUM[n % 10] : '') : String(n).split('').map((d) => NUM[d]).join(' ');

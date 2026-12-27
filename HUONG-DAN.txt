@@ -40,6 +40,8 @@ CHƠI CÙNG
                    (nút Biểu diễn), thói quen mới và trang phục đặc biệt. Xem ở menu -> Sưu tập.
   Bộ trang phục  : mặc đủ bộ (xem ở menu -> Sưu tập) thì NPC có câu nói và tiết mục riêng, lần đầu
                    được 30 sao. Muốn xem lại thì bấm nút Biểu diễn.
+  Chơi cả nhóm   : có từ ba NPC trở lên thì các bạn tự họp mặt, tung còn, làm làn sóng.
+                   Gọi ngay: menu -> NPC -> Cả nhóm.
   Vở diễn chung  : cho hai NPC mặc đúng cặp bộ (xem ở menu -> Sưu tập) thì hai bạn diễn với nhau.
                    Muốn xem lại: menu -> NPC -> Diễn.
   Thời tiết      : thỉnh thoảng có mưa, tuyết, lá rơi, hoa bay quanh NPC khoảng một phút.
@@ -98,7 +100,7 @@ THAY NHÂN VẬT - thả ảnh vào một thư mục con của "nhan-vat"
   Thiếu ảnh nào thì dùng ảnh gần nhất. Nhiều khung: mua1, mua2, mua3...
   THÊM NHÂN VẬT: tạo thư mục con, ví dụ nhan-vat\Ten-nhan-vat\dung.png...
   Mỗi thư mục con hiện thành một mục trong menu -> Nhân vật.
-  Linh Nhi và Lunette có sẵn, không cần ảnh.
+  Linh Nhi, Lunette và Mai có sẵn, không cần ảnh.
   Chỉ có dung.png cũng chạy được. Hỗ trợ png, webp, jpg, gif.
   Tốt nhất là PNG nền trong suốt. Nền một màu (xanh lá, trắng) sẽ được tự xoá.
   Ảnh nên nhìn sang phải. Nếu ảnh nhìn sang trái, bật

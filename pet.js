@@ -1,5 +1,5 @@
 // Một nhân vật: trạng thái, vật lý, lời nói, độ thân thiết
-const EVENTS = ['chao', 'cham', 'keo', 'roi', 'ngu', 'day', 'gio', 'nhac', 'noi', 'nem', 'te', 'xoa', 'nhay', 'mua', 'ngon', 'thich', 'do', 'cay', 'doi', 'hetdoi', 'bat', 'met', 'xem', 'doc', 'xong', 'lencao', 'sapbat', 'duoibatdau', 'duoilao', 'duoithang', 'duoithua', 'hungsao', 'hungxong', 'lenammoi', 'letet', 'letrungthu', 'lehalloween', 'lenoel', 'lesinhnhat', 'lixi', 'chupanh', 'quayve', 'nguben', 'nghenhac', 'nghinhac', 'hetnhac', 'tuisao', 'muaquat', 'phantrang', 'trungda', 'dichoi', 'vemang', 'tangdo', 'macdo', 'latthe', 'thedung', 'thesai', 'thekhen', 'thethang', 'thethua', 'thehoa', 'thanhtuu', 'sungvao', 'sungtrung', 'sungmu', 'sungthua', 'sungthang', 'sungsom', 'moitra', 'uongtra', 'hetda', 'bogiong', 'botethien', 'bothachsanh', 'botam', 'bobut', 'bohangnga', 'bonatra', 'boholy', 'boarthur', 'bosam', 'bophuthuy', 'borung', 'bomedusa', 'bokhando', 'cauvao', 'caudinh', 'causom', 'cautre', 'caudut', 'cauthoat', 'caudc', 'cauloaimoi', 'cauthaytrum', 'cautrum', 'cauhatrum', 'cauhet', 'dan1', 'dan2', 'dan3', 'dan4', 'botaysung', 'vosungmo', 'vosungthua', 'vosungthang', 'vochienmo', 'vochiendap', 'vochiengiua', 'vochienhoa', 'vodanmo', 'vodandap', 'vodanket', 'vobutkhoc', 'vobuthoi', 'vobutdap', 'vobutphep', 'vobutcamon', 'ttmua', 'ttchung', 'tttanh', 'tttuyet', 'ttlanh', 'ttnguoituyet', 'ttla', 'tthoa', 'xinbanh', 'hettra', 'doibam', 'batdauan', 'ketquagioi', 'ketquakha', 'ketquait', 'ketquakhong', 'docbam', 'lencap', 'npcmoi', 'npcchao', 'daptay', 'om', 'dobat', 'batduoc', 'tangqua', 'tangsai', 'hoitham'];
+const EVENTS = ['chao', 'cham', 'keo', 'roi', 'ngu', 'day', 'gio', 'nhac', 'noi', 'nem', 'te', 'xoa', 'nhay', 'mua', 'ngon', 'thich', 'do', 'cay', 'doi', 'hetdoi', 'bat', 'met', 'xem', 'doc', 'xong', 'lencao', 'sapbat', 'duoibatdau', 'duoilao', 'duoithang', 'duoithua', 'hungsao', 'hungxong', 'lenammoi', 'letet', 'letrungthu', 'lehalloween', 'lenoel', 'lesinhnhat', 'lixi', 'chupanh', 'quayve', 'nguben', 'nghenhac', 'nghinhac', 'hetnhac', 'tuisao', 'muaquat', 'phantrang', 'trungda', 'dichoi', 'vemang', 'tangdo', 'macdo', 'latthe', 'thedung', 'thesai', 'thekhen', 'thethang', 'thethua', 'thehoa', 'thanhtuu', 'sungvao', 'sungtrung', 'sungmu', 'sungthua', 'sungthang', 'sungsom', 'moitra', 'uongtra', 'hetda', 'bogiong', 'botethien', 'bothachsanh', 'botam', 'bobut', 'bohangnga', 'bonatra', 'boholy', 'boarthur', 'bosam', 'bophuthuy', 'borung', 'bomedusa', 'bokhando', 'cauvao', 'caudinh', 'causom', 'cautre', 'caudut', 'cauthoat', 'caudc', 'cauloaimoi', 'cauthaytrum', 'cautrum', 'cauhatrum', 'cauhet', 'dan1', 'dan2', 'dan3', 'dan4', 'tungbanh', 'tungcon', 'conhut', 'conthang', 'lansong', 'botaysung', 'vosungmo', 'vosungthua', 'vosungthang', 'vochienmo', 'vochiendap', 'vochiengiua', 'vochienhoa', 'vodanmo', 'vodandap', 'vodanket', 'vobutkhoc', 'vobuthoi', 'vobutdap', 'vobutphep', 'vobutcamon', 'ttmua', 'ttchung', 'tttanh', 'tttuyet', 'ttlanh', 'ttnguoituyet', 'ttla', 'tthoa', 'xinbanh', 'hettra', 'doibam', 'batdauan', 'ketquagioi', 'ketquakha', 'ketquait', 'ketquakhong', 'docbam', 'lencap', 'npcmoi', 'npcchao', 'daptay', 'om', 'dobat', 'batduoc', 'tangqua', 'tangsai', 'hoitham'];
 const MOOD_OF = { thesai: 'te', thethua: 'te', sungvao: 'nhay', sungtrung: 'te', sungmu: 'te', sungthua: 'te', sungthang: 'nhay', sungsom: 'xoa', thethang: 'nhay', thanhtuu: 'nhay', latthe: 'nhay', hungsao: 'nhay', trungda: 'te', macdo: 'xoa', duoibatdau: 'nhay', duoilao: 'nem', duoithang: 'nhay', duoithua: 'te', doibam: 'doi', batdauan: 'nhay', docbam: 'ngu', daptay: 'nhay', om: 'xoa', dobat: 'nhay', batduoc: 'nhay', tangsai: 'te', lencap: 'xoa' }; // sắc giọng líu lo
 const VOICE_FALLBACK = { nem: 'keo', te: 'roi', xoa: 'cham', nhay: 'cham', mua: 'cham', ngon: 'xoa', thich: 'xoa', bat: 'cham', xong: 'cham' };
 const eventOf = (name) => EVENTS.find((e) => new RegExp(`^${e}([-_ ]?\\d.*|[-_ ].*)?$`).test(name)) || 'noi';
@@ -8,6 +8,7 @@ const levelOf = (p) => LEVELS.reduce((k, [, min], i) => (p >= min ? i : k), 0);
 const BUSY = ['drag', 'fly', 'fall', 'jump', 'splat', 'getup', 'crouch', 'hang', 'hunt', 'away', 'card', 'duel', 'cau', 'phantrang']; // không được ngắt giữa chừng
 const CALM = ['idle', 'walk', 'sit', 'kneel', 'ledge', 'stretch', 'dance'];
 // Những lúc nhìn từ bên cạnh thay vì nhìn ra ngoài
+const COOKIE = (z) => `<svg viewBox="-30 -30 60 60" width="${z}" height="${z}" stroke="#33304a" stroke-width="4" stroke-linecap="round" fill="none" style="display:block"><circle r="25" fill="#e0a45a"/><path d="M-15.0 -11.2 Q-7.5 -20.0 3.8 -19.0" stroke="#f7d59c" stroke-width="3"/><g fill="#7a4a2a" stroke="none"><circle cx="-10.0" cy="-5.0" r="4.0"/><circle cx="8.8" cy="-8.8" r="3.5"/><circle cx="11.2" cy="6.2" r="4.0"/><circle cx="-1.2" cy="11.2" r="4.0"/><circle cx="-13.8" cy="10.0" r="2.5"/><circle cx="1.2" cy="0.0" r="3.0"/></g></svg>`;
 const SIDE = ['phantrang', 'walk', 'tea', 'stroll', 'hunt', 'aim', 'talk', 'hifive', 'hug', 'offer', 'sit', 'ledge', 'sleep', 'read', 'tired'];
 
 class Pet {
@@ -97,6 +98,7 @@ class Pet {
   home(x) { // hạ xuống ngay trong màn hình
     this.lost = 0; if (this.state === 'away') this.set('idle'); this.interrupt(); this.trip = null; this.stay = null; this.air = null; this.stone = 0; this.root.style.filter = ''; this.perch = null; this.rot = this.vx = this.vy = 0; this.x = x; this.y = clampTo(this.y, this.H * 1.2, FLOOR() - this.H * 0.6); this.floatDown('happy');
   }
+  hop(k) { this.vy = -Math.sqrt(2 * G * this.H * k); this.vx = 0; this.set('jump'); } // nhảy tại chỗ trong một màn diễn
   drop() { this.perch = null; this.vx = 0; this.vy = 0; this.bounced = false; this.interrupt(); this.set('fall'); }
   /* ---- Đi dạo nhặt quà ---- */
   stroll() { this.interrupt(); this.trip = { side: this.x < innerWidth / 2 ? -1 : 1, out: true }; this.dir = this.trip.side; this.nextTrip = T + rand(900, 1500) * (this.level >= 2 ? 0.6 : 1); this.set('stroll'); this.say('dichoi'); }
@@ -151,7 +153,7 @@ class Pet {
   }
   show() { // tiết mục riêng, mở ở bậc Bạn bè
     if (this.art.isImage) return false; if (this.suit) return this.perform(this.suit.id);
-    if (this.level < 2) return false; if (this.id === 'linhnhi') { this.set('muaquat', 12); this.say('muaquat'); return true; } if (this.id !== 'lunette') return false;
+    if (this.level < 2) return false; if (this.id === 'linhnhi') { this.set('muaquat', 12); this.say('muaquat'); return true; } if (this.id === 'mai') { this.set('tungbanh', 5.4); this.boDone = 0; this.say('tungbanh'); return true; } if (this.id !== 'lunette') return false;
     this.fly({}); this.say('phantrang'); return true;
   }
   fly(o) { // các tiết mục bay: Phấn trăng, cưỡi chổi, Hằng Nga, phong hoả luân
@@ -162,6 +164,11 @@ class Pet {
     if (id === 'phuthuy') this.fly({ pose: 'cuoichoi', wide: true, lift: 0.95, sp: 0.95, dur: 11 }); else if (id === 'hangnga') this.fly({ lift: 1.15, wob: 0.08, sp: 0.6, fx: 'petal', dur: 11 }); else if (id === 'natra') this.fly({ wide: true, lift: 0.14, wob: 0.03, sp: 1.9, fx: 'fire', dur: 8.5 });
     else { this.set('bo', { tethien: 7.2, giong: 6, thachsanh: 11, rung: 7.2, medusa: 6, holy: 9, arthur: 5, sam: 4.5, taysung: 8.6 }[id] || 5); if (id === 'taysung') this.art.gun(`<g transform="scale(1.15)">${gunOf(this)}</g>`); if (id === 'rung' || id === 'taysung') { const a = this.x, b = innerWidth - this.x; this.dir = b > a ? 1 : -1; } }
     return true;
+  }
+  stepCookie() { // tung bánh lên cao rồi há miệng đớp
+    const u = T - this.since, H = this.H, z = H * 0.2, m = this.mouth(); if (this.boDone < 1 && u > 1) { this.boDone = 1; const x0 = this.x + this.dir * H * 0.2, y0 = this.y - H * 0.42, x1 = m.x, y1 = m.y, P = []; for (let i = 0; i <= 14; i++) { const k = i / 14; P.push({ transform: `translate(${x0 + (x1 - x0) * k}px, ${y0 + (y1 - y0) * k - Math.sin(Math.PI * k) * H * 0.95}px) translate(-50%, -50%) rotate(${k * 760}deg)` }); }
+      flyEl(COOKIE(z), 'left:0;top:0', P, 1500); gunSound('nem'); }
+    if (this.boDone < 2 && u > 2.5) { this.boDone = 2; emit('crumb', 7, m.x, m.y, 10); emit('star', 6, this.x, this.y - H * 0.75, H * 0.4); gunSound('hit'); }
   }
   stepSuit(dt) { // hiệu ứng đi kèm
     const u = T - this.since, a = this.boAct, H = this.H, up = this.y - this.ph * 0.6, once = (k, at) => u > at && this.boDone < k && (this.boDone = k, true);
@@ -279,6 +286,7 @@ class Pet {
     if (this.shiny === undefined || this.shinyFor !== this.worn) { this.shinyFor = this.worn; this.shiny = Object.values(this.worn || {}).some((k) => ITEMS.WEAR[k] && ITEMS.WEAR[k].glow); }
     if (this.shiny && this.every('shine', dt, 1.1)) emit('moon', 1, this.x, this.y - this.H * 0.45, this.H * 0.38); // món huyền thoại thì lấp lánh
     if (st === 'nhac') { if (!juke.playing) { this.set('happy', 2.2); return; } if (juke.bar !== this.bar) { this.bar = juke.bar; if (this.bar % 2 === 0) this.style = juke.move(this.style); } if (T > this.until) this.dancedAt = T; }
+    if (st === 'tungbanh') this.stepCookie();
     if (st === 'bo') { this.stepSuit(dt); if (this.kick) this.kick = approach(this.kick, 0, 7, dt); }
     if (st === 'muaquat' && this.every('petal', dt, 0.13)) emit('petal', 1, this.x, this.y - this.ph * 0.75, this.H * 0.55);
     if (st === 'dance' && this.every('n', dt, 0.45)) emit('note', 1, this.x, this.y - this.ph * 0.9, this.H * 0.4);

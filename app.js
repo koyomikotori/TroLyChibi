@@ -99,7 +99,7 @@ let stepAll = () => {};
   ITEMS.nap(await chibi.fits()); const data = await chibi.load(); cfg = data.cfg; fest.done = data.le || {}; texts = data.texts; food.best = data.best || 0; cau.so = data.ca || {}; cau.best = data.trum || 0; if (data.tally) Object.assign(tag.tally, data.tally); Object.assign(world, data.world || {});
   sounds = data.sounds.map((s) => ({ ...s, event: eventOf(s.name) }));
   const born = async (c) => {
-    const art = c.id === 'lunette' ? createLunette() : c.id === 'linhnhi' || !c.images.length ? createLinhNhi() : await createImageArt(c.images) || createLinhNhi();
+    const art = c.id === 'lunette' ? createLunette() : c.id === 'mai' ? createMai() : c.id === 'linhnhi' || !c.images.length ? createLinhNhi() : await createImageArt(c.images) || createLinhNhi();
     const p = new Pet(c.id, c.label, art); p.pts = c.pts || 0; p.dress(c.wear || {}); return p;
   };
   for (const [i, c] of data.chars.entries()) { const p = await born(c); p.x = innerWidth * (0.74 - i * 0.17); p.y = innerHeight * 0.55 - i * 90; pets.push(p); }

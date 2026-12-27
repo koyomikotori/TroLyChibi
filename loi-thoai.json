@@ -243,6 +243,62 @@
   "dan4": ["Vậy là quen nhau rồi! Chơi vui nha!"],
   "lunette:dan4": ["Xong rồi. Từ giờ nhờ bạn chăm mình đó."],
 
+  "tungbanh": ["Coi em nè! Hấp!"],
+
+  "#3q": "===== LỜI RIÊNG CỦA MAI: không có dòng nào thì Mai dùng lời chung =====",
+  "mai:tungcon": ["Huấn luyện bắt còn, bắt đầu!"],
+  "mai:conhut": ["Á! Đội trưởng trúng đạn!"],
+  "mai:lansong": ["Cả đội, làn sóng! Nhảy!"],
+  "mai:cham": ["Có mặt! Chúa Công gọi em hả?", "Hehe, em đang rảnh nè!", "Chọc em hoài là em đòi bánh quy đó nha!"],
+  "mai:chao": ["Mai có mặt! Hôm nay mình đi đâu đây?", "Chào Chúa Công! Em mới chạy tuần một vòng xong!"],
+  "mai:xoa": ["Hì hì, thích quá đi!", "Coi chừng rớt cái kẹp tóc của em nha!"],
+  "mai:doc": ["Để em ghi vô sổ đã...", "Sổ tuần tra hôm nay viết gì đây ta?"],
+  "mai:noi": ["Hông biết ai để quên bánh quy hông ta?", "Khu này yên ổn, hông có gì lạ hết!", "Áo choàng này ngầu ghê hông?"],
+  "mai:sapbat": ["Đứng lại! Em bắt được cho coi!", "Mục tiêu trước mặt, chạy thôi!"],
+  "mai:duoibatdau": ["Cho chạy trước ba giây đó, lẹ lên!"],
+  "mai:duoithang": ["Bắt được rồi nha! Hehe!"],
+  "mai:duoithua": ["Chạy lẹ dữ vậy... em hết hơi rồi!"],
+  "mai:dichoi": ["Em đi tuần một vòng, về liền!", "Đi mua bánh quy chút nha!"],
+  "mai:vemang": ["Đi tuần nhặt được cái này nè!", "Quà cho Chúa Công nè, hông phải bánh em ăn dở đâu!"],
+  "mai:macdo": ["{mon} hả? Ngầu quá đi!", "Đồ mới! Để em soi gương cái đã!"],
+  "mai:latthe": ["Em nhớ dai lắm đó, coi chừng nha!"],
+  "mai:thethang": ["Thắng rồi! Thưởng bánh quy đi!"],
+  "mai:thethua": ["Ủa, rõ ràng em nhớ lá đó mà..."],
+  "mai:nhiemvu": ["Báo cáo! Hôm nay có ba nhiệm vụ!", "Ba việc hôm nay, làm lẹ còn đi ăn bánh!"],
+  "mai:xonghet": ["Hoàn thành hết rồi! Tụi mình đỉnh ghê!"],
+  "mai:sungvao": ["Rút súng đi, em hông nhường đâu!"],
+  "mai:sungmu": ["Á, mũ của em!"],
+  "mai:sungthua": ["Trúng rồi trúng rồi! Em chịu thua!"],
+  "mai:sungthang": ["Đoàng! Em nhanh hơn rồi!"],
+  "mai:chupanh": ["Để em tạo dáng ngầu cái đã!", "Nhớ chụp luôn cái áo choàng nha!"],
+  "mai:quayve": ["Chúa Công về rồi! Ở đây yên ổn hết!"],
+  "mai:nguben": ["Em canh ở đây cho... khò..."],
+  "mai:nghenhac": ["Bài này cuốn ghê, nhảy thôi!"],
+  "mai:tungbanh": ["Coi em nè! Hấp!", "Bánh quy bay nè, đớp!"],
+  "mai:uongtra": ["Trà có bánh quy chấm là số một!"],
+  "mai:xinbanh": ["Báo cáo, trên bàn thiếu bánh quy!"],
+  "mai:hetda": ["Ủa, em vừa đứng nghiêm hay bị gì vậy?"],
+  "mai:bosam": ["Sét ơi, nghe lệnh đội trưởng Mai!"],
+  "mai:boarthur": ["Từ giờ em là hiệp sĩ của Chúa Công!"],
+  "mai:botaysung": ["Trong thị trấn này, em là luật!"],
+  "mai:vosungmo": ["Ba bước thôi nha, hông ăn gian!"],
+  "mai:vosungthang": ["Phù! Thổi khói vầy mới ngầu!"],
+  "mai:vosungthua": ["Á! Tại em đang nghĩ tới bánh quy!"],
+  "mai:vobutkhoc": ["Hu hu... bánh quy rớt xuống đất rồi..."],
+  "mai:vobutdap": ["Dạ... con lỡ ăn hết phần tối rồi..."],
+  "mai:ttmua": ["Mưa! Mau cứu bánh quy!", "Ướt áo choàng của em rồi!"],
+  "mai:tttuyet": ["Tuyết kìa! Ném tuyết hông?"],
+  "mai:ttlanh": ["Lạnh quá... kéo áo choàng lên..."],
+  "mai:ttnguoituyet": ["Lính gác tuyết của em đó!"],
+  "mai:cauvao": ["Nhiệm vụ hôm nay: bắt cá bự!"],
+  "mai:caudinh": ["Dính rồi! Kéo kéo kéo!"],
+  "mai:cauthaytrum": ["Báo động! Bóng đen khổng lồ!"],
+  "mai:cauhatrum": ["Tóm được {ca} rồi! Ghi công em nha!"],
+  "mai:dan1": ["Chào Chúa Công! Em là Mai. Bấm vào em thử đi!"],
+  "mai:dan2": ["Hehe! Giờ nhấc em lên cao thiệt cao nha!"],
+  "mai:dan3": ["Đã quá! Còn nhiều trò lắm, coi trong menu nha!"],
+  "mai:dan4": ["Xong nhiệm vụ làm quen! Chơi vui nha!"],
+
   "#4": "===== CÙNG TẬP TRUNG: {phut} = số phút =====",
   "doc": ["Suỵt, cùng tập trung nào.", "Em đọc, Chúa Công làm việc nha."],
   "docbam": ["Suỵt... còn {phut} phút nữa thôi."],
@@ -295,6 +351,45 @@
     ["a: Trà hôm nay vừa miệng không?", "b: Vừa lắm, rót thêm nha!"],
     ["a: Ngồi uống trà thế này thích ghê.", "b: Ừ, chẳng muốn đứng dậy luôn."]
   ],
+
+  "trochuyen:linhnhi+mai": [
+    ["mai: Linh Nhi ơi, còn bánh bao hông?", "linhnhi: Bạn vừa ăn ba cái rồi mà!", "mai: Đi tuần tốn sức lắm á!", "linhnhi: Vậy... chia bạn nửa cái nha."],
+    ["linhnhi: Áo choàng của Mai ngầu ghê!", "mai: Mặc vô là chạy nhanh gấp đôi đó!", "linhnhi: Thiệt hả?", "mai: Ừm... chắc vậy!"],
+    ["mai: Báo cáo, khu này an toàn!", "linhnhi: Bạn báo cáo cho ai vậy?", "mai: Cho Chúa Công chứ ai!"]
+  ],
+  "trochuyen:lunette+mai": [
+    ["mai: Lunette bay được thiệt hả? Chở mình với!", "lunette: Mình đâu phải xe.", "mai: Một vòng thôi, trả bằng bánh quy!", "lunette: ...Hai cái."],
+    ["lunette: Cọng tóc trên đầu bạn cứ ngoe nguẩy kìa.", "mai: Nó báo tin có gì vui đó!", "lunette: Vậy sao nó chỉ vào bánh mật ong của mình?"],
+    ["mai: Đêm qua mình thấy cái gì phát sáng trên nóc cửa sổ!", "lunette: Là mình đang ngắm trăng.", "mai: Hú hồn, xém nữa mình bắt rồi!"]
+  ],
+  "trochuyentra:linhnhi+mai": [
+    ["mai: Bánh quy chấm trà nè, thử đi!", "linhnhi: Ủa ngon thiệt!", "mai: Bí kíp của đội tuần tra đó!"],
+    ["linhnhi: Uống từ từ thôi Mai ơi.", "mai: Nóng nóng nóng!", "linhnhi: Mới nói xong..."]
+  ],
+  "trochuyentra:lunette+mai": [
+    ["lunette: Uống trà thì phải yên tĩnh.", "mai: Rộp rộp rộp...", "lunette: ...Bạn ăn bánh to tiếng quá đó."],
+    ["mai: Trà này có mùi trăng hông?", "lunette: Trăng đâu có mùi.", "mai: Mình tưởng bạn ngửi được chớ!"]
+  ],
+  "trochuyenba:linhnhi+lunette+mai": [
+    ["mai: Tập hợp! Hôm nay mình làm gì?", "linhnhi: Đi hái hoa nha?", "lunette: Ngắm trăng.", "mai: Vậy hái hoa xong ngắm trăng, có bánh quy!", "all: Chốt!"],
+    ["linhnhi: Ai ăn mất cái bánh bao của mình rồi?", "lunette: Nhìn mép của Mai kìa.", "mai: Đ-đây là bằng chứng giả!", "linhnhi: Mai ơi là Mai..."],
+    ["lunette: Mình đẹp nhất nhóm, khỏi bàn.", "mai: Còn mình ngầu nhất!", "linhnhi: Vậy mình là gì?", "lunette: Người giữ bánh.", "mai: Chức đó to nhất rồi đó!"],
+    ["mai: Chúa Công đang làm việc, nói nhỏ thôi!", "linhnhi: Bạn là người nói to nhất đó.", "lunette: Suỵt.", "mai: Suỵt..."],
+    ["linhnhi: Tối nay ai canh cho Chúa Công ngủ?", "mai: Em! Em canh cho!", "lunette: Hôm qua bạn ngủ trước cả Chúa Công mà."]
+  ],
+  "trochuyenba:chung": [
+    ["a: Đủ ba đứa rồi, chơi gì đây?", "b: Đuổi bắt đi!", "c: Mới ăn no mà...", "a: Vậy ngồi nói xấu con chuột!"],
+    ["a: Ai cao nhất ở đây ta?", "b: Tính cả tóc thì là mình!", "c: Tính vậy ai chơi lại."]
+  ],
+
+  "tungcon": ["Tung còn nha! Ai chụp hụt là thua đó!", "Chuyền nè, chụp cho chắc vô!"],
+  "conhut": ["Ui da, trúng đầu rồi!", "Á! Chụp hụt mất tiêu!"],
+  "conthang": ["Haha, {ten} thua rồi nha!", "{ten} ơi, có sao hông đó?"],
+  "lansong": ["Làm làn sóng nha! Một, hai, ba!", "Nhảy theo thứ tự nè!"],
+  "lunette:tungcon": ["Tung thì tung, đừng có nhắm vào cánh mình.", "Chụp cho đẹp vào đó."],
+  "lunette:conhut": ["Ai ném vậy hả!", "Tại... gió thổi!"],
+  "lunette:conthang": ["{ten} thua. Mình biết trước rồi.", "Hứ, chậm quá {ten} ơi."],
+  "lunette:lansong": ["Nhảy đúng nhịp giùm mình.", "Từng người một, theo mình."],
 
   "#8": "===== LỜI RIÊNG TỪNG NPC: viết  tên-npc:tình-huống  (thay cho lời chung ở trên) =====",
   "linhnhi:doc": ["Phụng thiên thừa vận... cùng tập trung nào.", "Để em đọc chiếu chỉ, Chúa Công làm việc nha."],

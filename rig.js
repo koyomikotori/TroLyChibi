@@ -289,6 +289,12 @@ window.createRig = function (design) {
       } else { const k = Math.min(1, u / 0.4); view.spin = -6 + s * 5; g.aL = -78 * k; g.eL = 6; g.aR = 30; g.eR = 60; g.head = s * 5; g.hip = HIP + 6 + s; eyes = 'eHappy'; mouth = 'open'; } // mời quả thị, mời táo
     } else if (state === 'cuoichoi') { // ngồi trên chổi
       const s = sin(t * 3); sideOn = true; view.spin = 74 + s * 3; g.hip = HIP; g.lean = 12 + s * 2; g.aL = 34; g.eL = 14; g.aR = 40; g.eR = 14; g.lx = 24; g.ly = -22; g.la = 26; g.rx = 14; g.ry = -20; g.ra = 30; g.head = -8 + s * 2; g.wing = 0.8 + 0.15 * sin(t * 20); mouth = 'open'; eyes = 'eHappy';
+    } else if (state === 'tungbanh') { // tung bánh quy lên rồi đớp
+      const s = sin(t * 5); g.hip = HIP + 3 + Math.abs(s); g.lx = 8; g.rx = -9; g.aR = -40; g.eR = -70;
+      if (u < 1) { const k = Math.min(1, u / 0.85); g.aL = 60 - k * 40; g.eL = 60 + k * 20; g.hip += k * 9; g.lookY = 0.6; mouth = 'cat'; }
+      else if (u < 2.5) { g.aL = 150; g.eL = 10; g.lookY = -1; g.head = -5; g.lean = -3; g.hip = HIP + 1; mouth = 'open'; eyes = 'eOpen'; rate = 26; }
+      else if (u < 3.9) { mouth = sin(t * 17) > 0 ? 'small' : 'cat'; eyes = 'eHappy'; g.aL = 40; g.eL = 106; g.aR = -40; g.eR = -106; g.head = s * 3; }
+      else { mouth = 'open'; eyes = 'eStar'; g.aL = 150 + s * 12; g.eL = 16; g.aR = -40; g.eR = -76; g.head = s * 5; }
     } else if (state === 'nhac') { // nhảy theo nhạc: c.gr = { ph: nhịp, en: độ sôi động }, mỗi nhịp đổi bên một lần
       const q = c.gr || { ph: t * 2, en: 0.4 }, b = q.ph * Math.PI, s = sin(b), hop = Math.abs(cos(b)), e = 0.55 + 0.6 * q.en, st = c.style || 0; rate = 24;
       g.hip = HIP + 7 - hop * 6 * e; g.lean = s * 6 * e; g.head = -s * 11 * e; g.sway = -s * 5; g.hem = -s * 9 * e; g.ant = s * 16; g.wing = 0.88 + 0.14 * hop; g.lx = -7; g.rx = 7; eyes = q.en > 0.45 ? 'eHappy' : 'eOpen'; mouth = q.en > 0.6 ? 'open' : 'cat';

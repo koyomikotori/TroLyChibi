@@ -17,7 +17,8 @@ const FOODS = {
 };
 const TASTE = {
   linhnhi: { love: ['keoholo', 'banhbao'], like: ['dao', 'trungthu', 'tra'], ok: ['dau', 'matong', 'banhtrang'], bad: ['khoqua', 'thuoc', 'hanh', 'vo'] },
-  lunette: { love: ['matong', 'banhtrang'], like: ['dau', 'tra', 'dao'], ok: ['banhbao', 'keoholo', 'trungthu'], bad: ['khoqua', 'thuoc', 'hanh', 'vo'] }
+  lunette: { love: ['matong', 'banhtrang'], like: ['dau', 'tra', 'dao'], ok: ['banhbao', 'keoholo', 'trungthu'], bad: ['khoqua', 'thuoc', 'hanh', 'vo'] },
+  mai: { love: ['trungthu', 'dau'], like: ['banhbao', 'banhtrang', 'keoholo'], ok: ['dao', 'tra', 'matong'], bad: ['khoqua', 'thuoc', 'hanh', 'vo'] }
 };
 const GOOD = ['banhbao', 'keoholo', 'dao', 'trungthu', 'tra', 'matong', 'banhtrang', 'dau'], BAD = ['ot', 'ot', 'khoqua', 'thuoc', 'hanh', 'vo'];
 function foodEl(id, size) {

@@ -1,6 +1,6 @@
 // Thời tiết: thỉnh thoảng một đám mây nhỏ ghé qua đầu NPC và đổ mưa, rơi tuyết, hoặc gió đưa lá, cánh hoa. Chỉ ở một vùng, không phủ màn hình.
 const TROI = { mua: { n: 130, dur: 62 }, tuyet: { n: 62, dur: 66 }, la: { n: 20, dur: 46 }, hoa: { n: 30, dur: 46 } };
-const UMB = { linhnhi: ['#d8433f', '#f6d9a0', '#a82e35'], lunette: ['#3f5596', '#f4e3a4', '#2d3e74'] };
+const UMB = { linhnhi: ['#d8433f', '#f6d9a0', '#a82e35'], lunette: ['#3f5596', '#f4e3a4', '#2d3e74'], mai: ['#47404b', '#e2a83e', '#8f2f38'] };
 const sky = {
   on: '', next: 500, el: null, bits: [], done: new Map(),
   pickKind() { const m = new Date().getMonth(); return pick(m >= 10 || m < 1 ? ['tuyet', 'tuyet', 'mua', 'la'] : m < 4 ? ['hoa', 'hoa', 'mua', 'la'] : m < 8 ? ['mua', 'mua', 'mua', 'la'] : ['la', 'la', 'mua', 'mua']); },

@@ -65,7 +65,7 @@ Nên dùng nhân vật do bạn tự nghĩ ra. Nhân vật trong game hay phim c
 - **Giọng:** thả mp3 vào `giong-noi`. Cách đặt tên xem trong `HUONG-DAN.txt`.
 - Xong thì bấm **Nạp lại**.
 
-Nhân vật bằng ảnh chơi được mini game, đi dạo, trò chuyện, chụp ảnh, nhưng **chưa mặc được trang phục**. Trang phục chỉ dành cho Linh Nhi và Lunette.
+Nhân vật bằng ảnh chơi được mini game, đi dạo, trò chuyện, chụp ảnh, nhưng **chưa mặc được trang phục**. Trang phục chỉ dành cho Linh Nhi, Lunette và Mai.
 
 ---
 
