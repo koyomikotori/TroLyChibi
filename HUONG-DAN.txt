@@ -1,0 +1,132 @@
+TRỢ LÝ CHIBI - HƯỚNG DẪN
+
+CHẠY
+  Giải nén cả thư mục ra (ví dụ D:\TroLyChibi), rồi mở TroLyChibi.exe.
+  Không chạy trực tiếp trong file zip. Không đặt trong Program Files.
+
+ĐIỀU KHIỂN
+  Bấm chuột trái : nhân vật phản ứng và nói
+  Bấm đúp        : nhảy lên
+  Giữ và kéo     : nhấc lên, đung đưa theo tay
+  Thả nhẹ        : rơi xuống; thả từ cao thì té
+  Vung rồi thả   : ném đi, đập tường nảy lại, té choáng
+  Xoa đầu        : đưa chuột qua lại trên đầu, không cần bấm
+  Chuột phải     : mở menu (kích thước, tốc độ, âm lượng, thoát...)
+  Menu cũng có ở biểu tượng dưới khay hệ thống, cạnh đồng hồ.
+
+GIỌNG NÓI - menu -> Cài đặt
+  Kiểu Nhật: líu lo nhịp đều, tự tạo từ câu chữ, không cần file
+  Kiểu Việt: líu lo lên xuống theo dấu thanh
+  mp3      : phát file trong thư mục "giong-noi"
+  Tắt      : chỉ hiện chữ
+
+CHƠI CÙNG
+  Chơi cho ăn    : 45 giây, món ăn bay vào từ bốn phía. Kéo hoặc ném món ngon vào miệng.
+                   Mỗi NPC thích món khác nhau; tránh ớt, khổ qua, thuốc bắc, hành, vớ cũ.
+  Đuổi bắt       : mini game. Đếm ngược 3 giây rồi NPC đuổi con trỏ khắp màn hình.
+                   Né được 30 giây thì bạn thắng, bị chạm là NPC thắng; bên nào thắng
+                   cũng được điểm thân thiết. Thấy dấu ! là NPC sắp lao nhanh.
+  Hứng sao       : mini game 40 giây. Rê chuột, NPC chạy theo và đội giỏ hứng sao.
+                   Né thiên thạch. Sao dùng để đổi phụ kiện.
+  Lật thẻ        : đấu trí nhớ với NPC, 3 mức Dễ, Trung Bình, Khó. Lật trúng được đi tiếp.
+  Đấu súng       : mini game leo hạng 8 trận. Giữ chuột trên bao súng ở góc trái, nghe "Rút!" thì
+                   kéo lên bắn. Ai trúng trước thắng luôn: bạn trúng thì lên hạng, NPC trúng thì dừng.
+                   Hết đạn thì đưa chuột về bao súng để nạp. Cứ 2 trận có một màn bắn chai.
+  Việc hằng ngày : menu -> Chơi. Mỗi ngày 3 việc nhỏ, mỗi việc 5 sao, xong hết thêm 15 sao.
+                   Bấm vào dòng để làm ngay. Việc mới có lúc 4 giờ sáng, bỏ lỡ không bị phạt.
+  Nút hành động  : bấm Ngồi, Ngủ... là NPC giữ nguyên như vậy cho tới khi bạn bấm vào, xoa đầu, kéo NPC
+                   hoặc ra lệnh khác. Động tác ngắn (nhảy, múa, vẫy tay) thì làm xong sẽ đứng yên tại chỗ.
+  Quà thân thiết : mỗi NPC có 4 bậc quà ở mốc 40, 120, 280 và 600 trái tim: đồ riêng, tiết mục riêng
+                   (nút Biểu diễn), thói quen mới và trang phục đặc biệt. Xem ở menu -> Sưu tập.
+  Bộ trang phục  : mặc đủ bộ (xem ở menu -> Sưu tập) thì NPC có câu nói và tiết mục riêng, lần đầu
+                   được 30 sao. Muốn xem lại thì bấm nút Biểu diễn.
+  Vở diễn chung  : cho hai NPC mặc đúng cặp bộ (xem ở menu -> Sưu tập) thì hai bạn diễn với nhau.
+                   Muốn xem lại: menu -> NPC -> Diễn.
+  Thời tiết      : thỉnh thoảng có mưa, tuyết, lá rơi, hoa bay quanh NPC khoảng một phút.
+                   Gọi thử hoặc tắt hẳn: menu -> Cài đặt.
+  Hộp nhạc       : menu -> Chơi -> Hộp nhạc. Hộp rơi xuống, bấm vào để chọn bài, kéo để dời chỗ.
+                   Bỏ file mp3 (hoặc ogg, wav, m4a, flac) vào thư mục nhac, có nút mở thư mục trong bảng.
+                   NPC sẽ nhảy theo nhịp. Bấm nút Hộp nhạc lần nữa để cất.
+  Chụp ảnh       : menu -> Chơi -> Chụp ảnh. Kéo NPC vào chỗ, lăn chuột để phóng to nhỏ, chọn dáng,
+                   phông, hình dán rồi bấm Chụp. Ảnh nằm trong thư mục anh-ky-niem.
+  Ngày đặc biệt  : năm mới, Tết, Trung thu, Halloween, Giáng sinh và sinh nhật của bạn. NPC chúc mừng,
+                   tặng 20 sao và một món đồ riêng. Nhập sinh nhật ở menu -> Cài đặt, chỉ lưu trong máy.
+  Sưu tập        : menu -> Sưu tập. Đạt mốc trong mini game để nhận món độc quyền.
+  Tủ đồ          : menu -> Tủ đồ. Đổi sao lấy phụ kiện, bấm để mặc hoặc cởi. Mỗi NPC mặc riêng.
+  Nhặt quà       : lâu lâu NPC đi dạo rồi mang quà về, bấm vào NPC để nhận.
+  Đuổi chuột     : tự xảy ra lâu lâu một lần; NPC rình và báo trước 3 giây rồi mới chạy.
+                   Bấm vào NPC lúc đó để cản lại. Bị bám thì lắc mạnh chuột để hất ra.
+  Leo cửa sổ     : tự xảy ra; ngồi trên mép cửa sổ, bị kéo đi theo, đóng cửa sổ thì rơi.
+  Cùng tập trung : ngồi đọc và đếm giờ cùng bạn, hết giờ thì báo.
+  Thả thêm NPC   : menu -> NPC. Các NPC tự tìm nhau để chơi.
+  Tiệc trà       : tự xảy ra khi có từ 2 NPC, hoặc menu -> NPC -> Tiệc trà.
+                   Kéo bánh thả lên bàn để mời cả hai.
+  Độ thân thiết  : xoa đầu, cho ăn, tập trung cùng nhau để tăng. Ném nhiều lần liên tiếp thì dỗi,
+                   xoa đầu để làm lành. Lưu trong than-thiet.json.
+
+SAO LƯU
+  Dữ liệu chơi tự lưu thành một bản mỗi ngày trong thư mục "sao-luu", giữ 10 bản gần nhất.
+  File chính bị hỏng hoặc mất thì ứng dụng tự lấy bản mới nhất, báo cho bạn biết.
+  Muốn quay về bản cũ: chuột phải -> Cài đặt -> Sao lưu dữ liệu chơi.
+  Muốn chơi lại từ đầu: thoát ứng dụng, xoá than-thiet.json và thư mục sao-luu.
+
+NPC LẠC RA NGOÀI MÀN HÌNH
+  Bình thường tự quay về. Cần gọi ngay: bấm biểu tượng ở khay hệ thống -> NPC -> Gọi về giữa màn hình.
+
+CÂU CÁ
+  Giữ chuột lấy đà, thả ra để quăng. Lưỡi câu chìm tới chỗ có bóng cá thì bấm để dừng.
+  Phao nhúc nhích là cá đang rỉa, chờ phao chìm hẳn và hiện dấu ! mới bấm để giật.
+  Kéo cá: giữ chuột thì dây căng, thả ra thì chùng. Giữ kim ở khoảng vàng thì kéo nhanh nhất.
+  Chạm đỏ thì đứt dây, chùng quá lâu thì cá thoát. Có báo trước: cá chạy hoặc nhảy thì thả tay, cá lặn thì kéo.
+  Mỗi vùng bắt 3 con thì cá trùm tới. Cá đã câu được ghi trong menu -> Sưu tập -> Sổ cá.
+
+TỰ LÀM NHÂN VẬT, TRANG PHỤC
+  Hướng dẫn từng bước có hình: TU-LAM-NHAN-VAT.md. Mẫu có sẵn trong thư mục vi-du.
+
+THAY NHÂN VẬT - thả ảnh vào một thư mục con của "nhan-vat"
+  dung.png            đứng (nên có trước tiên)
+  di1.png, di2.png    bước đi (thêm di3, di4... nếu có)
+  ngoi.png            ngồi
+  ngu.png             ngủ
+  vui.png             vui, khi được bấm vào
+  keo.png             khi bị nhấc lên
+  Thêm nếu muốn: nem (bị ném), te (nằm té), xoa (được xoa đầu),
+  nhay (nhảy lên), mua (nhảy múa), vuon (vươn vai), roi (đang rơi),
+  quy (quỳ ngồi nhìn thẳng), lung (ngồi quay lưng xem màn hình), doc (đọc sách), an (nhai), ngon (ăn ngon),
+  do (ăn dở), cay (ăn cay), doi (dỗi), met (mệt), cho (há miệng chờ), noi (nói chuyện).
+  Thiếu ảnh nào thì dùng ảnh gần nhất. Nhiều khung: mua1, mua2, mua3...
+  THÊM NHÂN VẬT: tạo thư mục con, ví dụ nhan-vat\Ten-nhan-vat\dung.png...
+  Mỗi thư mục con hiện thành một mục trong menu -> Nhân vật.
+  Linh Nhi và Lunette có sẵn, không cần ảnh.
+  Chỉ có dung.png cũng chạy được. Hỗ trợ png, webp, jpg, gif.
+  Tốt nhất là PNG nền trong suốt. Nền một màu (xanh lá, trắng) sẽ được tự xoá.
+  Ảnh nên nhìn sang phải. Nếu ảnh nhìn sang trái, bật
+  "Ảnh gốc nhìn sang trái" trong menu.
+
+THÊM GIỌNG - thả mp3 vào thư mục "giong-noi"
+  chao   khi mở ứng dụng        ngu    khi đi ngủ
+  cham   khi bấm vào            day    khi bị đánh thức
+  keo    khi bị nhấc lên        gio    khi sang giờ mới
+  roi    khi rơi xuống          nhac   nhắc nghỉ ngơi
+  noi    thỉnh thoảng tự nói    nem    khi bị ném
+  te     khi té sau cú ném      xoa    khi được xoa đầu
+  nhay   khi nhảy lên           mua    khi nhảy múa
+  Nhiều câu cho một tình huống: chao1.mp3, chao2.mp3... sẽ chọn ngẫu nhiên.
+  File đặt tên khác được xem là "noi".
+
+SAU KHI THÊM FILE
+  Chuột phải -> "Nạp lại ảnh và giọng".
+
+CHỮ TRONG BONG BÓNG
+  Tất cả lời thoại nằm trong MỘT file: loi-thoai.json, chia theo từng nhóm.
+  Sửa xong: chuột phải -> Cài đặt -> Nạp lại.
+  Lời riêng cho một NPC: "linhnhi:cham": ["..."]. NPC bằng ảnh: "anh:Ten-thu-muc:cham".
+  Hội thoại giữa hai NPC: "trochuyen:linhnhi+lunette", mỗi dòng ghi "linhnhi: câu nói".
+  Bản cập nhật có tình huống mới sẽ tự thêm dòng còn thiếu, không đổi dòng bạn đã sửa.
+  Chữ khớp với file mp3, thêm vào "theoFile": "chao1": "Câu chữ của chao1.mp3"
+  Muốn tắt chữ của một tình huống, để danh sách rỗng: "noi": []
+
+CÀI ĐẶT KHÁC - cai-dat.json
+  nhacNghiMoiPhut: số phút giữa hai lần nhắc nghỉ (0 = tắt)
+  baoGio: true/false
+  xoaNen: đặt false nếu ảnh bị xoá nhầm chi tiết

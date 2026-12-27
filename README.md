@@ -1,0 +1,44 @@
+# Trợ Lý Chibi
+
+Các bạn chibi đi lại, trò chuyện và chơi đùa trên màn hình Windows. Chạy hoàn toàn trên máy, không cần mạng, không cần tài khoản.
+
+![Linh Nhi, Lunette và nhân vật tự làm](docs/vi-du.png)
+
+## Có gì
+
+- **Hai nhân vật** Linh Nhi và Lunette, thả thêm được nhân vật tự vẽ.
+- Leo cửa sổ, ngồi xem cùng khi bạn làm việc, che ô lúc trời mưa, nặn người tuyết, nhảy theo nhạc.
+- **6 mini game:** cho ăn, đuổi bắt, hứng sao, lật thẻ, đấu súng nút bần, câu cá.
+- Tủ đồ hơn 100 món, 15 bộ trang phục có tiết mục riêng, 4 vở diễn chung.
+- Nhiệm vụ hằng ngày, thành tựu, ngày lễ, chụp ảnh kỷ niệm, hẹn giờ tập trung.
+
+## Cài đặt (Windows 10, 11, 64-bit)
+
+1. Tải file zip ở mục **Releases** bên phải trang này.
+2. Giải nén vào một thư mục bạn ghi được, ví dụ `D:\TroLyChibi`. Đừng để trong `Program Files`.
+3. Chạy `TroLyChibi.exe`. Windows có thể hiện cảnh báo vì ứng dụng chưa mua chữ ký số: bấm **More info** → **Run anyway**.
+
+Chuột phải vào nhân vật để mở menu. Hướng dẫn chơi đầy đủ nằm trong [`HUONG-DAN.txt`](HUONG-DAN.txt).
+
+**Cập nhật bản mới:** thoát ứng dụng, chỉ chép đè thư mục `resources`. Dữ liệu chơi nằm trong `than-thiet.json` và `sao-luu` nên được giữ nguyên.
+
+## Tự làm nhân vật và trang phục
+
+Chỉ cần ảnh PNG, không cần lập trình: xem **[TU-LAM-NHAN-VAT.md](TU-LAM-NHAN-VAT.md)**.
+
+## Ứng dụng đọc những gì trên máy
+
+- **Vị trí và kích thước cửa sổ đang mở**, để nhân vật leo lên. Không đọc nội dung hay tên cửa sổ.
+- **Có đang gõ phím hay không**, để nhân vật ngồi xem cùng. Không biết bạn gõ phím nào.
+- Không gửi gì ra mạng. Hai mục trên tắt được trong Cài đặt.
+
+## Chạy từ mã nguồn
+
+Cần Node.js 22 trở lên.
+
+```
+npm install
+npm start
+```
+
+Đóng gói bản Windows vào `ban-phat-hanh/TroLyChibi`: `npm run dong-goi`

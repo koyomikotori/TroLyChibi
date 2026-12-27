@@ -1,0 +1,12 @@
+node_modules/
+ban-phat-hanh/
+# dữ liệu riêng của người chơi, không đưa lên mạng
+than-thiet*.json
+cai-dat*.json
+*.tmp
+sao-luu/
+anh-ky-niem/
+nhac/
+/nhan-vat/
+/giong-noi/
+/trang-phuc/

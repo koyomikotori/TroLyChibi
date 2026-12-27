@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Chụp ảnh kỷ niệm</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+<style>
+:root{color-scheme:light;--ink:#3b2c33;--soft:#8a7078;--orange:#ee8259;--red:#c2343a;--cream:#fff9f0;--peach:#fde6d8;--line:#efdccb}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:grid;grid-template-columns:1fr 322px;background:var(--cream);color:var(--ink);font:500 14px/1.4 "Segoe UI",system-ui,sans-serif;user-select:none;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f2bf4b;outline-offset:1px}
+main{display:grid;grid-template-rows:1fr auto;min-width:0;background:#e9d9cb}
+#room{position:relative;min-height:0;overflow:hidden}
+#card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}#card.framed{background:#fffdf8;box-shadow:0 10px 26px #5a3a2a44}
+#shot{position:absolute;overflow:hidden;touch-action:none;box-shadow:0 0 0 2px #33304a22}#shot.clear{background:repeating-conic-gradient(#fff 0 25%,#e4e0dc 0 50%) 0 0/24px 24px}
+#world{position:absolute;left:0;top:0;width:1240px;height:640px;transform-origin:0 0}#bg svg{display:block;position:absolute;left:0;top:0}
+.obj{position:absolute;left:0;top:0;width:0;height:0}.obj>*{position:absolute;pointer-events:none}
+#sel{position:absolute;left:0;top:0;border:3px dashed #fff;outline:2px solid #33304a77;border-radius:12px;pointer-events:none;display:none}
+#cap,#date{position:absolute;white-space:nowrap;font-weight:600;color:#4a3a40}#cap{overflow:hidden;text-overflow:ellipsis}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#flash.go{animation:f .5s ease-out}@keyframes f{from{opacity:.95}to{opacity:0}}
+footer{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--cream);border-top:2px solid var(--line);flex-wrap:wrap}
+footer input[type=text]{flex:1;min-width:120px}input[type=text]{font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:10px;padding:7px 10px;width:100%}
+.seg{display:flex;background:var(--peach);border-radius:11px;padding:3px}.seg button{padding:5px 11px;border-radius:9px;font-weight:600}.seg .on{background:var(--ink);color:#fff}
+label.ck{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;white-space:nowrap}label.ck input{accent-color:var(--red);width:17px;height:17px}
+#snap{background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:9px 26px;border-radius:12px}#snap:hover{background:#a92a30}#snap:disabled{opacity:.6}
+#toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{color:#ffd98a;font-weight:700}
+aside{overflow-y:auto;padding:14px 16px 20px;border-left:2px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--orange) transparent}
+h2{font-size:13px;font-weight:600;color:var(--soft);margin:16px 0 7px}aside>h2:first-child{margin-top:0}
+#bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#bgs button{height:46px;border-radius:9px;border:3px solid transparent;overflow:hidden;padding:0;background:#fff center/cover}#bgs .on{border-color:var(--red)}#bgs .none{background:repeating-conic-gradient(#fff 0 25%,#ddd6d0 0 50%) 0 0/14px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:5px 11px;border:2px solid var(--line);background:#fff;border-radius:99px;font-weight:600;font-size:13px}.chips button:hover{border-color:var(--orange)}.chips .on{background:var(--red);border-color:var(--red);color:#fff}
+#stk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#stk button{height:42px;border-radius:9px;background:var(--peach);padding:5px}#stk button:hover{background:#fbd3bd}#stk svg{width:100%;height:100%;display:block}
+.row{display:grid;grid-template-columns:62px 1fr 44px;gap:8px;align-items:center;margin-top:8px}.row output{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}.row input{accent-color:var(--orange);width:100%}
+.fit{display:grid;grid-template-columns:62px 1fr;gap:6px 8px;align-items:center;margin-top:8px}select{font:inherit;font-weight:600;color:inherit;background:#fff;border:2px solid var(--line);border-radius:9px;padding:5px;min-width:0;width:100%}
+.tip{color:var(--soft);font-size:13px;margin:0}
+</style></head><body>
+<main><div id="room"><div id="card"><div id="shot"><div id="world"><div id="bg"></div><div id="objs"></div><div id="sel"></div></div><div id="flash"></div></div><div id="cap"></div><div id="date"></div></div><div id="toast"><span></span><button id="dir">Mở thư mục</button><button id="copy">Chép ảnh</button></div></div>
+<footer><div class="seg" id="ratio"></div><label class="ck"><input type="checkbox" id="frame">Khung lấy liền</label><label class="ck"><input type="checkbox" id="hold">Đứng yên</label><input type="text" id="note" maxlength="46" placeholder="Ghi chú trên khung ảnh" aria-label="Ghi chú trên khung ảnh"><button id="snap">Chụp</button></footer></main>
+<aside><h2>Phông</h2><div id="bgs"></div><h2>Nhân vật</h2><div class="chips" id="who"></div><div id="edit"></div><h2>Hình dán</h2><div id="stk"></div></aside>
+<script src="items.js"></script><script src="rig.js"></script><script src="linhnhi.js"></script><script src="lunette.js"></script><script src="core.js"></script><script src="gun.js"></script><script src="scenes.js"></script><script src="photo.js"></script>
+</body></html>

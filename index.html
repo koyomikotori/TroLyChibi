@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data: blob:; media-src data: nhac:; style-src 'self' 'unsafe-inline'">
+<title>Trợ lý chibi</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+  .pet { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+  .flip, .body { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .body > * { position: absolute; bottom: 0; transform: translateX(-50%); display: block; pointer-events: none; }
+  .bubble {
+    position: absolute; left: 0; top: 0; max-width: 230px; width: max-content; padding: 9px 14px; z-index: 5;
+    background: #fff; color: #2b2b3a; border: 2px solid #2b2b3a; border-radius: 16px;
+    font: 600 14px/1.4 "Segoe UI", system-ui, sans-serif; opacity: 0; transition: opacity .18s; pointer-events: none;
+  }
+  .bubble.on { opacity: 1; }
+  .bubble .w { opacity: .18; transition: opacity .08s; } .bubble .w.said { opacity: 1; }
+  .tag { position: absolute; left: 0; top: 0; display: none; padding: 3px 11px; border-radius: 99px; background: #3b2c33; color: #ffe9b8; font: 700 14px/1.4 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .tag.on { display: block; }
+  .board { position: absolute; border-radius: 20px; background: #fff9f0ee; border: 2px solid #3b2c33; box-shadow: 0 6px 14px #0003; z-index: 3; }
+  .card { position: absolute; perspective: 700px; animation: deal .28s backwards ease-out; }
+  @keyframes deal { from { transform: translateY(24px) scale(.8); opacity: 0; } }
+  .card .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .32s cubic-bezier(.4, 0, .3, 1); }
+  .card.up .in { transform: rotateY(180deg); }
+  .card .back, .card .front { position: absolute; inset: 0; border-radius: 12px; border: 2px solid #3b2c33; backface-visibility: hidden; overflow: hidden; box-sizing: border-box; }
+  .card .back { background: #ee8259; } .card .front { background: #fff; transform: rotateY(180deg); display: grid; place-items: center; }
+  .card.done { transition: opacity .3s; opacity: .55; } .card.me .front { background: #fff0c2; } .card.npc .front { background: #ffdfe4; }
+  .board.wait .card:not(.done) .back { background: #d98a6e; }
+  #toast { position: absolute; left: 50%; top: 78px; transform: translate(-50%, -24px); display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 12px; border-radius: 18px; background: #fff9f0; color: #3b2c33; border: 2px solid #3b2c33; box-shadow: 0 6px 14px #0003; font: 600 14px/1.45 "Segoe UI", system-ui, sans-serif; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 8; white-space: nowrap; }
+  #toast.on { opacity: 1; transform: translate(-50%, 0); } #toast b { display: block; font-size: 16px; color: #c2343a; } #toast span { display: block; }
+  .stage, .front { position: absolute; border-radius: 22px; overflow: hidden; box-sizing: border-box; pointer-events: none; } .stage { z-index: 3; border: 3px solid #33304a; box-shadow: 0 8px 18px #0004; animation: rise .35s ease-out; } .front { z-index: 5; }
+  @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+  .stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .stage stop, .stage .c { transition: stop-color 1.2s, fill 1.2s, opacity 1.2s; }
+  .front > * { position: absolute; left: 0; top: 0; } .front svg { display: block; overflow: visible; }
+  .stage.shake, .front.shake { animation: shake .3s; } @keyframes shake { 20% { transform: translate(-9px, 5px); } 45% { transform: translate(8px, -5px); } 70% { transform: translate(-5px, 3px); } }
+  #hud.wide { width: 500px; box-sizing: border-box; } #hud.wide span:nth-child(3) { flex: 1; text-align: center; }
+  .sky { position: absolute; pointer-events: none; opacity: 0; transition: opacity 1.1s; } .sky.on { opacity: 1; } .sky canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .nimbus { position: absolute; left: 2%; top: 0; transition: opacity 1.4s; animation: bob 5s ease-in-out infinite alternate; } @keyframes bob { from { transform: translateY(0); } to { transform: translateY(6px); } } .snowman { position: absolute; pointer-events: none; transition: opacity 1.4s; }
+  .shoot { position: absolute; pointer-events: none; z-index: 6; }
+  .fx.leaf { width: 13px; height: 7px; border-radius: 90% 10% 90% 10%; background: #8fc46a; border: 1.5px solid #3f7a34; } .fx.foxfire { width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 70% 70% 35% 35%; background: radial-gradient(circle at 50% 70%, #f2fbff 25%, #7fc6ff 60%, #4a6be0); box-shadow: 0 0 9px #6fb4ff; }
+  .fx.petal { width: 11px; height: 8px; border-radius: 80% 20% 80% 20%; background: #ff9fba; border: 1.5px solid #c8557a; } .fx.moon { color: #fff3a6; font-size: 21px; -webkit-text-stroke: 0; text-shadow: 0 0 3px #b9862a, 0 0 9px #ffd34d; }
+  .juke { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; } .juke svg { position: absolute; display: block; overflow: visible; filter: drop-shadow(0 3px 4px #0003); }
+  .ca { position: absolute; left: 0; top: 0; will-change: transform; } .bong svg * { fill: #12324a !important; stroke: #12324a !important; } .bong { opacity: .5; } .ong svg { filter: drop-shadow(0 0 4px #ffe27a) drop-shadow(0 0 9px #ffc83a); } .ong.bong svg * { fill: #ffd34d !important; stroke: #b9862a !important; } .ong.bong { opacity: .8; } .the.ong { background: #fff0b8; } .dem .bong:not(.ong) svg * { fill: #8fa8ee !important; stroke: #8fa8ee !important; } .dem .bong { opacity: .42; } .fx.drop { width: 8px; height: 11px; border-radius: 60% 60% 60% 60% / 90% 90% 45% 45%; background: #d6f2ff; border: 1.5px solid #4f92cf; }
+  .cang, .luc { height: 20px; border-radius: 99px; border: 3px solid #33304a; box-sizing: border-box; } .front.cau .cang { left: 30%; width: 46%; top: auto; bottom: 20px; background: linear-gradient(90deg, #7fb4d8 0 14%, #8fd19a 20% 58%, #ffd34d 60% 88%, #f0605a 90%); } .cang i, .luc i { position: absolute; top: -8px; width: 9px; height: 31px; border-radius: 6px; background: #fff; border: 3px solid #33304a; box-sizing: content-box; } .cang.nguy { animation: shake .2s infinite; } .cang b { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); white-space: nowrap; padding: 1px 12px; border-radius: 99px; background: #fff9f0; border: 2px solid #33304a; color: #3b2c33; font: 700 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+  .front.cau .luc { top: auto; bottom: 20px; background: linear-gradient(90deg, #cfe9ff, #7fb4d8 50%, #4a7fc0); } .luc b { position: absolute; left: 0; top: -30px; padding: 1px 12px; border-radius: 99px; background: #fff9f0; border: 2px solid #33304a; color: #3b2c33; font: 700 13px/1.4 "Segoe UI", system-ui, sans-serif; } .luc i { margin-left: -7px; }
+  .front.cau .the { left: 50%; top: 46%; transform: translate(-50%, -50%) scale(.6); opacity: 0; display: flex; align-items: center; gap: 14px; padding: 12px 26px 12px 14px; border-radius: 22px; background: #fff9f0; border: 3px solid #33304a; color: #3b2c33; font: 600 16px/1.4 "Segoe UI", system-ui, sans-serif; transition: transform .22s, opacity .18s; } .front.cau .the.on { transform: translate(-50%, -50%); opacity: 1; } .the.trum { background: #ffeeba; } .the svg { width: 210px; } .the div { display: grid; } .the em { font-style: normal; color: #c2343a; font-weight: 700; } .the b { font-size: 22px; line-height: 1.25; }
+  .front.cau .chon { inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #14243c66; } .chon h3 { margin: 0; font: 800 28px/1.2 "Segoe UI", system-ui, sans-serif; color: #fff9f0; -webkit-text-stroke: 7px #33304a; paint-order: stroke fill; } .chon > div { display: flex; gap: 14px; } .cho { width: 172px; border-radius: 18px; border: 3px solid #33304a; overflow: hidden; text-align: center; } .cho svg { width: 150px; margin: 26px auto 8px; } .cho b { display: block; padding: 7px 4px; background: #fff9f0; border-top: 3px solid #33304a; color: #3b2c33; font: 700 14px/1.35 "Segoe UI", system-ui, sans-serif; } .cho.khoa { filter: grayscale(.85) brightness(.75); } .cho.khoa svg * { fill: #22304a !important; stroke: #22304a !important; } .sua { animation: bob 2.6s ease-in-out infinite alternate; }
+  .plate { display: flex; align-items: center; gap: 9px; padding: 5px 13px; border-radius: 99px; background: #fff9f0; border: 2px solid #33304a; font: 700 14px/1.4 "Segoe UI", system-ui, sans-serif; color: #3b2c33; }
+  .ammo { display: flex; gap: 4px; } .ammo i { width: 9px; height: 19px; border-radius: 4px 4px 3px 3px; background: #d9a35c; border: 2px solid #33304a; } .ammo i.no { background: #33304a55; }
+  .ring { border-radius: 50%; border: 5px dashed #fff; box-shadow: 0 0 0 3px #33304a66; } .ring.go { border-color: #ffd34d; animation: spin 5s linear infinite; } @keyframes spin { to { rotate: 1turn; } }
+  .bang { font: 800 34px "Segoe UI", system-ui, sans-serif; color: #ffcf4a; -webkit-text-stroke: 7px #33304a; paint-order: stroke fill; white-space: nowrap; }
+  .fest { position: absolute; pointer-events: none; z-index: 2; } .fest canvas { display: block; }
+  .fest b { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); font: 800 30px/1.2 "Segoe UI", system-ui, sans-serif; color: #ffcf4a; -webkit-text-stroke: 7px #33304a; paint-order: stroke fill; white-space: nowrap; } .fest b.num { font-size: 92px; top: 34%; -webkit-text-stroke: 12px #33304a; }
+  .tea { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 50% 100%; z-index: 3; }
+  .food { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; filter: drop-shadow(0 2px 2px #0004); z-index: 4; }
+  .food.gold { filter: drop-shadow(0 0 7px #ffd34d) drop-shadow(0 0 3px #fff2b0); }
+  #hud { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); display: none; align-items: center; gap: 14px; padding: 7px 8px 7px 18px; border-radius: 99px; background: #fff9f0; color: #3b2c33; border: 2px solid #3b2c33; font: 600 15px/1.4 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; z-index: 6; white-space: nowrap; }
+  #hud.on { display: flex; } #hud b { font-weight: 700; } #hud span:nth-child(2) { color: #c2343a; font-weight: 700; }
+  .cloud { position: absolute; left: 0; top: 0; transform: translate(-50%, -34%); opacity: 0; transition: opacity .2s; } .cloud.on { opacity: 1; }
+  #big { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); display: none; font: 800 150px/1 "Segoe UI", system-ui, sans-serif; color: #ffcf4a; -webkit-text-stroke: 14px #3b2c33; paint-order: stroke fill; z-index: 7; } #big.on { display: block; }
+  #hudx { width: 28px; height: 28px; border-radius: 50%; background: #fde6d8; display: grid; place-items: center; font-weight: 700; }
+  .fx { z-index: 6; position: absolute; left: 0; top: 0; font: 700 22px "Segoe UI Symbol", "Segoe UI", sans-serif; opacity: 0; pointer-events: none; -webkit-text-stroke: 1px #33304a; }
+  .heart { color: #ff6b8b; } .star { color: #ffd34d; } .note { color: #6f8dff; -webkit-text-stroke: 0; } .z { color: #fff; }
+  .text { color: #c2343a; font: 700 17px "Segoe UI", "Segoe UI Symbol", sans-serif; -webkit-text-stroke: 4px #fff; paint-order: stroke fill; white-space: nowrap; z-index: 6; }
+  .fire { width: 16px; height: 16px; border-radius: 50% 50% 50% 0; background: radial-gradient(#ffe36b 25%, #ff7a2e 70%); -webkit-text-stroke: 0; }
+  .puff { width: 18px; height: 14px; border-radius: 50%; background: #cfc7cf; box-shadow: 0 0 0 1.5px #33304a; }
+  .sweat { width: 9px; height: 13px; border-radius: 60% 60% 50% 50%; background: #8fd0f2; box-shadow: 0 0 0 1.5px #33304a; }
+  .dust { width: 14px; height: 14px; border-radius: 50%; background: #e9e4dc; box-shadow: 0 0 0 1px #0003; }
+</style>
+</head>
+<body>
+<div id="big"></div>
+<div id="toast"></div>
+<div id="hud"><b></b><span></span><span></span><div id="hudx">✕</div></div>
+<script src="items.js"></script><script src="ca.js"></script>
+<script src="rig.js"></script>
+<script src="linhnhi.js"></script>
+<script src="lunette.js"></script>
+<script src="voice.js"></script>
+<script src="core.js"></script>
+<script src="pet.js"></script>
+<script src="duo.js"></script>
+<script src="food.js"></script>
+<script src="tag.js"></script>
+<script src="stars.js"></script>
+<script src="tea.js"></script><script src="duet.js"></script><script src="weather.js"></script>
+<script src="cards.js"></script>
+<script src="gun.js"></script>
+<script src="fest.js"></script>
+<script src="music.js"></script>
+<script src="cau.js"></script><script src="app.js"></script>
+</body>
+</html>

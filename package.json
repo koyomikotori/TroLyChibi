@@ -1,0 +1,14 @@
+{
+  "name": "tro-ly-chibi",
+  "productName": "TroLyChibi",
+  "version": "1.0.0",
+  "description": "Trợ lý chibi đi lại trên màn hình Windows, chạy hoàn toàn trên máy",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dong-goi": "node tools/dong-goi.js"
+  },
+  "dependencies": { "koffi": "3.5.1" },
+  "devDependencies": { "@electron/asar": "^4.0.0", "electron": "45.8.2", "@electron/get": "^4.0.0", "extract-zip": "^2.0.1" }
+}
