@@ -12,6 +12,7 @@ function visibleSegments(list) { // list: từ trên xuống dưới theo thứ 
 function createReader(koffi) {
   const u = koffi.load('user32.dll'), d = koffi.load('dwmapi.dll');
   const F = {
+    style: u.func('intptr_t __stdcall GetWindowLongPtrW(intptr_t h, int n)'), pos: u.func('int __stdcall SetWindowPos(intptr_t h, intptr_t after, int x, int y, int w, int t, uint32_t f)'),
     top: u.func('intptr_t __stdcall GetTopWindow(intptr_t h)'), next: u.func('intptr_t __stdcall GetWindow(intptr_t h, uint32_t c)'), vis: u.func('int __stdcall IsWindowVisible(intptr_t h)'), ico: u.func('int __stdcall IsIconic(intptr_t h)'),
     rect: u.func('int __stdcall GetWindowRect(intptr_t h, void *r)'), cls: u.func('int __stdcall GetClassNameW(intptr_t h, void *b, int n)'), len: u.func('int __stdcall GetWindowTextLengthW(intptr_t h)'),
     pid: u.func('uint32_t __stdcall GetWindowThreadProcessId(intptr_t h, void *p)'), dwm: d.func('int32_t __stdcall DwmGetWindowAttribute(intptr_t h, uint32_t a, void *v, uint32_t n)')
@@ -30,6 +31,8 @@ function createReader(koffi) {
       while (h && n++ < 600) { if (F.vis(h) && !F.ico(h) && pidOf(h) !== process.pid && F.len(h) > 0 && !SKIP.has(cls(h)) && !cloaked(h)) { const r = rect(h); if (r && r.w >= 160 && r.h >= 60) out.push({ id: String(h), ...r }); } h = F.next(h, 2); }
       return out;
     },
+    // Windows đôi khi tước quyền nằm trên cùng, NPC bị kẹt ngoài màn hình nền sau các cửa sổ. Thấy mất thì giành lại, trả về true nếu vừa phải sửa.
+    keepTop(h) { if (F.style(h, -20) & 8) return false; F.pos(h, -1, 0, 0, 0, 0, 0x0413); return true; },
     rect: (id) => { const h = Number(id); return F.vis(h) && !F.ico(h) ? rect(h) : null; }
   };
 }

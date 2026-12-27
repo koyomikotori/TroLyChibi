@@ -233,6 +233,16 @@
   "cauhet": ["Hết mồi rồi, về thôi!", "Vui quá, mai câu tiếp nha!"],
   "lunette:cauhet": ["Hết mồi rồi. Về ngắm trăng thôi.", "Hôm nay vậy là đủ."],
 
+  "#3p": "===== MÀN CHÀO LẦN ĐẦU =====",
+  "dan1": ["Chào Chúa Công! Bấm vào em một cái làm quen nha!"],
+  "lunette:dan1": ["Chào. Mình là Lunette. Bấm vào mình thử coi."],
+  "dan2": ["Hì, nhột! Giờ nhấc em lên thử đi!"],
+  "lunette:dan2": ["Ừm. Giờ nhấc mình lên, nhẹ tay thôi đó."],
+  "dan3": ["Bay vui quá! Trò chơi với đồ đẹp ở trong menu nha!"],
+  "lunette:dan3": ["Tạm được. Mấy trò vui nằm hết trong menu."],
+  "dan4": ["Vậy là quen nhau rồi! Chơi vui nha!"],
+  "lunette:dan4": ["Xong rồi. Từ giờ nhờ bạn chăm mình đó."],
+
   "#4": "===== CÙNG TẬP TRUNG: {phut} = số phút =====",
   "doc": ["Suỵt, cùng tập trung nào.", "Em đọc, Chúa Công làm việc nha."],
   "docbam": ["Suỵt... còn {phut} phút nữa thôi."],

@@ -180,6 +180,7 @@ function checkSet(id) { // lần đầu mặc đủ một bộ thì được th�
   const q = setOf(wearOf(id)); if (!q || aff.bo.includes(q.id)) return; aff.bo.push(q.id); aff.sao += SET_STARS; lateAff(); if (alive(win)) win.webContents.send('mark', { bond: true, title: `Đủ bộ ${q.name}!`, npc: id, item: q.need.find((k) => typeof k === 'string'), text: `tiết mục ${q.act}  +${SET_STARS} ★` });
 }
 function wearOf(id) { const w = aff.mac[id] || {}, o = {}; for (const s of Object.keys(SLOTS)) if (WEAR[w[s]] && WEAR[w[s]].slot === s && owns(w[s], id)) o[s] = w[s]; return o; }
+if (aff.daChao === undefined) aff.daChao = Object.keys(aff.diem || {}).length > 0; // ai chơi từ trước thì khỏi chào lại
 const cast = () => [cfg.nhanVat, ...cfg.banDongHanh.filter((id) => id !== cfg.nhanVat && allChars().some((c) => c.id === id))]; // những ai đang có mặt
 function toggleMate(id) { // thả thêm hoặc cho về, không cần nạp lại
   const l = cfg.banDongHanh; if (l.includes(id)) cfg.banDongHanh = l.filter((k) => k !== id); else if (id !== cfg.nhanVat && l.length < 3) cfg.banDongHanh = [...l, id]; else return;
@@ -188,7 +189,7 @@ function toggleMate(id) { // thả thêm hoặc cho về, không cần nạp l�
 function pickChar(id) { cfg.banDongHanh = cfg.banDongHanh.map((k) => (k === id ? cfg.nhanVat : k)); cfg.nhanVat = id; saveCfg(); refreshTray(); win.webContents.reload(); }
 
 // Không để Windows coi cửa sổ là "bị che" rồi ngừng vẽ
-app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion'); for (const k of ['disable-component-update', 'disable-background-networking', 'disable-domain-reliability', 'no-pings']) app.commandLine.appendSwitch(k); // không tự gọi ra mạng
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion'); for (const k of ['disable-component-update', 'disable-background-networking', 'disable-domain-reliability', 'no-pings']) app.commandLine.appendSwitch(k); app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND'); app.commandLine.appendSwitch('no-proxy-server'); // lõi trình duyệt không được tự gọi ra mạng
 
 /* Hai cửa sổ:
    - win: lớp vẽ phủ màn hình, LUÔN cho chuột xuyên qua nên không bao giờ chặn ứng dụng khác.
@@ -224,11 +225,12 @@ function tickPerch(b) { // cửa sổ đang có nhân vật đứng: theo dõi t
   const list = box.perch.map((id) => { const q = reader.rect(id); return q && { id, ...toDip(q) }; }).filter(Boolean), key = JSON.stringify(list);
   if (key !== perchKey) { perchKey = key; win.webContents.send('perch', list); }
 }
-let worldKey = '', placeTick = 0;
+let shown = false, worldKey = '', placeTick = 0;
 function tickWorld() {
   if (!alive(win) || away) return;
   try {
     if (++placeTick % 8 === 0) keepPlace();
+    if (shown && placeTick % 4 === 0) { try { keepTop(); } catch (e) { console.error(e); } }
     const now = Date.now(), b = win.getBounds(); let wins = [], front = null, full = false;
     if (reader) {
       const all = reader.list().map((w) => ({ id: w.id, ...toDip(w) }));
@@ -243,6 +245,15 @@ function tickWorld() {
     worldNow = { wins, busy, full: fullFor > 4, focus: front }; const key = JSON.stringify(worldNow);
     if (key !== worldKey) { worldKey = key; win.webContents.send('world', worldNow); }
   } catch (e) { console.error(e); }
+}
+let topFixes = 0;
+const hwnd = (w) => Number(w.getNativeWindowHandle().readBigInt64LE(0));
+function keepTop() { // NPC phải luôn nằm trên các cửa sổ khác
+  if (!win.isVisible()) win.showInactive(); let lost = false;
+  for (const w of [win, music, pad, panel]) { // pad sau win để luôn nhận được chuột
+    if (!alive(w) || !w.isVisible()) continue; if (reader) { if (reader.keepTop(hwnd(w))) { lost = true; if (w === win && alive(pad) && pad.isVisible()) pad.moveTop(); } } else if (placeTick % 20 === 0) w.setAlwaysOnTop(true, 'screen-saver');
+  }
+  if (lost) topFixes++;
 }
 function recover(reload) {
   if (!alive(win)) return;
@@ -381,10 +392,10 @@ function savePhoto(buf) {
 function openMenu() {
   if (!alive(panel)) return;
   panelAt = screen.getCursorScreenPoint();
-  panel.webContents.send('menu:open', menuData());
+  panel.webContents.send('menu:open', menuData()); if (alive(win)) win.webContents.send('mo');
 }
 function menuData() {
-  return { luu: bak.list().slice(0, 14), ngay: daily(), soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: id === 'linhnhi' || id === 'lunette' })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
+  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: id === 'linhnhi' || id === 'lunette' })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
 }
 function placePanel(h, fresh) {
   const s = cfg.viTriMenu, keep = s && Number.isFinite(s.x) && Number.isFinite(s.y), b = panel.getBounds();
@@ -460,7 +471,7 @@ function createWindow() {
   win.setAlwaysOnTop(true, 'screen-saver');
   win.loadFile(path.join(__dirname, 'index.html'));
   win.setIgnoreMouseEvents(true);
-  win.once('ready-to-show', () => { place(); win.showInactive(); });
+  win.once('ready-to-show', () => { place(); win.showInactive(); shown = true; });
   win.webContents.on('render-process-gone', () => setTimeout(() => recover(true), 1000));
 
   pad = new BrowserWindow({
@@ -482,8 +493,9 @@ if (!app.requestSingleInstanceLock()) {
 
     ipcMain.handle('tu', () => fits.list);
     ipcMain.handle('load', () => ({
-      ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
+      moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
     }));
+    session.defaultSession.setSpellCheckerEnabled(false); session.defaultSession.setSpellCheckerLanguages([]);
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true })); // ứng dụng không cần mạng, chặn hết cho chắc
     protocol.handle('nhac', serveSong);
     ipcMain.handle('nhac:ds', () => songs()); ipcMain.on('nhac', (_e, type, v) => onMusic(type, v)); ipcMain.on('nhac:mo', (_e, at) => openMusic(at && Number.isFinite(at.x) && Number.isFinite(at.y) ? at : null));
@@ -516,6 +528,7 @@ if (!app.requestSingleInstanceLock()) {
       const s = Object.hasOwn(SOCA.CA, id) && SOCA.CA[id]; if (!s || !Number.isFinite(kg) || kg <= 0 || kg > s.kg[1] + 1) return; const q = Array.isArray(aff.ca[id]) ? aff.ca[id] : [0, 0]; aff.ca[id] = [(+q[0] || 0) + 1, Math.max(+q[1] || 0, kg)];
       aff.chiSo.cau_loai = Object.keys(SOCA.CA).filter((k) => aff.ca[k]).length; lateAff(); checkMarks();
     });
+    ipcMain.on('chao', () => { if (aff.daChao) return; aff.daChao = true; aff.sao += 20; saveAff(); win.webContents.send('mark', { bond: true, back: true, title: 'Chào mừng bạn mới!', text: 'Quà làm quen  +20 ★' }); });
     ipcMain.on('vo', (_e, id) => { // diễn xong một vở lần đầu thì thưởng
       const v = PLAYS.find((q) => q.id === id); if (!v || aff.vo.includes(id)) return; aff.vo.push(id); aff.sao += PLAY_STARS; saveAff(); win.webContents.send('mark', { bond: true, back: true, title: `Vở diễn: ${v.name}`, text: `Lần đầu diễn xong  +${PLAY_STARS} ★` });
     });

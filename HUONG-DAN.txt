@@ -70,8 +70,9 @@ SAO LƯU
   Muốn quay về bản cũ: chuột phải -> Cài đặt -> Sao lưu dữ liệu chơi.
   Muốn chơi lại từ đầu: thoát ứng dụng, xoá than-thiet.json và thư mục sao-luu.
 
-NPC LẠC RA NGOÀI MÀN HÌNH
-  Bình thường tự quay về. Cần gọi ngay: bấm biểu tượng ở khay hệ thống -> NPC -> Gọi về giữa màn hình.
+NPC LẠC CHỖ HOẶC NẰM SAU CỬA SỔ
+  Bình thường ứng dụng tự sửa sau khoảng một giây. Cần gọi ngay: bấm biểu tượng ở khay hệ thống
+  -> NPC -> Gọi về giữa màn hình. Cuối thẻ Cài đặt có dòng Tình trạng cho biết có gì trục trặc không.
 
 CÂU CÁ
   Giữ chuột lấy đà, thả ra để quăng. Lưỡi câu chìm tới chỗ có bóng cá thì bấm để dừng.

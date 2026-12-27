@@ -22,6 +22,8 @@ contextBridge.exposeInMainWorld('chibi', {
   music: (s) => ipcRenderer.send('nhac:tt', s),
   onMusic: (fn) => ipcRenderer.on('nhac', (_e, c, v) => fn(c, v)),
   ca: (id, kg) => ipcRenderer.send('ca', id, kg),
+  guided: () => ipcRenderer.send('chao'),
+  onMenu: (fn) => ipcRenderer.on('mo', () => fn()),
   play: (id) => ipcRenderer.send('vo', id),
   purse: (id) => ipcRenderer.invoke('tuisao', id),
   fest: (id, key) => ipcRenderer.send('le', id, key),

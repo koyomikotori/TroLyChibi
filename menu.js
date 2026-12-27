@@ -93,7 +93,8 @@ function render() {
     b.onclick = () => { if (sure) { calm(); chibiMenu.send('restore', sel.value); return; } b.className = 'sure'; b.textContent = 'Chắc chưa?'; $('bakn').textContent = 'Bấm lần nữa để quay về bản này. Dữ liệu hiện tại được cất thành một bản riêng, trợ lý sẽ tự mở lại.'; sure = setTimeout(calm, 6000); };
     $('bak').replaceChildren(sel, b);
   }
-  $('links').replaceChildren(...[['img', 'Thư mục ảnh'], ['fit', 'Thư mục trang phục'], ['snd', 'Thư mục giọng'], ['txt', 'Sửa lời thoại'], ['bak', 'Thư mục sao lưu'], ['reload', 'Nạp lại'], ['quit', 'Thoát trợ lý']].map(([id, label]) => text(el('button', { on: ['click', () => chibiMenu.send('do', id)] }), label)));
+  $('links').replaceChildren(...[['dan', 'Xem lại hướng dẫn'], ['img', 'Thư mục ảnh'], ['fit', 'Thư mục trang phục'], ['snd', 'Thư mục giọng'], ['txt', 'Sửa lời thoại'], ['bak', 'Thư mục sao lưu'], ['reload', 'Nạp lại'], ['quit', 'Thoát trợ lý']].map(([id, label]) => text(el('button', { on: ['click', () => id === 'dan' ? chibiMenu.send('act', 'dan') : chibiMenu.send('do', id)] }), label)));
+  { const m = D.may || {}; $('may').textContent = !m.win ? '' : m.doc ? `Tình trạng: đọc được cửa sổ, luôn nằm trên cùng${m.tren ? ` (đã tự giành lại ${m.tren} lần)` : ''}.` : 'Tình trạng: chưa đọc được cửa sổ nên NPC không leo lên được. Chạy từ mã nguồn thì gõ lại npm install.'; }
   size();
 }
 function renderDay() { // việc hôm nay: bấm vào dòng nào thì làm luôn việc đó
