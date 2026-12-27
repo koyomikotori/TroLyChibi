@@ -132,7 +132,7 @@ function checkMarks() { // trao món độc quyền khi vừa chạm mốc
   for (const m of MARKS) {
     if (aff.moc.includes(m.id) || (+aff.chiSo[m.stat] || 0) < m.need) continue; any = true; aff.moc.push(m.id); if (!aff.do.includes(m.item)) aff.do.push(m.item);
     const set = MARKS.filter((k) => k.game === m.game), full = set.length > 1 && set.every((k) => aff.moc.includes(k.id)), stars = 10 + (full ? 50 : 0); aff.sao += stars; // đủ bộ của một mini game thì thưởng thêm
-    const id = ['linhnhi', 'lunette', 'mai'].includes(cfg.nhanVat) ? cfg.nhanVat : null, slot = WEAR[m.item].slot; if (id && !wearOf(id)[slot]) { aff.mac[id] = { ...wearOf(id), [slot]: m.item }; win.webContents.send('wear', id, wearOf(id), ''); checkSet(id); }
+    const id = isDrawn(cfg.nhanVat) ? cfg.nhanVat : null, slot = WEAR[m.item].slot; if (id && !wearOf(id)[slot]) { aff.mac[id] = { ...wearOf(id), [slot]: m.item }; win.webContents.send('wear', id, wearOf(id), ''); checkSet(id); }
     win.webContents.send('mark', { id: m.id, name: m.name, item: m.item, stars, full });
   }
   if (any) saveAff();
@@ -142,7 +142,7 @@ const dayKey = () => { const d = new Date(); d.setHours(d.getHours() - 4); retur
 function daily() {
   const n = aff.ngay, key = dayKey(), ok = n && typeof n === 'object' && Array.isArray(n.viec) && n.viec.length === 3 && n.viec.every((v) => v && DAILY.some((d) => d.id === v.id));
   if (ok && n.ngay === key) return n;
-  const old = ok ? n.viec.map((v) => v.id) : [], here = cast(), can = (d) => (!d.song || songs().length > 0) && (!d.two || here.length > 1) && (!d.wear || (aff.do.length > 0 && here.some((c) => ['linhnhi', 'lunette', 'mai'].includes(c))));
+  const old = ok ? n.viec.map((v) => v.id) : [], here = cast(), can = (d) => (!d.song || songs().length > 0) && (!d.two || here.length > 1) && (!d.wear || (aff.do.length > 0 && here.some(isDrawn)));
   const viec = ['nhe', 'choi', 'cung'].map((set) => { const all = DAILY.filter((d) => d.set === set && can(d)), l = all.filter((d) => !old.includes(d.id)), q = l.length ? l : all; return { id: q[Math.floor(Math.random() * q.length)].id, co: 0 }; }); // tránh trùng việc hôm trước
   aff.ngay = { ngay: key, viec, da: [], bao: false }; lateAff(); return aff.ngay;
 }
@@ -275,7 +275,8 @@ function place() {
 function pushCfg() { saveCfg(); win.webContents.send('config', cfg); refreshTray(); }
 
 function reloadAll() { loadFits(); if (alive(panel)) panel.webContents.send('tu', fits.list); cfg = loadCfg(); refreshTray(); win.webContents.reload(); }
-const allChars = () => [{ id: 'linhnhi', label: 'Linh Nhi' }, { id: 'lunette', label: 'Lunette' }, { id: 'mai', label: 'Mai' }, ...imageChars()];
+const DRAWN = [{ id: 'linhnhi', label: 'Linh Nhi' }, { id: 'lunette', label: 'Lunette' }, { id: 'mai', label: 'Mai' }], isDrawn = (id) => DRAWN.some((c) => c.id === id); // nhân vật vẽ sẵn: mặc được đồ, có quà thân thiết
+const allChars = () => [...DRAWN, ...imageChars()];
 
 // Menu ở khay hệ thống (dự phòng, dùng kiểu mặc định của Windows)
 function buildMenu() {
@@ -395,7 +396,7 @@ function openMenu() {
   panel.webContents.send('menu:open', menuData()); if (alive(win)) win.webContents.send('mo');
 }
 function menuData() {
-  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: id === 'linhnhi' || id === 'lunette' })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
+  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: isDrawn(id) })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
 }
 function placePanel(h, fresh) {
   const s = cfg.viTriMenu, keep = s && Number.isFinite(s.x) && Number.isFinite(s.y), b = panel.getBounds();
@@ -500,7 +501,7 @@ if (!app.requestSingleInstanceLock()) {
     protocol.handle('nhac', serveSong);
     ipcMain.handle('nhac:ds', () => songs()); ipcMain.on('nhac', (_e, type, v) => onMusic(type, v)); ipcMain.on('nhac:mo', (_e, at) => openMusic(at && Number.isFinite(at.x) && Number.isFinite(at.y) ? at : null));
     ipcMain.on('nhac:tt', (_e, s) => { if (alive(music) && music.isVisible()) music.webContents.send('nhac:tt', s); }); ipcMain.on('nhac:tat', () => { if (alive(music)) music.hide(); });
-    ipcMain.handle('photo', () => ({ cfg, all: allChars().map(({ id, label }) => ({ id, label })), cast: cast(), have: haveAll(), bac: { linhnhi: bondOf('linhnhi'), lunette: bondOf('lunette'), mai: bondOf('mai') }, own: { linhnhi: ownList('linhnhi'), lunette: ownList('lunette'), mai: ownList('mai') } }));
+    ipcMain.handle('photo', () => ({ cfg, all: allChars().map(({ id, label }) => ({ id, label })), cast: cast(), have: haveAll(), bac: Object.fromEntries(DRAWN.map((c) => [c.id, bondOf(c.id)])), own: Object.fromEntries(DRAWN.map((c) => [c.id, ownList(c.id)])) }));
     ipcMain.handle('photo:save', (_e, buf) => savePhoto(buf));
     ipcMain.handle('photo:copy', async (_e, buf) => { const b = Buffer.from(buf); if (!isPng(b)) return false; try { await clipboard.write([new ClipboardItem({ 'image/png': new Blob([b], { type: 'image/png' }) })]); return true; } catch (e) { console.error(e); return false; } });
     ipcMain.on('photo:dir', () => { fs.mkdirSync(DIR_PIC, { recursive: true }); shell.openPath(DIR_PIC); });
