@@ -101,6 +101,7 @@ function onAct(name, arg) {
   if (name === 'unfocus') { focus.stop(false); return; }
   if (name === 'goive') { if (playing()) stopGames(); if (duo.now) duo.now.cancel(); pets.forEach((p, i) => { if (grab && grab.pet === p) return; p.y = p.H * 1.2; p.home(innerWidth / 2 + (i - (pets.length - 1) / 2) * p.H * 0.95); }); return; }
   if (name === 'troi') { if (sky.on === arg) { sky.stop(); return; } if (TROI[arg]) { if (playing()) stopGames(); if (duo.now) duo.now.cancel(); sky.start(arg, true); } return; }
+  if (name === 'vo' && arg && arg.mac) { if (duo.now && duo.now.name === 'vo_' + arg.id) { duo.now.cancel(); return; } if (dienVo(arg.id, arg.mac)) { duo.nextPlay = T + 300; chibi.task('ru', 1); } return; }
   if (name === 'vo') { if (duo.now && duo.now.name.startsWith('vo_')) { duo.now.cancel(); return; } const r = findPlay(); if (r && startPlay(r)) { duo.nextPlay = T + 300; chibi.task('ru', 1); } return; }
   if (name === 'duo') { if (duo.now && duo.now.name === arg) { duo.now.cancel(); return; } if (arg === 'tea') tea.many = true; if (duo.play(arg)) chibi.task('ru', 1); return; }
   if (name === 'dance') chibi.task('mua', 1); stopGames(); for (const p of pets) p.act(name);

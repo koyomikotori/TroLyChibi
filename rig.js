@@ -266,6 +266,19 @@ window.createRig = function (design) {
         else if (u < 7.1) { view.hold = 'gun'; view.gunRot = -96; g.aL = 10; g.eL = 84; g.aR = 40; g.eR = 74; g.head = -6; g.lookX = -0.6; mouth = 'small'; if (u > 6.2) eyes = 'eShut'; }
         else if (u < 7.7) { view.hold = 'gun'; view.gunRot = -96 - (u - 7.1) * 1300; g.aL = -40; g.eL = 10; g.aR = 40; g.eR = 74; }
         else { g.aL = -40; g.eL = 74; g.aR = 40; g.eR = -74; g.head = 9; g.lean = 3; eyes = 'eShut'; }
+      } else if (a === 'sontinh') { // giơ gậy lên cao rồi giậm xuống, núi mọc
+        const w = u % 1.8, k = w < 0.6 ? w / 0.6 : w < 0.85 ? 1 : Math.max(0, 1 - (w - 0.85) / 0.12), e = k * k * (3 - 2 * k); view.spin = -14 + (1 - e) * 10; g.aL = -40 - 105 * e; g.eL = -4; g.aR = 50 + 90 * e; g.eR = 20; g.hip = HIP + 9 - e * 9; g.lean = -4 * e + (1 - e) * 5; g.head = -5 * e; g.lx = 13; g.rx = -14; g.brow = 5; mouth = e > 0.5 ? 'open' : 'smirk'; rate = 34;
+      } else if (a === 'thuytinh') { // đẩy sóng: hai tay lượn từ dưới lên
+        const z = u * 2.6, m = sin(z), n = cos(z); view.spin = -12 + m * 16; g.aL = -86 + m * 46; g.eL = 6 + n * 16; g.aR = 92 + m * 46; g.eR = 10 - n * 20; g.lean = n * 7; g.head = -n * 5; g.hip = HIP + 4 - Math.abs(m) * 4; g.sway = n * 5; g.brow = 5; mouth = m > 0 ? 'open' : 'smirk'; eyes = 'eOpen'; rate = 16; g.wing = 0.85 + 0.15 * m;
+      } else if (a === 'duongtang') { // chắp tay niệm kinh
+        const m = sin(t * 2); view.noCarry = true; rate = 12; g.hip = HIP + 1 + m; g.lx = -4; g.rx = 4; g.aL = 26; g.eL = 118; g.aR = -26; g.eR = -118; g.head = 4 + m * 1.5; eyes = 'eShut'; mouth = sin(t * 9) > 0 ? 'small' : 'o';
+      } else if (a === 'batgioi') { // cào ba nhát rồi xoa bụng
+        if (u < 4.2) { const w = u % 1.2, k = w < 0.35 ? w / 0.35 : Math.max(0, 1 - (w - 0.35) / 0.16); view.spin = -30 + k * 40 - (1 - k) * 34; g.aL = -52 - 88 * k; g.eL = 4; g.aR = 40 + 50 * k; g.eR = 40; g.lean = -9 * (1 - k) + 6 * k; g.hip = HIP + 8 - k * 5; g.lx = 14; g.rx = -14; g.brow = 5; mouth = 'open'; rate = 34; }
+        else { view.spin = 0; g.aL = -34; g.eL = 14; g.aR = -30 + sin(t * 8) * 9; g.eR = -96; g.lean = -5; g.head = s * 4; eyes = 'eHappy'; mouth = 'cat'; flush = 0.14; tint = '#ff8a9a'; }
+      } else if (a === 'soi') { // rình rồi ngửa cổ hú
+        const k = Math.min(1, Math.max(0, (u - 0.35) / 0.35)) * (u > 3.4 ? Math.max(0, 1 - (u - 3.4) / 0.3) : 1); view.noCarry = true; g.aL = 60 - 130 * k; g.eL = 70 - 40 * k; g.aR = -60 + 130 * k; g.eR = -70 + 40 * k; g.lean = 8 - 14 * k; g.head = 6 - 20 * k; g.hip = HIP + 10 - 9 * k; g.lx = 13; g.rx = -14; g.lookY = -k; g.brow = 6; eyes = k > 0.6 ? 'eShut' : 'eOpen'; mouth = k > 0.4 ? 'o' : 'open'; rate = 30;
+      } else if (a === 'thosan') { // đưa tù và lên thổi
+        const k = Math.min(1, u / 0.35), h = sin(t * 30) * (u % 1 > 0.3 ? 1 : 0); view.spin = 20 * k; g.aL = 34 * k; g.eL = 112 * k; g.aR = -40; g.eR = -74; g.lean = -5 * k + h * 0.5; g.head = -5 * k + h * 0.7; g.hip = HIP + 4; eyes = 'eSquint'; mouth = 'o'; flush = 0.16; tint = '#ff8a9a'; rate = 26;
       } else if (a === 'danh') { // bổ gậy tới trước (nhìn ngang)
         const k = u < 0.14 ? 0 : Math.min(1, (u - 0.14) / 0.1); g.aL = 158 - k * 88; g.eL = 8; g.aR = 120 - k * 60; g.eR = 20; view.spin = 128 - k * 44; g.lean = -8 + k * 20; g.head = -k * 6; g.lx = 12 + k * 8; g.rx = -14; g.hip = HIP + 5 + k * 5; g.brow = 6; mouth = 'open'; rate = 40;
       } else if (a === 'do') { view.spin = u * 1000; g.aL = 86 + s * 4; g.eL = 4; g.aR = 60; g.eR = 30; g.lean = -7; g.lx = 15; g.rx = -14; g.hip = HIP + 8; g.brow = 6; mouth = 'smirk'; // xoay gậy đỡ lửa

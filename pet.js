@@ -11,6 +11,7 @@ const CALM = ['idle', 'walk', 'sit', 'kneel', 'ledge', 'stretch', 'dance'];
 const COOKIE = (z) => `<svg viewBox="-30 -30 60 60" width="${z}" height="${z}" stroke="#33304a" stroke-width="4" stroke-linecap="round" fill="none" style="display:block"><circle r="25" fill="#e0a45a"/><path d="M-15.0 -11.2 Q-7.5 -20.0 3.8 -19.0" stroke="#f7d59c" stroke-width="3"/><g fill="#7a4a2a" stroke="none"><circle cx="-10.0" cy="-5.0" r="4.0"/><circle cx="8.8" cy="-8.8" r="3.5"/><circle cx="11.2" cy="6.2" r="4.0"/><circle cx="-1.2" cy="11.2" r="4.0"/><circle cx="-13.8" cy="10.0" r="2.5"/><circle cx="1.2" cy="0.0" r="3.0"/></g></svg>`;
 const SIDE = ['phantrang', 'walk', 'tea', 'stroll', 'hunt', 'aim', 'talk', 'hifive', 'hug', 'offer', 'sit', 'ledge', 'sleep', 'read', 'tired'];
 
+const NUINHO = (z) => `<svg viewBox="0 0 60 56" width="${z}" stroke="#33304a" stroke-width="3" stroke-linejoin="round" style="display:block"><path d="M3 56 L22 10 L32 26 L42 14 L57 56Z" fill="#8f7a5c"/><path d="M15 27 L22 10 L32 26 L42 14 L48 31 L41 27 L34 36 L26 28 L20 33Z" fill="#fff" stroke-width="2.400"/></svg>`;
 class Pet {
   constructor(id, label, art) {
     Object.assign(this, { id, label, art, state: 'fall', since: 0, until: Infinity, x: 0, y: 0, vx: 0, vy: 0, dir: 1, target: 0, dist: 0, rot: 0, spin: 0, lie: 0, swing: 0,
@@ -25,7 +26,7 @@ class Pet {
   }
   remove() { this.dropGift(); if (this.basket) this.basket.remove(); this.hush(); clearTimeout(this.bubbleTimer); this.root.remove(); this.bubble.remove(); this.tag.remove(); }
   get H() { return this.duelH || cfg.chieuCao; }
-  dress(w) { if (w) this.worn = w; this.suit = ITEMS.setOf(this.worn); if (this.art.wear) this.art.wear({ ...this.worn, ...this.party, ...(this.hat ? { dau: 'mucaoboi' } : {}) }); }
+  dress(w) { if (w) this.worn = w; const mac = this.muon || this.worn; this.suit = ITEMS.setOf(mac); if (this.art.wear) this.art.wear({ ...mac, ...this.party, ...(this.hat ? { dau: 'mucaoboi' } : {}) }); }
   get half() { return this.H * 0.36; }
   get ph() { return this.art.size().h; }
   get pw() { return this.art.size().w; }
@@ -49,7 +50,7 @@ class Pet {
     return [...(Array.isArray(all) ? all : []), ...(Array.isArray(extra) ? [...extra, ...extra] : [])];
   }
   say(event, vars = {}, force = true, luon = false) {
-    this.im = false; if (juke.playing && !luon) { if (!['nhodan', 'pinyeu', 'nhac'].includes(event)) return; this.im = true; } // đang nghe nhạc thì im lặng; việc cần nhắc chỉ hiện chữ
+    this.im = false; if (juke.playing && !luon && !(duo.now && this.script === duo.now && duo.now.name.startsWith('vo_'))) { if (!['nhodan', 'pinyeu', 'nhac'].includes(event)) return; this.im = true; } // đang nghe nhạc thì im lặng; việc cần nhắc chỉ hiện chữ
     if (!force && this.talking()) return;
     const ls = this.lines(event); let clip = null;
     if (cfg.giong === 'file' && !this.im) {
@@ -161,9 +162,9 @@ class Pet {
     const m = this.H * 1.3, wide = o.wide ? Math.min(innerWidth * 0.36, 620) : this.H * 1.05; this.air = { lift: 0.85, wob: 0.17, dur: 9.5, sp: 1.35, fx: 'moon', pose: 'glide', ...o, wide, x: clampTo(this.x, Math.max(m, wide + this.half), innerWidth - Math.max(m, wide + this.half)), y: this.y, x0: this.x }; this.air.lift = Math.min(this.air.lift, Math.max(0.12, this.y / this.H - 1.02 - this.air.wob)); this.perch = null; this.set('phantrang');
   }
   perform(id) { // tiết mục của bộ trang phục đang mặc
-    this.say('bo' + id); this.boDone = 0; this.boAct = id; this.boPose = '';
+    this.say('bo' + id); this.boDone = 0; this.boAct = id === 'mynuong' ? 'mualua' : id; this.boPose = ''; this.boBo = id;
     if (id === 'phuthuy') this.fly({ pose: 'cuoichoi', wide: true, lift: 0.95, sp: 0.95, dur: 11 }); else if (id === 'hangnga') this.fly({ lift: 1.15, wob: 0.08, sp: 0.6, fx: 'petal', dur: 11 }); else if (id === 'natra') this.fly({ wide: true, lift: 0.14, wob: 0.03, sp: 1.9, fx: 'fire', dur: 8.5 });
-    else { this.set('bo', { tethien: 7.2, giong: 6, thachsanh: 11, rung: 7.2, medusa: 6, holy: 9, arthur: 5, sam: 4.5, taysung: 8.6 }[id] || 5); if (id === 'taysung') this.art.gun(`<g transform="scale(1.15)">${gunOf(this)}</g>`); if (id === 'rung' || id === 'taysung') { const a = this.x, b = innerWidth - this.x; this.dir = b > a ? 1 : -1; } }
+    else { this.set('bo', { tethien: 7.2, giong: 6, thachsanh: 11, rung: 7.2, medusa: 6, holy: 9, arthur: 5, sam: 4.5, taysung: 8.6, sontinh: 5.4, thuytinh: 6, mynuong: 7, duongtang: 6.5, batgioi: 6, soi: 4.6, thosan: 4.4 }[id] || 5); if (id === 'taysung') this.art.gun(`<g transform="scale(1.15)">${gunOf(this)}</g>`); if (id === 'rung' || id === 'taysung') { const a = this.x, b = innerWidth - this.x; this.dir = b > a ? 1 : -1; } }
     return true;
   }
   stepCookie() { // tung bánh lên cao rồi há miệng đớp
@@ -186,6 +187,13 @@ class Pet {
     else if (a === 'medusa' && once(1, 1)) { emit('star', 6, this.x + this.dir * H * 0.3, up, 20); for (const p of pets) if (p !== this && !p.script && !p.trip && CALM.includes(p.state) && Math.abs(p.y - this.y) < H) { p.stone = T + 4.6; emit('dust', 8, p.x, p.y - p.H * 0.4, p.H * 0.3); } }
     else if (a === 'holy' && this.every('bo', dt, 0.09)) { const r = u * 2.6 + rand(-0.1, 0.1); emit('foxfire', 1, this.x + Math.cos(r) * H * 0.62, this.y - H * 0.35 + Math.sin(r) * H * 0.2, 3); }
     else if (a === 'but') { if (once(1, 0.5)) emit('puff', 9, this.x, this.y - H * 0.3, H * 0.4); if (this.every('bo', dt, 0.12)) emit(Math.random() < 0.5 ? 'star' : 'moon', 1, this.x, up, H * 0.6); }
+    else if (a === 'mualua' && this.boBo === 'mynuong' && !this.script) { if (this.every('bo', dt, 0.2)) emit(Math.random() < 0.6 ? 'petal' : 'moon', 1, this.x, up - H * 0.2, H * 0.5); }
+    else if (a === 'sontinh') { const n = Math.floor(u / 1.8); if (once(n + 1, n * 1.8 + 0.85)) { emit('dust', 12, this.x + this.dir * H * 0.3, this.y - 5, H * 0.5); emit('star', 5, this.x, up - H * 0.3, H * 0.4); gunSound('boom'); if (!this.script) for (const s of [-1, 1]) flyEl(NUINHO(H * 0.42), `left:0;top:0`, [0, 1, 1, 0].map((k, i) => ({ transform: `translate(${this.x + s * H * (0.62 + n * 0.12) - H * 0.21}px, ${this.y - H * 0.4 * k}px) scaleY(${k ? 1 : 0.1})`, opacity: k || (i ? 0 : 1), offset: [0, 0.18, 0.8, 1][i] })), 1700); } }
+    else if (a === 'thuytinh') { if (this.every('bo', dt, 0.09)) emit('giot', 2, this.x + Math.sin(u * 2.4) * H * 0.6, this.y - H * 0.95, H * 0.12); if (once(1, 0.3) || once(2, 2.6)) gunSound('splash'); }
+    else if (a === 'duongtang' && this.every('bo', dt, 0.3)) emit(Math.random() < 0.5 ? 'moon' : 'star', 1, this.x, up - H * 0.25, H * 0.45);
+    else if (a === 'batgioi') { const n = Math.floor(u / 1.2); if (u < 4.4 && once(n + 1, n * 1.2 + 0.5)) { emit('dust', 6, this.x - this.dir * H * 0.45, this.y - 5, H * 0.2); gunSound('hit'); } }
+    else if (a === 'soi') { if (once(1, 0.7)) { gunSound('go'); emit('moon', 5, this.x, this.y - H * 1.05, H * 0.35); } if (u > 0.7 && u < 3 && this.every('bo', dt, 0.24)) emit('note', 1, this.x, this.y - H * 1.05, H * 0.25); }
+    else if (a === 'thosan') { if (u > 0.5 && u < 3.6 && this.every('bo', dt, 0.26)) emit('note', 1, this.x + this.dir * H * 0.42, this.y - H * 0.62, 12); if (once(1, 0.5) || once(2, 1.5) || once(3, 2.5)) gunSound('go'); }
     else if ((a === 'tam' || a === 'khando') && this.every('bo', dt, 0.6)) emit(a === 'tam' ? 'petal' : 'heart', a === 'tam' ? 3 : 1, this.x - this.dir * H * 0.3, up, H * 0.25);
   }
   stepMoon(dt) { // bay lượn hình số tám, rắc phấn trăng
@@ -258,7 +266,7 @@ class Pet {
     // bám theo mặt đất / cửa sổ
     const s = this.seg();
     if (s === false) { this.drop(); this.say('roi', {}, false); return; }
-    this.y = s ? s.y : FLOOR();
+    this.y = s ? s.y : FLOOR() - (this.nang || 0); // nang: đang đứng trên núi trong vở Sơn Tinh
     if (!s) this.x = clampTo(this.x, this.half, innerWidth - this.half);
     if (st === 'walk') {
       if (cfg.dungYen && !this.script && !this.goal) { this.set('idle', 2); return; }

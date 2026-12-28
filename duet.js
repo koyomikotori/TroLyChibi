@@ -1,11 +1,24 @@
 // Diễn chung theo bộ: hai NPC mặc đúng hai bộ của một vở thì diễn với nhau.
 // Danh sách vở nằm trong items.js (PLAYS), lời thoại trong loi-thoai.json (các dòng bắt đầu bằng "vo").
-const playOf = (a, b) => { for (const v of ITEMS.PLAYS) { const x = a.suit && a.suit.id, y = b.suit && b.suit.id; if (x === v.a && y === v.b) return [v, a, b]; if (x === v.b && y === v.a) return [v, b, a]; } return null; };
-const findPlay = (who) => { for (const a of pets) for (const b of pets) if (a !== b && (!who || a === who)) { const r = playOf(a, b); if (r) return r; } return null; };
+const VAI = (v) => [v.a, v.b, v.c].filter(Boolean); // các vai của một vở
+function ghepVai(v, l) { // tìm trong nhóm l ai đang mặc sẵn bộ của từng vai
+  const r = []; for (const k of VAI(v)) { const p = l.find((q) => !r.includes(q) && q.suit && q.suit.id === k); if (!p) return null; r.push(p); } return [v, ...r];
+}
+const playOf = (...l) => { for (const v of ITEMS.PLAYS) if (VAI(v).length === l.length) { const r = ghepVai(v, l); if (r) return r; } return null; };
+const findPlay = (who) => { for (const v of ITEMS.PLAYS) { const r = ghepVai(v, who ? [who, ...pets.filter((p) => p !== who)] : pets); if (r && (!who || r.includes(who))) return r; } return null; };
 function startPlay(r) { // xuống đất hết rồi mới diễn, vì cần chỗ rộng
-  const [v, a, b] = r, ok = () => [a, b].every((p) => pets.includes(p) && !BUSY.includes(p.state) && !p.trip) && !playing() && !focus.on && !fest.on; if (!ok()) return false;
-  a.stay = b.stay = null; if (!a.perch && !b.perch) return duo.play('vo_' + v.id, [a, b]);
-  for (const p of [a, b]) if (p.perch) p.drop(); let n = 0; const go = () => { if (a.perch || b.perch || !ok()) { if (++n < 8) setTimeout(go, 500); return; } const q = playOf(a, b); if (q) duo.play('vo_' + v.id, [a, b]); }; setTimeout(go, 1600); return true;
+  const [v, ...q] = r, ok = () => q.every((p) => pets.includes(p) && !BUSY.includes(p.state) && !p.trip) && !playing() && !focus.on && !fest.on; if (!ok()) return false;
+  for (const p of q) p.stay = null; if (!q.some((p) => p.perch)) return duo.play('vo_' + v.id, q);
+  for (const p of q) if (p.perch) p.drop(); let n = 0; const go = () => { if (q.some((p) => p.perch) || !ok()) { if (++n < 8) setTimeout(go, 500); else coiDo(q); return; } if (ghepVai(v, q)) duo.play('vo_' + v.id, q); else coiDo(q); }; setTimeout(go, 1600); return true;
+}
+/* ---- Mượn trang phục diễn: mặc tạm, diễn xong mặc lại đồ cũ ---- */
+const khoi = (p) => { emit('puff', 9, p.x, p.y - p.H * 0.5, p.H * 0.35); emit('star', 6, p.x, p.y - p.H * 0.6, p.H * 0.35); };
+function coiDo(l) { for (const p of l) if (p.muon) { p.muon = null; p.dress(); khoi(p); } }
+function dienVo(id, mac) { // mac: [{ npc, w }] theo thứ tự vai
+  const v = ITEMS.PLAYS.find((k) => k.id === id), q = mac.map((m) => pets.find((p) => p.id === m.npc)); if (!v || q.some((p) => !p || !p.greeted) || new Set(q).size !== VAI(v).length) return false;
+  stopGames(); if (ban.now) ban.end(true); if (duo.now) duo.now.cancel(); for (const p of q) if (p.trip || BUSY.includes(p.state)) return false;
+  q.forEach((p, i) => { p.interrupt(); p.stay = null; p.chaseEnd = 0; p.set('happy', 1.2); const w = mac[i].w, da = VAI(v)[i] === (p.suit && p.suit.id); if (!da) { p.muon = w; p.dress(); khoi(p); } }); gunSound('go');
+  setTimeout(() => { if (!startPlay([v, ...q])) coiDo(q); }, 900); return true;
 }
 const pose = (p, act, native = '') => { p.boAct = act; p.boPose = native; p.boDone = 99; p.set('bo'); };
 const wait = (sec, fn) => { const t0 = T; return () => { const u = T - t0; if (fn) fn(Math.min(1, u / sec)); return u >= sec; }; };
@@ -67,3 +80,4 @@ SCENES.vo_butten = function* (a, b) { // Cô Tấm khóc, Ông Bụt hiện ra t
   } finally { a.root.style.opacity = ''; if (el) el.remove(); }
 };
 function reward(id) { chibi.play(id); }
+

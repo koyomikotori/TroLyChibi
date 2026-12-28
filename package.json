@@ -1,7 +1,7 @@
 {
   "name": "tro-ly-chibi",
   "productName": "TroLyChibi",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "description": "Trợ lý chibi đi lại trên màn hình Windows, chạy hoàn toàn trên máy",
   "private": true,
   "main": "main.js",

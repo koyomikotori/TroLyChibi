@@ -19,13 +19,13 @@ const duo = {
   step() {
     if (this.now) { this.now.step(); return; }
     if (T < this.next) return; const q = this.pair(); if (!q) { this.next = T + 2; return; }
-    this.next = T + rand(22, 50) / Math.max(1, pets.length - 1); const r = playOf(q[0], q[1]); if (r && T > (this.nextPlay || 0) && !world.busy && !cfg.dungYen) { this.nextPlay = T + rand(240, 420); if (startPlay(r)) return; } // mặc đúng bộ thì lâu lâu tự diễn chung
+    this.next = T + rand(22, 50) / Math.max(1, pets.length - 1); const r = playOf(...q) || findPlay(q[0]); if (r && r.slice(1).every((p) => this.free(p)) && T > (this.nextPlay || 0) && !world.busy && !cfg.dungYen) { this.nextPlay = T + rand(240, 420); if (startPlay(r)) return; } // mặc đúng bộ thì lâu lâu tự diễn chung
     if (!world.busy && Math.random() < 0.3) { const l = pets.filter((p) => p.perch === q[0].perch && this.free(p)); if (l.length > 2 && !q[0].perch) { this.play(pick(TRIO), l.slice(0, 3)); return; } } // đủ ba bạn thì chơi cả nhóm
     if (T > tea.nextAuto && !q[0].perch && !world.busy) { tea.nextAuto = T + rand(900, 1600); this.play('tea', q); return; }
     this.play(pick(['chat', 'chat', 'hifive', 'dance', 'hug', 'tag', 'gift']), q);
   },
   play(name, q) {
-    const n = TRIO.includes(name) ? 3 : 2; if (!SCENES[name] || pets.length < n || playing()) return false;
+    const vo = name.startsWith('vo_') && ITEMS.PLAYS.find((v) => 'vo_' + v.id === name), n = TRIO.includes(name) || (vo && vo.c) ? 3 : 2; if (!SCENES[name] || pets.length < n || playing()) return false;
     if (this.now) this.now.cancel();
     if (!q) { // theo lệnh từ menu: gọi hai bạn bất kỳ không bận, xuống đất rồi chơi
       const l = pets.filter((p) => !BUSY.includes(p.state)).sort(() => Math.random() - 0.5).slice(0, n); if (l.length < n) return false; q = l;

@@ -217,6 +217,11 @@ async function hoiTroi() { // 30 phút hỏi một lần; mất mạng thì 10 p
   let r = null; try { r = await meteo.xem(cfg.noiO); } catch {} if (lan !== troiLan) return;
   if (r) troi = r; troiLoi = !r; sendTroi(); troiHen = setTimeout(hoiTroi, r ? 1800000 : 600000);
 }
+function macVo(id, vai) { // ai đóng vai gì: chọn đồ cho từng vai từ tủ, thiếu món nào thì thôi
+  const v = PLAYS.find((q) => q.id === id), ks = v && [v.a, v.b, v.c].filter(Boolean); if (!v || !Array.isArray(vai) || vai.length !== ks.length || new Set(vai).size !== ks.length || !vai.every((c) => isDrawn(c) && cast().includes(c))) return null; const out = [];
+  for (const [i, k] of ks.entries()) { const w = {}, cur = wearOf(vai[i]); for (const n of SETS.find((q) => q.id === k).need) { const l = (Array.isArray(n) ? n : [n]).filter((j) => owns(j, vai[i])), it = l.find((j) => Object.values(cur).includes(j)) || l[0]; if (!it) return null; w[WEAR[it].slot] = it; } out.push({ npc: vai[i], w }); }
+  return out;
+}
 function toggleMate(id) { // thả thêm hoặc cho về, không cần nạp lại
   const l = cfg.banDongHanh; if (l.includes(id)) cfg.banDongHanh = l.filter((k) => k !== id); else if (id !== cfg.nhanVat && l.length < 3) cfg.banDongHanh = [...l, id]; else return;
   saveCfg(); refreshTray(); win.webContents.send('cast', cast());
@@ -423,7 +428,8 @@ let nhip = null; if (!aff.nhip || typeof aff.nhip !== 'object' || Array.isArray(
 function xongNhip(r) { // lưu kỷ lục từng bài, thưởng sao theo hạng
   const H = { D: 0, C: 2, B: 4, A: 6, S: 8, SS: 10 }, M = { de: 0.7, tb: 1, kho: 1.4 }; if (!r || typeof r.id !== 'string' || r.id.length > 400 || !(r.hang in H) || !(r.muc in M) || ![r.diem, r.ty, r.max, r.not].every(Number.isFinite)) return null;
   const sao = r.not >= 40 ? Math.round(H[r.hang] * M[r.muc]) : 0, b = Object.hasOwn(aff.nhip, r.id) ? aff.nhip[r.id] : (aff.nhip[r.id] = {}), old = b[r.muc], moi = r.diem > 0 && (!old || r.diem > old.diem); if (moi) b[r.muc] = { diem: Math.round(r.diem), ty: Math.round(r.ty * 10) / 10, hang: r.hang, max: r.max };
-  aff.sao += sao; lateAff(); doTask('van', 'nhip'); return { sao, moi, ky: aff.nhip };
+  const cs = aff.chiSo, them = (k, v, add) => { cs[k] = add ? (+cs[k] || 0) + v : Math.max(+cs[k] || 0, v); }; them('nhip_xong', 1, true); them('nhip_combo', Math.round(r.max)); if (r.thang) { them('nhip_thang', 1, true); if (r.muc === 'kho') them('nhip_kho', 1); } if (r.not >= 40 && (r.hang === 'S' || r.hang === 'SS')) them('nhip_s', 1);
+  aff.sao += sao; lateAff(); checkMarks(); doTask('van', 'nhip'); return { sao, moi, ky: aff.nhip };
 }
 function openNhip() { // game nhịp cần bàn phím nên mở cửa sổ riêng
   if (alive(nhip)) { if (nhip.isMinimized()) nhip.restore(); nhip.focus(); return; }
@@ -482,7 +488,7 @@ const VALID = {
 function onMenu(type, v) {
   if (type === 'size') sizePanel(v);
   else if (['grab', 'drag', 'drop', 'home'].includes(type)) dragPanel(type);
-  else if (type === 'act') { closePanel(); const a = Array.isArray(v) ? v : [v]; if (a[0] === 'photo') { openPhoto(); return; } if (a[0] === 'nhip') { openNhip(); return; } win.webContents.send('act', a[0], a[1]); }
+  else if (type === 'act') { closePanel(); const a = Array.isArray(v) ? v : [v]; if (a[0] === 'photo') { openPhoto(); return; } if (a[0] === 'nhip') { openNhip(); return; } if (a[0] === 'vo' && a[1]) { const m = macVo(a[1].id, a[1].vai); if (m) win.webContents.send('act', 'vo', { id: a[1].id, mac: m }); return; } win.webContents.send('act', a[0], a[1]); }
   else if (type === 'timnoi') { const q = String(v || ''); meteo.tim(q).then((l) => ({ q, l }), () => ({ q, loi: true })).then((r) => { if (alive(panel)) panel.webContents.send('menu:noi', r); }); }
   else if (type === 'nho') themDan(v);
   else if (type === 'nhobo') xongDan(v, 'xong');
@@ -556,7 +562,7 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle('photo', () => ({ cfg, all: allChars().map(({ id, label }) => ({ id, label })), cast: cast(), have: haveAll(), bac: Object.fromEntries(DRAWN.map((c) => [c.id, bondOf(c.id)])), own: Object.fromEntries(DRAWN.map((c) => [c.id, ownList(c.id)])) }));
     ipcMain.handle('photo:save', (_e, buf) => savePhoto(buf));
     ipcMain.handle('photo:copy', async (_e, buf) => { const b = Buffer.from(buf); if (!isPng(b)) return false; try { await clipboard.write([new ClipboardItem({ 'image/png': new Blob([b], { type: 'image/png' }) })]); return true; } catch (e) { console.error(e); return false; } });
-    ipcMain.on('vuon', (_e, d) => { if (aff.vuon) { aff.vuon = sachVuon(d, aff.vuon.o.length); lateAff(); } }); ipcMain.handle('vuon:mua', (_e, k, c) => muaVuon(k, c)); ipcMain.handle('vuon:sao', () => aff.sao);
+    ipcMain.on('vuon', (_e, d) => { if (aff.vuon) { aff.vuon = sachVuon(d, aff.vuon.o.length); const s = Object.values(aff.vuon.so), n = s.reduce((x, q) => x + q[0], 0), cs = aff.chiSo; if (n !== cs.vuon_hai) { cs.vuon_hai = n; cs.vuon_loai = s.length; cs.vuon_vang = s.reduce((x, q) => x + q[2], 0); checkMarks(); } lateAff(); } }); ipcMain.handle('vuon:mua', (_e, k, c) => muaVuon(k, c)); ipcMain.handle('vuon:sao', () => aff.sao);
     ipcMain.handle('nhip', () => { const id = isDrawn(cfg.nhanVat) ? cfg.nhanVat : (cast().find(isDrawn) || 'linhnhi'); const doi = [id, ...cast().filter((c) => c !== id && isDrawn(c))]; return { cfg, songs: songs(), npc: { id, ten: DRAWN.find((c) => c.id === id).label }, doi: doi.map((c) => ({ id: c, wear: wearOf(c) })), tu: fits.list, ky: aff.nhip }; }); ipcMain.handle('nhip:xong', (_e, r) => xongNhip(r)); ipcMain.on('nhip:tre', (_e, v) => { if (Number.isFinite(v) && Math.abs(v) <= 400) { cfg.nhipTre = Math.round(v); clearTimeout(saveTimer); saveTimer = setTimeout(saveCfg, 400); } });
     ipcMain.on('photo:dir', () => { fs.mkdirSync(DIR_PIC, { recursive: true }); shell.openPath(DIR_PIC); });
     ipcMain.handle('char', (_e, id) => charData(id));
