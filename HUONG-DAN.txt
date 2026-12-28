@@ -42,9 +42,12 @@ CHƠI CÙNG
                    được 30 sao. Muốn xem lại thì bấm nút Biểu diễn.
   Chơi cả nhóm   : có từ ba NPC trở lên thì các bạn tự họp mặt, tung còn, làm làn sóng.
                    Gọi ngay: menu -> NPC -> Cả nhóm.
+  Món có phép    : Kiếm ánh trăng, Mây ngũ sắc, Vương miện ngân hà, Rồng con,
+                   Cánh phượng hoàng. Mặc vào rồi bấm tiết mục riêng để xem phép;
+                   rồng con lâu lâu tự phun lửa. Mây ngũ sắc và Thảm bay thì đi là lướt.
   Vở diễn        : menu -> NPC -> Vở diễn. Chọn vở, chọn ai đóng vai nào rồi bấm Diễn.
                    Có đủ đồ trong tủ thì các bạn tự mặc, diễn xong mặc lại đồ cũ.
-                   Có 4 vở hai người và 3 vở ba người. Mặc sẵn đúng bộ thì lâu lâu các bạn tự diễn.
+                   Có 8 vở hai người và 3 vở ba người. Bạn nào không diễn thì ngồi xem. Mặc sẵn đúng bộ thì lâu lâu các bạn tự diễn.
   Nhịp điệu      : menu -> Chơi -> Nhịp điệu. Dùng nhạc trong thư mục nhac, ứng dụng tự nghe rồi xếp nốt.
                    Bấm phím mũi tên hoặc D F J K khi nốt chạm hàng trên cùng; nốt có đuôi thì giữ phím.
                    NPC hát trước, tới lượt bạn thì đáp lại. Esc để tạm dừng.

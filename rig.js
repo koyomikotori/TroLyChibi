@@ -11,7 +11,7 @@ window.createRig = function (design) {
   holder.innerHTML = `
 <svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg" stroke="${O}" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" style="overflow:visible">
  <defs><clipPath id="${uid}h"><path data-p="clipH"/></clipPath><clipPath id="${uid}f"><path d="M66 104 C64 140 92 160 124 160 C156 160 180 140 178 104 C176 70 150 62 122 62 C92 62 68 72 66 104Z"/></clipPath><clipPath id="${uid}b"><path data-p="clipB"/></clipPath></defs>
- <g transform="translate(8 0)">
+ <g transform="translate(8 0)"><g data-p="san"></g><g data-p="khoi" style="display:none"><path d="M98 200 Q92 226 108 244 Q124 256 112 270 Q104 280 88 284 Q112 296 134 284 Q156 266 142 246 Q150 226 146 200Z" fill="#a78bf0"/><path d="M108 214 Q108 232 122 246 Q134 262 122 276 M136 214 Q136 226 132 236" fill="none" stroke="#d9c8f5" stroke-width="5"/><g fill="#d9c8f5" stroke-width="2.6"><circle cx="82" cy="276" r="7"/><circle cx="150" cy="284" r="6"/></g></g>
   <g data-p="upBack">
     <g data-p="umb" style="display:none"></g>
     <path data-p="gownB" style="display:none"/>
@@ -130,13 +130,15 @@ window.createRig = function (design) {
   let blinkAt = 2, last = 0;
   function pose(state, t, talking, c = {}) {
     const dt = Math.min(0.05, Math.max(0, t - last)); last = t;
-    view.spin = view.gunRot = undefined; view.gunUp = 0; view.umb = false; view.hold = ''; view.noCarry = ['gather', 'hang', 'sleep', 'hug', 'chew', 'drag', 'tired', 'kneel', 'sulk', 'duel', 'aimgun', 'ouch', 'giveup', 'culet', 'phung'].includes(state) || !!c.kneel; simDt = dt; if (c.env) env = c.env; view.belt = ['duel', 'aimgun', 'ouch', 'giveup'].includes(state) || !!c.belt;
+    view.spin = view.gunRot = undefined; view.gunUp = 0; view.umb = false; view.khoi = false; view.hold = ''; view.noCarry = ['gather', 'hang', 'sleep', 'hug', 'chew', 'drag', 'tired', 'kneel', 'sulk', 'duel', 'aimgun', 'ouch', 'giveup', 'culet', 'phung'].includes(state) || !!c.kneel; simDt = dt; if (c.env) env = c.env; view.belt = ['duel', 'aimgun', 'ouch', 'giveup'].includes(state) || !!c.belt;
     const g = { ...REST }; let rate = 14, eyes = 'eOpen', mouth = 'smirk', flush = 0, tint = '#ff5a5a', back = !!c.back, sideOn = !!c.side && !c.back, legs = true, prop = false, kneel = false;
     const u = c.u || 0; // giây kể từ lúc vào trạng thái
     g.lookX = c.lookX || 0; g.lookY = c.lookY || 0;
     g.ant = sin(t * 2.3) * 4; g.wing = 1 - 0.12 * (0.5 + 0.5 * sin(t * 2.2));
 
-    if (state === 'walk') {
+    if (state === 'walk' && sanOn) { // đứng trên mây, trên thảm thì lướt chứ không bước
+      const m = sin(t * 3.2); rate = 12; g.lx = 13; g.rx = -13; g.hip = HIP + 4 + m * 1.5; g.lean = c.run ? 12 : 7; g.head = -5 + m; g.aL = -34 + m * 5; g.eL = -12; g.aR = 30 + m * 5; g.eR = 26; g.hem = -9; g.ant = -8; g.wing = 0.85 + 0.12 * m; mouth = c.run ? 'open' : 'cat';
+    } else if (state === 'walk') {
       rate = 40;
       const ph = (c.dist || 0) / CYCLE, L = foot(ph), R = foot(ph + 0.5), sw = cos(ph * PI2);
       g.lx = L.x; g.ly = L.y; g.la = L.a; g.rx = R.x; g.ry = R.y; g.ra = R.a;
@@ -292,6 +294,26 @@ window.createRig = function (design) {
         const m = sin(t * 2.2); view.noCarry = true; rate = 10; g.hip = HIP + 2 + m; g.lx = -6; g.rx = 6; g.aL = -34 + m * 5; g.eL = -58; g.aR = 34 + m * 5; g.eR = 58; g.head = m * 6; g.lookY = -1; g.lookX = m * 0.8; mouth = 'open'; if (u % 3.4 > 2.2) { eyes = 'eHappy'; mouth = 'cat'; } g.wing = 0.85 + 0.12 * m;
       } else if (a === 'neplanh') { // co ro, run cầm cập
         const m = sin(t * 36); view.noCarry = true; rate = 24; g.hip = HIP + 9; g.lx = 6; g.rx = -6; g.aL = 44; g.eL = 112; g.aR = -44; g.eR = -112; g.lean = m * 1.5; g.head = 5 - m * 1.4; eyes = u % 2.4 < 1.3 ? 'eSquint' : 'eOpen'; mouth = 'wave'; g.brow = -2; g.ant = -10; g.wing = 0.5; flush = 0.12; tint = '#ff8a9a';
+      } else if (a === 'chayda') { // chạy tại chỗ lấy đà
+        const h = u * 3.4, L = foot(h), R = foot(h + 0.5), w = cos(h * PI2); g.lx = L.x; g.ly = L.y * 1.3; g.la = L.a; g.rx = R.x; g.ry = R.y * 1.3; g.ra = R.a; g.hip = HIP + 3 + 3 * cos(h * PI2 * 2); g.lean = 11; g.aL = -w * 60; g.eL = 62; g.aR = w * 60; g.eR = 62; g.head = -5; g.brow = 4; mouth = 'open'; rate = 40;
+      } else if (a === 'rutmai') { // thu mình vào mai, lát sau bật dậy
+        const k = u < 3 ? Math.min(1, u / 0.35) : Math.max(0, 1 - (u - 3) / 0.18); kneel = k > 0.5; view.noCarry = true; g.hip = HIP + 4 + 34 * k; g.lean = 10 * k; g.head = 14 * k - (1 - k) * 5; g.aL = 40 * k - 130 * (1 - k); g.eL = 112 * k; g.aR = -40 * k + 130 * (1 - k); g.eR = -112 * k; eyes = k > 0.5 ? (u % 1.6 > 1.1 ? 'eOpen' : 'eShut') : 'eHappy'; mouth = k > 0.5 ? 'small' : 'open'; rate = 26; if (k > 0.5) { g.lean += sin(t * 5) * 2; }
+      } else if (a === 'thoisao') { // thổi sáo ngang miệng
+        const m = sin(t * 2.4); view.spin = 26 + m * 3; rate = 14; g.aL = 32; g.eL = 118 + m * 3; g.aR = -24; g.eR = -122 + sin(t * 9) * 5; g.lean = m * 4; g.head = m * 5; g.sway = -m * 4; g.hip = HIP + 3 + m; g.lx = -4; g.rx = 5; eyes = 'eShut'; mouth = 'o';
+      } else if (a === 'xoay') { // xoay váy từng vòng
+        const m = sin(t * 3.4); back = u % 1.7 > 1.05 && u % 1.7 < 1.6; view.noCarry = true; rate = 12; g.aL = -70 + m * 10; g.eL = -10; g.aR = 70 + m * 10; g.eR = 10; g.lean = m * 5; g.head = -m * 5; g.sway = -m * 8; g.hem = -m * 11; g.hip = HIP + 1 - Math.abs(m) * 4; g.lx = -4; g.rx = 4; if (m > 0.3) { g.ry = -10 * m; g.ra = -14 * m; } eyes = 'eHappy'; mouth = 'open';
+      } else if (a === 'tanghoa') { // cúi mình đưa bông hoa
+        const k = Math.min(1, u / 0.6), m = sin(t * 2.6); view.spin = -34 * k + m * 4; g.aL = -82 * k; g.eL = -6; g.aR = -26 * k; g.eR = -92 * k; g.lean = -7 * k; g.head = 6 * k + m * 2; g.hip = HIP + 9 * k; g.lx = 14; g.rx = -12; eyes = u % 3 > 1.6 ? 'eHappy' : 'eOpen'; mouth = 'cat'; flush = 0.14; tint = '#ff8a9a';
+      } else if (a === 'vay') { const m = sin(t * 8); view.noCarry = true; g.aL = 18; g.eL = 20; g.aR = 128 + m * 8; g.eR = 14 + m * 24; g.head = m * 3; g.hip = HIP + 2; mouth = 'open'; eyes = u % 2 > 1.2 ? 'eHappy' : 'eOpen'; // giơ tay vẫy
+      } else if (a === 'chaden') { // một tay cầm đèn, một tay chà
+        const m = sin(t * 15); view.spin = 8 + m * 3; g.aL = 30; g.eL = 72; g.aR = -34 + m * 9; g.eR = -72 - m * 12; g.lean = 3; g.head = 7; g.lookY = 1; g.hip = HIP + 5; eyes = 'eOpen'; mouth = 'cat'; rate = 30;
+      } else if (a === 'thanden') { // khoanh tay bập bềnh trên làn khói
+        const m = sin(t * 2.2), hi = u % 4 > 2.6; view.khoi = true; rate = 10; g.hip = HIP - 4 + m * 5; g.lean = m * 3; g.head = -3 - m * 3; if (hi) { g.aL = -128; g.eL = 4 + m * 8; g.aR = 128; g.eR = 4 + m * 8; eyes = 'eHappy'; mouth = 'open'; } else { view.noCarry = true; g.aL = 34; g.eL = 82; g.aR = -34; g.eR = -82; mouth = 'smirk'; g.brow = 5; }
+      } else if (a === 'muakiem') { // ba đường kiếm vòng cung rồi giơ thẳng lên trăng
+        if (u < 3.9) { const w = u % 1.3, up = w < 0.5, k = up ? w / 0.5 : Math.min(1, (w - 0.5) / 0.2), e = k * k * (3 - 2 * k), v = up ? e : 1 - e; g.aL = -44 - 116 * v; g.eL = 4; view.spin = -96 + 84 * v; g.aR = 30 + 46 * (1 - v); g.eR = 34; g.lean = (up ? 1 : -1) * 4 * e - (1 - v) * 6; g.hip = HIP + 9 - 6 * v; g.lx = 15; g.rx = -15; g.sway = (1 - v) * 7; g.brow = 5; mouth = up ? 'smirk' : 'open'; rate = 42; }
+        else { view.spin = -20; g.aL = -146; g.eL = -6; g.aR = 40; g.eR = 74; g.head = -5; g.lean = -3; g.hip = HIP; eyes = 'eStar'; mouth = 'open'; }
+      } else if (a === 'phunlua') { // chỉ tay ra lệnh cho rồng con
+        const k = Math.min(1, u / 0.3), m = sin(t * 26) * (u > 0.7 && u < 3 ? 1 : 0); g.aL = -30; g.eL = 84; g.aR = 92 * k; g.eR = 2; g.lean = -4 * k + m * 0.6; g.head = -3; g.lookX = -0.8; g.lx = 13; g.rx = -14; g.hip = HIP + 6; g.brow = 5; mouth = 'open';
       } else if (a === 'nantuyet') { // quỳ xuống vỗ tuyết
         const m = sin(t * 9); kneel = true; view.noCarry = true; g.hip = 265; g.lean = 6 + m; g.head = 6; g.aL = 58 + m * 16; g.eL = 24; g.aR = 74 - m * 16; g.eR = 20; g.lookY = 1; g.lookX = 0.7; mouth = 'cat';
       } else if (a === 'khoc') { // quỳ ôm mặt khóc
@@ -351,14 +373,14 @@ window.createRig = function (design) {
     if (talking === 2 || (talking === true && sin(t * 17) > 0)) mouth = mouth === 'open' ? 'o' : 'open';
 
     if (c.gr && state !== 'nhac' && ['idle', 'sit', 'kneel', 'ledge', 'read', 'watch'].includes(state)) { const b = c.gr.ph * Math.PI, e = 0.5 + 0.5 * c.gr.en; g.head += sin(b) * 6 * e; g.lean += sin(b) * 2 * e; if (!kneel) g.hip += Math.abs(cos(b)) * 1.6 * e; } // ngồi yên thì chỉ gật gù
-    const k = 1 - Math.exp(-rate * dt);
+    if (c.khoi) view.khoi = true; const k = 1 - Math.exp(-rate * dt);
     for (const n in g) cur[n] += (g[n] - cur[n]) * (n === 'lookX' || n === 'lookY' ? 1 - Math.exp(-8 * dt) : k);
     render(eyes, mouth);
   }
 
   const view = { back: false, legs: true, prop: false, flush: 0, tint: '#ff5a5a' }, shown = {};
   const show = (id, on) => { if (shown[id] !== on) { shown[id] = on; if (p[id]) p[id].style.display = on ? '' : 'none'; } };
-  let lung = {}, profOn = false, bhOn = false, headA = ['', ''];
+  let sanOn = false, lung = {}, profOn = false, bhOn = false, headA = ['', ''];
   let blush = 0, yaw = 0, armBack = false, side = 0, tilt = 0, lean = -20;
   const MOUTH = {
     chew: 'M116 143 q9 9 18 0 q-9 -4 -18 0z', frown: 'M116 148 q9 -8 18 0', tongue: 'M114 143 q11 -7 22 0 q-3 2 -5 2 q2 12 -5 12 q-6 0 -5 -11 q-4 0 -7 -3z',
@@ -477,7 +499,7 @@ window.createRig = function (design) {
     if (behind !== bhOn) { bhOn = behind; p.wHead.innerHTML = headA[behind ? 1 : 0]; }
     if (pon) { show('wPon', y < 0.5); const k = P.k2 ? clamp(P.k2.x - P.k2.r[0], 16) : 0; A('wPon', 'transform', `translate(0 160) skewX(${f(-k * 0.5)}) translate(0 -160)`); }
     show('umb', view.umb && !prof); if (view.umb) { const q = [parseFloat(p.handL.getAttribute('cx')), parseFloat(p.handL.getAttribute('cy'))]; A('umb', 'transform', `translate(${f(q[0])} ${f(q[1])}) rotate(${f(14 + sin(simT += dtU) * 1.5)})`); }
-    show('hdB', y > 0.02); show('bk', y > 0.02); show('fr', y < 0.5 && !prof); show('sd', prof); show('hdF', !prof); show('hdS', prof); show('hairBack', !prof); if (sk) A('hdS', 'transform', `translate(${f((sk - 1) * 18)} 0)`); show('brow', y < 0.3); show('mouth', y < 0.98); show('btn', y < 0.5); show('legs', view.legs || c.hip < 258); show('knees', view.kneel && c.hip > 252 && !behind && !prof); show('kneesS', view.kneel && c.hip > 252 && prof); show('hCup', view.hold === 'cup'); show('hPot', view.hold === 'pot'); show('hGun', view.hold === 'gun'); show('hFlag', view.hold === 'flag'); show('hFan', view.hold === 'fan'); show('belt', view.belt && prof); show('beltGun', view.hold !== 'gun'); if (view.kneel) A('knees', 'transform', `translate(0 ${f((c.hip - 267) * 0.3)})`); show('prop', view.prop && !behind && !prof); show('propS', view.prop && prof);
+    show('hdB', y > 0.02); show('bk', y > 0.02); show('fr', y < 0.5 && !prof); show('sd', prof); show('hdF', !prof); show('hdS', prof); show('hairBack', !prof); if (sk) A('hdS', 'transform', `translate(${f((sk - 1) * 18)} 0)`); show('brow', y < 0.3); show('mouth', y < 0.98); show('btn', y < 0.5); show('khoi', !!view.khoi); show('legs', !view.khoi && (view.legs || c.hip < 258)); show('knees', view.kneel && c.hip > 252 && !behind && !prof); show('kneesS', view.kneel && c.hip > 252 && prof); show('hCup', view.hold === 'cup'); show('hPot', view.hold === 'pot'); show('hGun', view.hold === 'gun'); show('hFlag', view.hold === 'flag'); show('hFan', view.hold === 'fan'); show('belt', view.belt && prof); show('beltGun', view.hold !== 'gun'); if (view.kneel) A('knees', 'transform', `translate(0 ${f((c.hip - 267) * 0.3)})`); show('prop', view.prop && !behind && !prof); show('propS', view.prop && prof);
     if (view.prop && prof) A('propS', 'transform', `rotate(${f(c.prop)} 150 200)`); if (view.prop) A('prop', 'transform', `translate(124 197) rotate(${f(c.prop)}) scale(1.32) translate(-124 -206)`);
     blush += (view.flush - blush) * 0.15; A('flush', 'opacity', f(blush)); A('flushS', 'opacity', f(blush)); if (view.flush) { A('flush', 'fill', view.tint); A('flushS', 'fill', view.tint); }
     A('iris', 'transform', `translate(${f(c.lookX * 3)} ${f(c.lookY * 2.5)})`); A('brow', 'transform', `translate(0 ${f(c.brow)})`); A('irisS', 'transform', `translate(${f(c.lookX * 1.6)} ${f(c.lookY * 3)})`); A('browS', 'transform', `translate(0 ${f(c.brow)})`); A('mouthS', 'd', MOUTH[mouth]); A('mouthS', 'fill', /^(open|o|tongue|chew)$/.test(mouth) ? '#d8636d' : 'none');
@@ -489,7 +511,7 @@ window.createRig = function (design) {
     el: svg, wear(w = {}) { // w: { dau, mat, co } = mã phụ kiện
       const I = ITEMS.WEAR, get = (k) => I[w[k]] || {}, h = get('dau'), m = get('mat'), n = get('co'), c = get('tay'), g = get('chan'), side = (o, t) => (o.f ? `<g transform="${t}">${o.f}</g>` : '');
       const top = !h.f || m.top ? m.t || '' : '', topS = !h.f || m.top ? m.ts || '' : ''; headA = [(h.f || '') + top, (h.b || h.f || '') + (m.noback ? '' : m.back || top)]; p.wHead.innerHTML = headA[bhOn ? 1 : 0]; p.wHeadS.innerHTML = topS + (h.s ? h.s : h.sx ? side(h, h.sx) : side(h, 'translate(114 0) scale(.88 1) translate(-120 0)'));
-      lung = get('lung'); p.wLungB.innerHTML = lung.b || ''; p.wLung.innerHTML = (profOn ? lung.s : lung.f) || ''; const ao = get('ao'); if (!ao.outfit) p.wAoB.innerHTML = ''; dressUp(ao.outfit || null); p.bootL.innerHTML = p.bootR.innerHTML = (ao.outfit && ao.outfit.gown ? ao.outfit.hem2 : '') + (g.f || (ao.outfit && ao.outfit.shoe) || dyed(X.boot)); carry = c.f || ''; p.carry.innerHTML = carry; p.wFace.innerHTML = m.f || ''; p.wFaceS.innerHTML = m.s || ''; p.wNeck.innerHTML = (n.f || '') + (m.n || ''); p.wNeckB.innerHTML = n.b || n.f || ''; p.wNeckS.innerHTML = (m.ns || '') + (n.s ? n.s : side(n, 'translate(125 0) scale(.72 1) translate(-122 0)')); pon = ao.pon || null; if (pon) p.wAoB.innerHTML = pon.b; ponUp();
+      sanOn = !!g.san; p.san.innerHTML = g.san || ''; lung = get('lung'); p.wLungB.innerHTML = lung.b || ''; p.wLung.innerHTML = (profOn ? lung.s : lung.f) || ''; const ao = get('ao'); if (!ao.outfit) p.wAoB.innerHTML = ''; dressUp(ao.outfit || null); p.bootL.innerHTML = p.bootR.innerHTML = (ao.outfit && ao.outfit.gown ? ao.outfit.hem2 : '') + ((g.san ? '' : g.f) || (ao.outfit && ao.outfit.shoe) || dyed(X.boot)); carry = c.f || ''; p.carry.innerHTML = carry; p.wFace.innerHTML = m.f || ''; p.wFaceS.innerHTML = m.s || ''; p.wNeck.innerHTML = (n.f || '') + (m.n || ''); p.wNeckB.innerHTML = n.b || n.f || ''; p.wNeckS.innerHTML = (m.ns || '') + (n.s ? n.s : side(n, 'translate(125 0) scale(.72 1) translate(-122 0)')); pon = ao.pon || null; if (pon) p.wAoB.innerHTML = pon.b; ponUp();
     }, umb([a, b, k]) { p.umb.innerHTML = `<path d="M0 14 V-196" stroke-width="8"/><path d="M0 14 V-196" stroke="#c98f4a" stroke-width="3"/><path d="M-104 -146 Q-88 -214 0 -222 Q88 -214 104 -146 Q86 -160 69 -146 Q52 -160 35 -146 Q17 -160 0 -146 Q-17 -160 -35 -146 Q-52 -160 -69 -146 Q-86 -160 -104 -146Z" fill="${a}"/><path d="M-35 -147 Q-34 -196 0 -221 Q34 -196 35 -147 Q17 -160 0 -146 Q-17 -160 -35 -147Z" fill="${k}"/><path d="M-92 -166 Q-74 -198 -38 -210" fill="none" stroke="${b}" stroke-width="4"/><path d="M0 -222 v-9" stroke-width="6"/><g fill="${b}" stroke-width="2"><circle cx="-62" cy="-176" r="6"/><circle cx="62" cy="-176" r="6"/><circle cx="0" cy="-182" r="7"/></g>`; }, gun(svg) { p.hGun.innerHTML = p.beltGun.innerHTML = svg; }, pose, soft: P, flip(e) { side = Math.min(side, 0.3); if (root) { root.x = e.x; root.vx *= -1; env = e; for (const q of soft) q.vx += clamp(root.vx, 300) * -0.6; } }, cycle: () => CYCLE * H / 300, size: () => ({ w: H * 0.62, h: H * X.top }), lieHalf: () => H * 0.24,
     hands: () => [p.handL, p.handR].map((e) => { const r = e.getBoundingClientRect(); return r.width ? { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 } : null; }), // vị trí thật của hai bàn tay trên màn hình
     setHeight(h) { H = h; svg.style.height = h + 'px'; svg.style.width = h * 260 / 300 + 'px'; svg.style.marginBottom = -h * 0.03 + 'px'; }

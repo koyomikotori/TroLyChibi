@@ -5,6 +5,12 @@ const VOICE_FALLBACK = { nem: 'keo', te: 'roi', xoa: 'cham', nhay: 'cham', mua: 
 const eventOf = (name) => EVENTS.find((e) => new RegExp(`^${e}([-_ ]?\\d.*|[-_ ].*)?$`).test(name)) || 'noi';
 const LEVELS = [['Mới quen', 0], ['Quen biết', 40], ['Bạn bè', 120], ['Thân thiết', 280], ['Tri kỷ', 600]];
 const levelOf = (p) => LEVELS.reduce((k, [, min], i) => (p >= min ? i : k), 0);
+const QUY = ['kiemtrang', 'mayngu', 'vuongnganha', 'rongcon', 'canhphuong'], DIENBO = { mynuong: 'mualua', tho: 'chayda', rua: 'rutmai', nguulang: 'thoisao', chucnu: 'mualua', lolem: 'xoay', hoangtu: 'tanghoa', kiemtrang: 'muakiem', vuongnganha: 'hung', rongcon: 'phunlua' };
+const LUA = (z) => `<svg viewBox="-14 -12 28 24" width="${z}" height="${z}" style="display:block"><path d="M-12 0 Q-6 -11 4 -8 Q14 -5 12 0 Q14 6 4 8 Q-6 11 -12 0Z" fill="#ff7a2e"/><path d="M-7 0 Q-3 -6 3 -4 Q8 0 3 4 Q-3 6 -7 0Z" fill="#ffe08a"/></svg>`;
+function vetTrang(p) { // vệt lưỡi liềm bay theo đường kiếm
+  const H = p.H, s = -p.dir, z = H * 0.75; gunSound('nem'); emit('moon', 5, p.x + s * H * 0.45, p.y - H * 0.55, H * 0.2);
+  flyEl(`<svg viewBox="0 0 100 100" width="${z}" height="${z}" style="display:block"><path d="M20 2 Q104 22 82 98 Q78 36 20 2Z" fill="#cfe0ff" opacity=".95"/><path d="M34 10 Q92 34 81 86 Q74 38 34 10Z" fill="#fff"/></svg>`, 'left:0;top:0', [0, 1].map((k) => ({ transform: `translate(${p.x + s * H * (0.25 + k * 0.75) - z / 2}px, ${p.y - H * 0.55 - z / 2}px) scaleX(${s}) scale(${0.8 + k * 0.35})`, opacity: 1 - k })), 560);
+}
 const BUSY = ['drag', 'fly', 'fall', 'jump', 'splat', 'getup', 'crouch', 'hang', 'hunt', 'away', 'card', 'duel', 'cau', 'phantrang']; // không được ngắt giữa chừng
 const CALM = ['idle', 'walk', 'sit', 'kneel', 'ledge', 'stretch', 'dance'];
 // Những lúc nhìn từ bên cạnh thay vì nhìn ra ngoài
@@ -154,17 +160,30 @@ class Pet {
     if (!cfg.dungYen && !this.perch && Math.abs(x - this.x) > this.H * 0.35) this.walkTo(x, Math.abs(x - this.x) > this.H * 2, go); else go(); return true;
   }
   show() { // tiết mục riêng, mở ở bậc Bạn bè
-    if (this.art.isImage) return false; if (this.suit) return this.perform(this.suit.id);
+    if (this.art.isImage) return false; if (this.suit) return this.perform(this.suit.id); const q = this.quy(); if (q.length && (this.level < 2 || Math.random() < 0.6)) return this.perform(pick(q));
     if (this.level < 2) return false; if (this.id === 'linhnhi') { this.set('muaquat', 12); this.say('muaquat'); return true; } if (this.id === 'mai') { this.set('tungbanh', 5.4); this.boDone = 0; this.say('tungbanh'); return true; } if (this.id !== 'lunette') return false;
     this.fly({}); this.say('phantrang'); return true;
+  }
+  quy() { return Object.values(this.muon || this.worn || {}).filter((k) => QUY.includes(k)); } // món đắt tiền có hiệu ứng riêng
+  stepQuy(dt) {
+    if (this.macQuy !== (this.muon || this.worn)) { this.macQuy = this.muon || this.worn; this.dsQuy = this.quy(); } if (!this.dsQuy.length || this.art.isImage) return; const H = this.H, st = this.state, v = Math.hypot(this.vx, this.vy), nhanh = ['fly', 'jump', 'fall', 'drag', 'hunt', 'phantrang'].includes(st) || (st === 'walk' && this.run);
+    for (const k of this.dsQuy) {
+      if (k === 'canhphuong' && nhanh && v > 30 && this.every('phuong', dt, 0.05)) emit('fire', 1, this.x - Math.sign(this.vx) * H * 0.16, this.y - H * 0.34, H * 0.2);
+      else if (k === 'mayngu' && st === 'walk' && this.every('may', dt, 0.22)) emit('moon', 1, this.x - this.dir * H * 0.3, this.y - H * 0.06, 8);
+      else if (k === 'kiemtrang' && ['walk', 'jump', 'dance'].includes(st) && this.every('kiem', dt, 0.16)) emit('moon', 1, this.x - this.dir * H * (this.side ? 0 : 0.3), this.y - H * 0.55, H * 0.1);
+      else if (k === 'rongcon') { if (!this.phunAt) this.phunAt = T + rand(12, 30); if (T > this.phunAt) { this.phunAt = T + rand(25, 60); if (!this.side && ['idle', 'happy', 'dance', 'sit', 'kneel', 'nhac'].includes(st) && !this.script) this.phun(); } }
+    }
+  }
+  phun(n = 5) { // rồng con phun lửa về phía sau lưng chủ
+    const s = this.dir, H = this.H, x = this.x + s * H * 0.41, y = this.y - H * 0.52; for (let i = 0; i < n; i++) { const z = H * rand(0.13, 0.2), a = rand(-0.22, 0.22), d = H * rand(0.45, 0.75); flyEl(LUA(z), 'left:0;top:0;opacity:0', [0, 0.15, 1].map((k) => ({ transform: `translate(${x + s * d * k - z / 2}px, ${y + d * a * k - z / 2}px) scaleX(${s}) scale(${0.5 + k})`, opacity: k === 1 ? 0 : k ? 1 : 0.6, offset: k })), 620 + i * 90); } emit('puff', 2, x + s * H * 0.5, y, 8);
   }
   fly(o) { // các tiết mục bay: Phấn trăng, cưỡi chổi, Hằng Nga, phong hoả luân
     const m = this.H * 1.3, wide = o.wide ? Math.min(innerWidth * 0.36, 620) : this.H * 1.05; this.air = { lift: 0.85, wob: 0.17, dur: 9.5, sp: 1.35, fx: 'moon', pose: 'glide', ...o, wide, x: clampTo(this.x, Math.max(m, wide + this.half), innerWidth - Math.max(m, wide + this.half)), y: this.y, x0: this.x }; this.air.lift = Math.min(this.air.lift, Math.max(0.12, this.y / this.H - 1.02 - this.air.wob)); this.perch = null; this.set('phantrang');
   }
   perform(id) { // tiết mục của bộ trang phục đang mặc
-    this.say('bo' + id); this.boDone = 0; this.boAct = id === 'mynuong' ? 'mualua' : id; this.boPose = ''; this.boBo = id;
-    if (id === 'phuthuy') this.fly({ pose: 'cuoichoi', wide: true, lift: 0.95, sp: 0.95, dur: 11 }); else if (id === 'hangnga') this.fly({ lift: 1.15, wob: 0.08, sp: 0.6, fx: 'petal', dur: 11 }); else if (id === 'natra') this.fly({ wide: true, lift: 0.14, wob: 0.03, sp: 1.9, fx: 'fire', dur: 8.5 });
-    else { this.set('bo', { tethien: 7.2, giong: 6, thachsanh: 11, rung: 7.2, medusa: 6, holy: 9, arthur: 5, sam: 4.5, taysung: 8.6, sontinh: 5.4, thuytinh: 6, mynuong: 7, duongtang: 6.5, batgioi: 6, soi: 4.6, thosan: 4.4 }[id] || 5); if (id === 'taysung') this.art.gun(`<g transform="scale(1.15)">${gunOf(this)}</g>`); if (id === 'rung' || id === 'taysung') { const a = this.x, b = innerWidth - this.x; this.dir = b > a ? 1 : -1; } }
+    this.say('bo' + id); this.boDone = 0; this.boAct = DIENBO[id] || id; this.boPose = ''; this.boBo = id;
+    if (id === 'phuthuy') this.fly({ pose: 'cuoichoi', wide: true, lift: 0.95, sp: 0.95, dur: 11 }); else if (id === 'hangnga') this.fly({ lift: 1.15, wob: 0.08, sp: 0.6, fx: 'petal', dur: 11 }); else if (id === 'aladin' || id === 'mayngu') this.fly({ pose: 'luot', wide: true, lift: 0.8, wob: 0.09, sp: 0.95, fx: 'moon', dur: 11 }); else if (id === 'canhphuong') this.fly({ wide: true, lift: 1, sp: 1.15, fx: 'fire', dur: 10 }); else if (id === 'natra') this.fly({ wide: true, lift: 0.14, wob: 0.03, sp: 1.9, fx: 'fire', dur: 8.5 });
+    else { this.set('bo', { tethien: 7.2, giong: 6, thachsanh: 11, rung: 7.2, medusa: 6, holy: 9, arthur: 5, sam: 4.5, taysung: 8.6, sontinh: 5.4, thuytinh: 6, mynuong: 7, duongtang: 6.5, batgioi: 6, soi: 4.6, thosan: 4.4, tho: 4, rua: 4.4, nguulang: 7, chucnu: 7, lolem: 6.8, hoangtu: 4.6, thanden: 8, kiemtrang: 5.4, vuongnganha: 5, rongcon: 3.8 }[id] || 5); if (id === 'taysung') this.art.gun(`<g transform="scale(1.15)">${gunOf(this)}</g>`); if (id === 'rung' || id === 'taysung') { const a = this.x, b = innerWidth - this.x; this.dir = b > a ? 1 : -1; } }
     return true;
   }
   stepCookie() { // tung bánh lên cao rồi há miệng đớp
@@ -193,6 +212,16 @@ class Pet {
     else if (a === 'duongtang' && this.every('bo', dt, 0.3)) emit(Math.random() < 0.5 ? 'moon' : 'star', 1, this.x, up - H * 0.25, H * 0.45);
     else if (a === 'batgioi') { const n = Math.floor(u / 1.2); if (u < 4.4 && once(n + 1, n * 1.2 + 0.5)) { emit('dust', 6, this.x - this.dir * H * 0.45, this.y - 5, H * 0.2); gunSound('hit'); } }
     else if (a === 'soi') { if (once(1, 0.7)) { gunSound('go'); emit('moon', 5, this.x, this.y - H * 1.05, H * 0.35); } if (u > 0.7 && u < 3 && this.every('bo', dt, 0.24)) emit('note', 1, this.x, this.y - H * 1.05, H * 0.25); }
+    else if (a === 'chayda') { if (this.every('bo', dt, 0.14)) emit('dust', 1, this.x - this.dir * H * 0.2, this.y - 4, 8); }
+    else if (a === 'rutmai') { if (once(1, 3.05)) { emit('star', 7, this.x, up, H * 0.4); gunSound('pop'); } }
+    else if (a === 'thoisao') { if (this.every('bo', dt, 0.34)) emit('note', 1, this.x - this.dir * H * 0.2, up - H * 0.15, H * 0.3); }
+    else if (a === 'mualua' && this.boBo === 'chucnu' && !this.script) { if (this.every('bo', dt, 0.14)) emit(Math.random() < 0.5 ? 'star' : 'moon', 1, this.x, up, H * 0.5); }
+    else if (a === 'xoay') { if (this.every('bo', dt, 0.2)) emit('moon', 1, this.x, this.y - H * 0.25, H * 0.4); }
+    else if (a === 'tanghoa') { if (u > 0.6 && this.every('bo', dt, 0.45)) emit(Math.random() < 0.5 ? 'heart' : 'petal', 1, this.x - this.dir * H * 0.34, this.y - H * 0.55, 12); }
+    else if (a === 'thanden') { if (once(1, 0.02)) emit('puff', 12, this.x, this.y - H * 0.3, H * 0.4); if (this.every('bo', dt, 0.3)) emit('puff', 1, this.x, this.y - 6, H * 0.2); if (u % 4 > 2.6 && this.every('bo2', dt, 0.12)) emit('star', 1, this.x, this.y - H * 0.95, H * 0.5); }
+    else if (a === 'muakiem') { const n = Math.floor(u / 1.3); if (u < 3.9 && once(n + 1, n * 1.3 + 0.55)) vetTrang(this); if (once(4, 4.1)) { emit('moon', 12, this.x - this.dir * H * 0.2, this.y - H, H * 0.4); gunSound('go'); } }
+    else if (a === 'phunlua') { for (const [k, at] of [[1, 0.7], [2, 1.3], [3, 1.9], [4, 2.5]]) if (once(k, at)) { this.phun(6); gunSound('nem'); } }
+    else if (this.boBo === 'vuongnganha' && a === 'hung' && !this.script) { if (this.every('bo', dt, 0.09)) emit(Math.random() < 0.5 ? 'star' : 'moon', 1, this.x + Math.cos(u * 3) * H * 0.6, this.y - H * 0.85 + Math.sin(u * 3) * H * 0.2, 4); }
     else if (a === 'thosan') { if (u > 0.5 && u < 3.6 && this.every('bo', dt, 0.26)) emit('note', 1, this.x + this.dir * H * 0.42, this.y - H * 0.62, 12); if (once(1, 0.5) || once(2, 1.5) || once(3, 2.5)) gunSound('go'); }
     else if ((a === 'tam' || a === 'khando') && this.every('bo', dt, 0.6)) emit(a === 'tam' ? 'petal' : 'heart', a === 'tam' ? 3 : 1, this.x - this.dir * H * 0.3, up, H * 0.25);
   }
@@ -299,7 +328,7 @@ class Pet {
     if (st === 'sleep' && this.every('z', dt, 0.9)) emit('z', 1, this.x + this.H * 0.28, this.y - this.ph * 0.8, 4);
     if (this.shiny === undefined || this.shinyFor !== this.worn) { this.shinyFor = this.worn; this.shiny = Object.values(this.worn || {}).some((k) => ITEMS.WEAR[k] && ITEMS.WEAR[k].glow); }
     if (this.shiny && this.every('shine', dt, 1.1)) emit('moon', 1, this.x, this.y - this.H * 0.45, this.H * 0.38); // món huyền thoại thì lấp lánh
-    if (st === 'nhac') { if (!juke.playing) { this.set('happy', 2.2); return; } if (juke.bar !== this.bar) { this.bar = juke.bar; if (this.bar % 2 === 0) this.style = juke.move(this.style); } if (T > this.until) this.dancedAt = T; }
+    this.stepQuy(dt); if (st === 'nhac') { if (!juke.playing) { this.set('happy', 2.2); return; } if (juke.bar !== this.bar) { this.bar = juke.bar; if (this.bar % 2 === 0) this.style = juke.move(this.style); } if (T > this.until) this.dancedAt = T; }
     if (st === 'tungbanh') this.stepCookie();
     if (st === 'bo') { this.stepSuit(dt); if (this.kick) this.kick = approach(this.kick, 0, 7, dt); }
     if (st === 'muaquat' && this.every('petal', dt, 0.13)) emit('petal', 1, this.x, this.y - this.ph * 0.75, this.H * 0.55);
@@ -391,14 +420,14 @@ class Pet {
     const peek = st === 'watch' && (T > this.peekAt || u < 0.5), back = st === 'watch' ? !peek : st === 'sulk' && u % 9 < 7.5;
     if (back !== this.back) { this.back = back; this.turnAt = T; }
     const toUser = this.talking() && !this.script && ['sit', 'ledge', 'read'].includes(st); // nói với bạn thì quay ra nhìn bạn
-    this.side = !toUser && (st === 'duel' || (st === 'cau' && (this.cauPose || 'cau') === 'cau') || (st === 'bo' && (this.boPose || ['rung', 'danh', 'do', 'cao', 'ne'].includes(this.boAct) || (this.boAct === 'taysung' && u > 3.9 && u < 5.8))) || (st === 'card' && this.cardSide) || (st === 'gather' && Math.abs(this.vx) > 60) || SIDE.includes(st) || (!!this.script && (st === 'idle' || st === 'reach')) || ((st === 'jump' || st === 'crouch') && Math.abs(st === 'jump' ? this.vx : this.jumpX || 0) > 60));
+    this.side = !toUser && (st === 'duel' || (st === 'cau' && (this.cauPose || 'cau') === 'cau') || (st === 'bo' && (this.boPose || ['rung', 'danh', 'do', 'cao', 'ne', 'chayda'].includes(this.boAct) || (this.boAct === 'taysung' && u > 3.9 && u < 5.8))) || (st === 'card' && this.cardSide) || (st === 'gather' && Math.abs(this.vx) > 60) || SIDE.includes(st) || (!!this.script && (st === 'idle' || st === 'reach')) || ((st === 'jump' || st === 'crouch') && Math.abs(st === 'jump' ? this.vx : this.jumpX || 0) > 60));
     const env = { x: this.x * this.dir * 300 / h, y: (this.y + (this.dy || 0)) * 300 / h, rot: st === 'drag' || st === 'hang' ? this.swing * this.dir : this.rot };
     if (this.dir !== this.lastDir) { this.lastDir = this.dir; if (this.art.flip) this.art.flip(env); }
     const running = st === 'walk' && this.run || st === 'hunt', aloft = st === 'hunt' && this.y < FLOOR() - 6, q0 = this.hunt;
     const gliding = st === 'hunt' && ((aloft && this.id === 'lunette') || (q0 && T < q0.dash)), ready = st === 'hunt' && q0 && (q0.warn || T < q0.rest);
     this.root.style.display = st === 'away' ? 'none' : '';
     this.root.style.zIndex = st === 'card' || st === 'duel' || st === 'cau' ? 4 : '';
-    this.art.pose(st === 'cau' ? this.cauPose || 'cau' : st === 'duel' ? this.duelPose || 'duel' : st === 'bo' && this.boPose ? this.boPose : st === 'card' ? (this.cardPose || 'idle') : st === 'stroll' ? 'walk' : st === 'present' ? 'offer' : st === 'phantrang' ? (this.air && this.air.pose) || 'glide' : st === 'hunt' ? (ready ? (T < q0.rest ? 'tired' : 'aim') : gliding ? 'glide' : 'walk') : st, T, this.talking(), { u: st === 'duel' ? T - (this.poseAt || 0) : u, dist: this.dist, vy: this.vy, swing: this.swing, lookX, lookY, env, run: running, back, side: this.side, mode: this.teaMode, hold: st === 'duel' ? this.duelHold : st === 'bo' && this.boPose ? 'gun' : this.hold, kick: this.kick, belt: st === 'duel', kneel: st === 'pat' && this.kneelPat, move: Math.abs(this.vx) > 30, peek: !back, act: this.boAct, gr: juke.gr(), style: this.style, tilt: this.tilt, cheer: this.cheer > T, open: this.open, hand: this.handA, vui: this.vui });
+    this.art.pose(st === 'cau' ? this.cauPose || 'cau' : st === 'duel' ? this.duelPose || 'duel' : st === 'bo' && this.boPose ? this.boPose : st === 'card' ? (this.cardPose || 'idle') : st === 'stroll' ? 'walk' : st === 'present' ? 'offer' : st === 'phantrang' ? (this.air && this.air.pose === 'luot' ? 'walk' : this.air && this.air.pose) || 'glide' : st === 'hunt' ? (ready ? (T < q0.rest ? 'tired' : 'aim') : gliding ? 'glide' : 'walk') : st, T, this.talking(), { u: st === 'duel' ? T - (this.poseAt || 0) : u, dist: this.dist, vy: this.vy, swing: this.swing, lookX, lookY, env, run: running, back, side: this.side, mode: this.teaMode, hold: st === 'duel' ? this.duelHold : st === 'bo' && this.boPose ? 'gun' : this.hold, kick: this.kick, belt: st === 'duel', kneel: st === 'pat' && this.kneelPat, move: Math.abs(this.vx) > 30, peek: !back, act: this.boAct, khoi: this.khoi, gr: juke.gr(), style: this.style, tilt: this.tilt, cheer: this.cheer > T, open: this.open, hand: this.handA, vui: this.vui });
     let sx = 1, sy = 1, r = 0, dx = 0, dy = 0; const q = (k) => { sy *= 1 + k; sx *= 1 - k * 0.7; };
     if (img) {
       const w = this.dist / this.art.cycle() * Math.PI * 2;
