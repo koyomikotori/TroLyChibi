@@ -2,6 +2,7 @@ const { app, BrowserWindow, Tray, Menu, ipcMain, screen, shell, nativeImage, pow
 const fs = require('fs');
 const path = require('path');
 const { Readable } = require('stream');
+const meteo = require('./thoitiet.js');
 protocol.registerSchemesAsPrivileged([{ scheme: 'nhac', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
 
 const BASE = process.env.CHIBI_BASE || (app.isPackaged ? path.dirname(process.execPath) : __dirname);
@@ -48,6 +49,7 @@ const DEFAULTS = {
   dungYen: false,       // true = không tự đi lại
   anhNhinSangTrai: false, // true nếu ảnh gốc nhìn sang trái
   thoiTiet: true,        // thỉnh thoảng có mưa, tuyết, lá rơi quanh NPC
+  noiO: null,           // thành phố để xem thời tiết thật (chọn trong Cài đặt); null = không dùng mạng
   nhanVat: 'linhnhi',   // 'linhnhi', 'lunette', 'mai', 'anh' hoặc 'anh:<tên thư mục con>'
   banDongHanh: [],      // các NPC thả thêm (tối đa 3)
   cuaSo: true,          // leo và ngồi lên cửa sổ đang mở
@@ -69,6 +71,7 @@ function loadCfg() {
   }
   delete raw.tatTieng;
   raw.banDongHanh = (Array.isArray(raw.banDongHanh) ? raw.banDongHanh : raw.banDongHanh ? [raw.banDongHanh] : []).filter((v) => typeof v === 'string').slice(0, 3);
+  if (raw.noiO !== undefined && !meteo.hop(raw.noiO)) delete raw.noiO;
   return { ...DEFAULTS, ...raw };
 }
 let cfg = loadCfg();
@@ -182,6 +185,15 @@ function checkSet(id) { // lần đầu mặc đủ một bộ thì được th�
 function wearOf(id) { const w = aff.mac[id] || {}, o = {}; for (const s of Object.keys(SLOTS)) if (WEAR[w[s]] && WEAR[w[s]].slot === s && owns(w[s], id)) o[s] = w[s]; return o; }
 if (aff.daChao === undefined) aff.daChao = Object.keys(aff.diem || {}).length > 0; // ai chơi từ trước thì khỏi chào lại
 const cast = () => [cfg.nhanVat, ...cfg.banDongHanh.filter((id) => id !== cfg.nhanVat && allChars().some((c) => c.id === id))]; // những ai đang có mặt
+/* ---- Thời tiết thật ---- */
+let troi = null, troiLoi = false, troiHen = null, troiLan = 0;
+const troiNow = () => (cfg.noiO && troi && Date.now() - troi.luc < 5400000 ? troi : null); // quá 90 phút thì coi như không biết
+function sendTroi() { if (alive(win)) win.webContents.send('troi', troiNow()); if (alive(panel) && panel.isVisible()) panel.webContents.send('menu:troi', { noiO: cfg.noiO, troi: troiNow(), loi: troiLoi }); }
+async function hoiTroi() { // 30 phút hỏi một lần; mất mạng thì 10 phút sau thử lại, trong lúc đó thời tiết vẫn tự chọn ngẫu nhiên
+  clearTimeout(troiHen); const lan = ++troiLan; if (!cfg.noiO || cfg.thoiTiet === false) { troi = null; troiLoi = false; sendTroi(); return; }
+  let r = null; try { r = await meteo.xem(cfg.noiO); } catch {} if (lan !== troiLan) return;
+  if (r) troi = r; troiLoi = !r; sendTroi(); troiHen = setTimeout(hoiTroi, r ? 1800000 : 600000);
+}
 function toggleMate(id) { // thả thêm hoặc cho về, không cần nạp lại
   const l = cfg.banDongHanh; if (l.includes(id)) cfg.banDongHanh = l.filter((k) => k !== id); else if (id !== cfg.nhanVat && l.length < 3) cfg.banDongHanh = [...l, id]; else return;
   saveCfg(); refreshTray(); win.webContents.send('cast', cast());
@@ -396,7 +408,7 @@ function openMenu() {
   panel.webContents.send('menu:open', menuData()); if (alive(win)) win.webContents.send('mo');
 }
 function menuData() {
-  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: isDrawn(id) })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
+  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), noi: { noiO: cfg.noiO, troi: troiNow(), loi: troiLoi }, dang: (box && box.dang) || [], soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: isDrawn(id) })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
 }
 function placePanel(h, fresh) {
   const s = cfg.viTriMenu, keep = s && Number.isFinite(s.x) && Number.isFinite(s.y), b = panel.getBounds();
@@ -424,6 +436,7 @@ function sizePanel(h) { // trang báo chiều cao, rồi mới đặt vị trí 
   if (fresh) { shownAt = Date.now(); panel.show(); panel.moveTop(); panel.focus(); }
 }
 const VALID = {
+  noiO: meteo.hop,
   thoiTiet: (v) => typeof v === 'boolean',
   amNhac: (v) => Number.isFinite(v) && v >= 0 && v <= 1, lapNhac: (v) => ['ke', 'mot', 'tron'].includes(v),
   sinhNhat: (v) => v === '' || (/^\d{1,2}\/\d{1,2}$/.test(v) && (([d, m]) => m >= 1 && m <= 12 && d >= 1 && d <= new Date(2024, m, 0).getDate())(v.split('/').map(Number))),
@@ -434,6 +447,7 @@ function onMenu(type, v) {
   if (type === 'size') sizePanel(v);
   else if (['grab', 'drag', 'drop', 'home'].includes(type)) dragPanel(type);
   else if (type === 'act') { closePanel(); const a = Array.isArray(v) ? v : [v]; if (a[0] === 'photo') { openPhoto(); return; } win.webContents.send('act', a[0], a[1]); }
+  else if (type === 'timnoi') { const q = String(v || ''); meteo.tim(q).then((l) => ({ q, l }), () => ({ q, loi: true })).then((r) => { if (alive(panel)) panel.webContents.send('menu:noi', r); }); }
   else if (type === 'try') win.webContents.send('act', 'voice');
   else if (type === 'restore') restore(v);
   else if (type === 'char') { if (allChars().some((c) => c.id === v)) pickChar(v); }
@@ -446,7 +460,7 @@ function onMenu(type, v) {
   else if (type === 'login') { if (canLogin()) { app.setLoginItemSettings({ openAtLogin: !!v }); refreshTray(); } }
   else if (type === 'set' && v && VALID[v.key] && VALID[v.key](v.value)) {
     cfg[v.key] = v.value; win.webContents.send('config', cfg);
-    clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveCfg(); refreshTray(); }, 300);
+    clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveCfg(); refreshTray(); }, 300); if (v.key === 'noiO') troi = null; if (v.key === 'noiO' || v.key === 'thoiTiet') hoiTroi();
   } else if (type === 'do') {
     closePanel();
     if (v === 'img') shell.openPath(DIR_IMG); else if (v === 'snd') shell.openPath(DIR_SND); else if (v === 'txt') shell.openPath(FILE_TXT);
@@ -494,10 +508,10 @@ if (!app.requestSingleInstanceLock()) {
 
     ipcMain.handle('tu', () => fits.list);
     ipcMain.handle('load', () => ({
-      moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
+      troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
     }));
     session.defaultSession.setSpellCheckerEnabled(false); session.defaultSession.setSpellCheckerLanguages([]);
-    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true })); // ứng dụng không cần mạng, chặn hết cho chắc
+    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true })); // giao diện không được ra mạng; chỉ thoitiet.js được, khi đã chọn thành phố
     protocol.handle('nhac', serveSong);
     ipcMain.handle('nhac:ds', () => songs()); ipcMain.on('nhac', (_e, type, v) => onMusic(type, v)); ipcMain.on('nhac:mo', (_e, at) => openMusic(at && Number.isFinite(at.x) && Number.isFinite(at.y) ? at : null));
     ipcMain.on('nhac:tt', (_e, s) => { if (alive(music) && music.isVisible()) music.webContents.send('nhac:tt', s); }); ipcMain.on('nhac:tat', () => { if (alive(music)) music.hide(); });
@@ -535,13 +549,13 @@ if (!app.requestSingleInstanceLock()) {
     });
     ipcMain.on('menu', (_e, type, v) => onMenu(type, v));
 
-    createWindow(); createPanel();
+    createWindow(); createPanel(); setTimeout(hoiTroi, 4000);
     if (restored) { saveAff(); setTimeout(() => { if (alive(win)) win.webContents.send('mark', { bond: true, back: true, title: 'Đã lấy lại dữ liệu', text: `Dùng bản sao lưu ${new Date(restored).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}` }); }, 9000); }
     setTimeout(backup, 20000); setInterval(backup, 600000);
     setInterval(tick, 16); setInterval(tickWorld, 250); setTimeout(checkMarks, 9000); setTimeout(() => cast().forEach(checkBond), 10000);
     setInterval(() => { if (alive(win) && !away && !daily().bao) win.webContents.send('viecmoi'); }, 25000); // nhắc một lần mỗi ngày, lúc NPC đang rảnh
     for (const ev of ['suspend', 'lock-screen']) powerMonitor.on(ev, () => { away = true; });
-    for (const ev of ['resume', 'unlock-screen']) powerMonitor.on(ev, () => { away = false; boxAt = Date.now(); setTimeout(() => recover(false), 500); });
+    for (const ev of ['resume', 'unlock-screen']) powerMonitor.on(ev, () => { away = false; boxAt = Date.now(); setTimeout(() => recover(false), 500); clearTimeout(troiHen); troiHen = setTimeout(hoiTroi, 20000); });
     try {
       tray = new Tray(nativeImage.createFromPath(path.join(__dirname, 'icon.png')).resize({ width: 32, height: 32 }));
       tray.setToolTip('Trợ lý chibi');

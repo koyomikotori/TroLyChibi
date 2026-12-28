@@ -50,7 +50,7 @@ section h2{margin-top:2px}
 .wear button:hover:not(:disabled){border-color:var(--orange)}.wear button[aria-pressed=true]{background:#fff;border-color:var(--red)}.wear button:disabled,.wear button.lock{opacity:.6}.wear button:disabled{cursor:default}
 .wear svg{width:52px;height:32px;stroke:#33304a;stroke-width:3.6}
 #set{max-height:600px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--orange) transparent}
-.bday{display:flex;align-items:center;gap:7px;padding:0 2px;margin-bottom:9px}.bday span{flex:1}.bday select{font:inherit;font-weight:600;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:9px;padding:4px 5px}.chips.small{gap:5px;align-items:center}.try{color:var(--soft);margin:0 2px}.chips.small button{padding:4px 9px;font-size:12px}
+.bday{display:flex;align-items:center;gap:7px;padding:0 2px;margin-bottom:9px}.bday span{flex:1}.bday select{font:inherit;font-weight:600;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:9px;padding:4px 5px}.noi input{flex:1;min-width:0;font:inherit;font-weight:600;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:9px;padding:5px 8px;outline:none}.noi input:focus{border-color:var(--orange)}#noi{margin-top:9px}#noi .bday button{padding:6px 12px;border-radius:9px;background:var(--peach);font-weight:600}#noil{margin-bottom:9px}.chips.small{gap:5px;align-items:center}.try{color:var(--soft);margin:0 2px}.chips.small button{padding:4px 9px;font-size:12px}
 #col{max-height:560px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--orange) transparent}
 .marks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px}
 .marks div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:12px;background:var(--peach);font-size:11px;line-height:1.3;text-align:center;border:2px solid transparent}
@@ -83,7 +83,7 @@ footer{display:flex;align-items:center;justify-content:center;border-top:2px sol
   <div id="ranges"></div><div class="gap"></div>
   <h2>Nhắc nghỉ mắt</h2><div class="seg" id="nhac"></div>
   <h2>Ngày đặc biệt</h2><div class="bday"><span>Sinh nhật của bạn</span><select id="bd" aria-label="Ngày sinh"></select><select id="bm" aria-label="Tháng sinh"></select></div><div class="chips small" id="fests"></div>
-  <h2>Thời tiết</h2><div class="chips small" id="skies"></div><div class="gap"></div>
+  <h2>Thời tiết</h2><div class="chips small" id="skies"></div><div id="noi"></div><div class="gap"></div>
   <div id="togs"></div><div class="gap"></div>
   <h2>Sao lưu dữ liệu chơi</h2><div class="bday bak" id="bak"></div><p class="hint" id="bakn"></p>
   <div class="links" id="links"></div><p class="hint" id="may"></p>

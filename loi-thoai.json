@@ -190,6 +190,12 @@
   "lunette:vobutcamon": ["Cảm ơn... ngon lắm.", "Lần này mình nợ đó nha."],
 
   "#3n": "===== THỜI TIẾT: {ten} = tên NPC kia =====",
+  "ttmuathat": ["Ngoài trời cũng đang mưa đó Chúa Công!", "Mưa thật luôn! Chúa Công có mang ô hông?"],
+  "lunette:ttmuathat": ["Ngoài kia mưa thật kìa. Đừng có đi ra mà ướt đấy.", "Mưa thật à? Nhớ cầm ô, mình không nhắc lần hai đâu."],
+  "mai:ttmuathat": ["Báo cáo Chúa Công, ngoài trời đang mưa!", "Mưa thật! Hôm nay em xin nghỉ tuần nha!"],
+  "ttlanhthat": ["Ngoài trời có {do} độ thôi, mặc ấm nha Chúa Công!"],
+  "lunette:ttlanhthat": ["{do} độ... Mặc thêm áo vào đi chứ."],
+  "mai:ttlanhthat": ["Ngoài trời {do} độ! Chúa Công mặc áo khoác vô!"],
   "ttmua": ["Á, mưa rồi!", "Ướt tóc em hết rồi nè!"],
   "lunette:ttmua": ["Mưa à? Cánh mình sợ nước lắm đó!", "Phiền ghê, tự dưng mưa."],
   "ttchung": ["{ten} ơi, cho em che ké với!", "Nép vô chút xíu nha {ten}!"],

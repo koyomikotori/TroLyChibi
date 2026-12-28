@@ -45,7 +45,9 @@ CHƠI CÙNG
   Vở diễn chung  : cho hai NPC mặc đúng cặp bộ (xem ở menu -> Sưu tập) thì hai bạn diễn với nhau.
                    Muốn xem lại: menu -> NPC -> Diễn.
   Thời tiết      : thỉnh thoảng có mưa, tuyết, lá rơi, hoa bay quanh NPC khoảng một phút.
-                   Gọi thử hoặc tắt hẳn: menu -> Cài đặt.
+                   Gọi thử hoặc tắt hẳn: menu -> Cài đặt. Bấm lại nút đang sáng thì tạnh.
+                   Muốn theo thời tiết thật: gõ tên thành phố ở mục Thời tiết rồi chọn nơi của bạn.
+                   Lúc đó ứng dụng mới dùng mạng; mất mạng thì tự chọn ngẫu nhiên như thường.
   Hộp nhạc       : menu -> Chơi -> Hộp nhạc. Hộp rơi xuống, bấm vào để chọn bài, kéo để dời chỗ.
                    Bỏ file mp3 (hoặc ogg, wav, m4a, flac) vào thư mục nhac, có nút mở thư mục trong bảng.
                    NPC sẽ nhảy theo nhịp. Bấm nút Hộp nhạc lần nữa để cất.

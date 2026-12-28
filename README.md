@@ -1,6 +1,6 @@
 # Trợ Lý Chibi
 
-Các bạn chibi đi lại, trò chuyện và chơi đùa trên màn hình Windows. Chạy hoàn toàn trên máy, không cần mạng, không cần tài khoản.
+Các bạn chibi đi lại, trò chuyện và chơi đùa trên màn hình Windows. Chạy trên máy, không cần mạng, không cần tài khoản.
 
 ![Linh Nhi, Lunette và nhân vật tự làm](docs/vi-du.png)
 
@@ -30,7 +30,11 @@ Chỉ cần ảnh PNG, không cần lập trình: xem **[TU-LAM-NHAN-VAT.md](TU-
 
 - **Vị trí và kích thước cửa sổ đang mở**, để nhân vật leo lên. Không đọc nội dung hay tên cửa sổ.
 - **Có đang gõ phím hay không**, để nhân vật ngồi xem cùng. Không biết bạn gõ phím nào.
-- Không gửi gì ra mạng. Hai mục trên tắt được trong Cài đặt.
+- Hai mục trên tắt được trong Cài đặt.
+
+## Khi nào ứng dụng dùng mạng
+
+Mặc định là không bao giờ. Chỉ khi bạn tự chọn thành phố trong Cài đặt → Thời tiết, ứng dụng mới hỏi thời tiết từ [Open-Meteo](https://open-meteo.com/) (dữ liệu CC BY 4.0), 30 phút một lần. Thứ gửi đi là tên thành phố bạn gõ và toạ độ đã làm tròn tới 0,1 độ. Bấm “Bỏ” để ngừng. Toàn bộ phần này nằm trong `thoitiet.js`.
 
 ## Chạy từ mã nguồn
 

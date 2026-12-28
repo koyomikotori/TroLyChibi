@@ -32,6 +32,22 @@ const size = () => chibiMenu.send('size', Math.ceil($('panel').offsetHeight + 28
 function seg(id, key, opts, after) {
   $(id).replaceChildren(...opts.map(([v, label]) => text(el('button', { 'aria-pressed': D.cfg[key] === v, on: ['click', () => { set(key, v); seg(id, key, opts, after); if (after) after(v); }] }), label)));
 }
+const dang = (id) => (D.dang && D.dang.includes(id) ? { 'aria-pressed': true, title: 'Đang diễn ra, bấm lần nữa để dừng' } : {});
+let noiGo = '', noiMsg = '', noiL = null; // ô gõ tên thành phố
+function renderNoi() {
+  const box = $('noi'), n = D.noi || {}, o = n.noiO, out = [];
+  if (o) {
+    const row = el('div', { class: 'bday' }); row.append(text(el('span', {}), n.troi ? `${o.ten}: ${n.troi.do}°C, ${n.troi.ta}` : n.loi ? `${o.ten}: chưa hỏi được, tạm chọn ngẫu nhiên` : D.cfg.thoiTiet ? `${o.ten}: đang hỏi…` : `${o.ten}: đang tắt thời tiết`), text(el('button', { on: ['click', () => { noiL = null; noiMsg = noiGo = ''; D.noi = {}; set('noiO', null); renderNoi(); size(); }] }), 'Bỏ')); out.push(row, text(el('p', { class: 'hint' }), 'Nguồn: Open-Meteo.com (CC BY 4.0), 30 phút cập nhật một lần.'));
+  } else {
+    const f = el('form', { class: 'bday noi' }), i = el('input', { type: 'text', maxlength: 60, placeholder: 'Tên thành phố', 'aria-label': 'Thành phố của bạn' }); i.value = noiGo; i.oninput = () => { noiGo = i.value; };
+    f.append(i, text(el('button', { type: 'submit' }), 'Tìm')); f.onsubmit = (e) => { e.preventDefault(); noiGo = i.value.trim(); if (noiGo.length < 2) return; noiL = null; noiMsg = 'Đang tìm…'; chibiMenu.send('timnoi', noiGo); renderNoi(); size(); }; out.push(f);
+    if (noiL) out.push(Object.assign(el('div', { class: 'chips small' }), { id: 'noil' })), out[1].append(...noiL.map((k) => text(el('button', { on: ['click', () => { noiL = null; noiMsg = noiGo = ''; D.noi = { noiO: k }; set('noiO', k); renderNoi(); size(); }] }), k.phu ? `${k.ten} (${k.phu})` : k.ten)));
+    out.push(text(el('p', { class: 'hint' }), noiMsg || 'Chọn thành phố để mưa, tuyết theo thời tiết thật. Chỉ khi đó ứng dụng mới dùng mạng.'));
+  }
+  box.replaceChildren(...out);
+}
+chibiMenu.onTroi((n) => { if (!D || noiL || document.activeElement === $('noi').querySelector('input')) return; D.noi = n; renderNoi(); size(); });
+chibiMenu.onNoi((r) => { if (r.q !== noiGo) return; noiL = r.l && r.l.length ? r.l : null; noiMsg = r.loi ? 'Không kết nối được mạng. Thử lại sau nhé.' : noiL ? 'Bấm vào nơi của bạn.' : 'Không thấy nơi này. Thử gõ không dấu hoặc tên thành phố lớn gần đó.'; renderNoi(); size(); });
 function render() {
   const cur = D.chars.find((c) => c.id === D.cfg.nhanVat) || D.chars[0];
   $('name').textContent = cur.label;
@@ -54,7 +70,7 @@ function render() {
   $('duobox').hidden = !on.length;
   $('goive').replaceChildren(text(el('button', { on: ['click', () => chibiMenu.send('act', 'goive')] }), 'Gọi về giữa màn hình'));
   const wo = D.chars.filter((c) => D.cast.includes(c.id)).map((c) => (ITEMS.setOf(c.wear) || {}).id), play = ITEMS.PLAYS.find((v) => (v.a === v.b ? wo.filter((k) => k === v.a).length > 1 : wo.includes(v.a) && wo.includes(v.b)));
-  $('duos').replaceChildren(...(play ? [text(el('button', { class: 'star', on: ['click', () => chibiMenu.send('act', 'vo')] }), `Diễn: ${play.name}`)] : []), ...[['tea', 'Tiệc trà'], ['chat', 'Trò chuyện'], ['hifive', 'Đập tay'], ['dance', 'Cùng múa'], ['hug', 'Ôm'], ['tag', 'Đuổi bắt'], ['gift', 'Tặng quà'], ...(D.cast.length > 2 ? [['hopmat', 'Cả nhóm: Họp mặt'], ['tungcon', 'Cả nhóm: Tung còn'], ['lansong', 'Cả nhóm: Làn sóng']] : [])].map(([a, label]) => text(el('button', { on: ['click', () => chibiMenu.send('act', ['duo', a])] }), label)));
+  $('duos').replaceChildren(...(play ? [text(el('button', { class: 'star', ...(D.dang.some((k) => k.startsWith('vo_')) ? { title: 'Đang diễn, bấm để dừng' } : {}), on: ['click', () => chibiMenu.send('act', 'vo')] }), `Diễn: ${play.name}`)] : []), ...[['tea', 'Tiệc trà'], ['chat', 'Trò chuyện'], ['hifive', 'Đập tay'], ['dance', 'Cùng múa'], ['hug', 'Ôm'], ['tag', 'Đuổi bắt'], ['gift', 'Tặng quà'], ...(D.cast.length > 2 ? [['hopmat', 'Cả nhóm: Họp mặt'], ['tungcon', 'Cả nhóm: Tung còn'], ['lansong', 'Cả nhóm: Làn sóng']] : [])].map(([a, label]) => text(el('button', { ...dang(a), on: ['click', () => chibiMenu.send('act', ['duo', a])] }), label)));
   $('acts').replaceChildren(...ACTS.map((a) => (a[0] === 'stretch' && D.chars.some((c) => c.drawn && (c.bac >= 2 || ITEMS.setOf(c.wear)) && D.cast.includes(c.id)) ? ['rieng', 'Biểu diễn'] : a)).map(([id, label]) => el('button', { on: ['click', () => chibiMenu.send('act', id)] }, `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg><span>${label}</span>`)));
   $('chars').replaceChildren(...D.chars.map((c) => text(el('button', { 'aria-pressed': c === cur, title: c.label, on: ['click', () => { D.cfg.banDongHanh = D.cfg.banDongHanh.map((k) => (k === c.id ? D.cfg.nhanVat : k)); D.cfg.nhanVat = c.id; chibiMenu.send('char', c.id); render(); }] }), c.label)));
   seg('giong', 'giong', [['liulo', 'Kiểu Nhật'], ['liulo-viet', 'Kiểu Việt'], ['file', 'mp3'], ['tat', 'Tắt']], (v) => { if (v !== 'tat') chibiMenu.send('try'); });
@@ -78,12 +94,13 @@ function render() {
     b.addEventListener('click', () => { if (key === 'login') { D.login = !D.login; chibiMenu.send('login', D.login); } else set(key, !D.cfg[key]); b.setAttribute('aria-checked', on()); });
     return b;
   }));
-  $('skies').replaceChildren(text(el('span', { class: 'try' }), 'Gọi thử:'), ...[['mua', 'Mưa'], ['tuyet', 'Tuyết'], ['la', 'Lá rơi'], ['hoa', 'Hoa đào']].map(([id, label]) => text(el('button', { on: ['click', () => chibiMenu.send('act', ['troi', id])] }), label)));
+  $('skies').replaceChildren(text(el('span', { class: 'try' }), 'Gọi thử:'), ...[['mua', 'Mưa'], ['tuyet', 'Tuyết'], ['la', 'Lá rơi'], ['hoa', 'Hoa đào']].map(([id, label]) => text(el('button', { ...dang(id), on: ['click', () => chibiMenu.send('act', ['troi', id])] }), label)));
+  renderNoi();
   { // sinh nhật: chọn đủ ngày và tháng mới lưu; chọn dấu gạch để bỏ
     const [d, m] = String(D.cfg.sinhNhat || '').split('/').map(Number), opts = (e, n, v, f) => { e.replaceChildren(...[0, ...Array.from({ length: n }, (_, i) => i + 1)].map((k) => text(el('option', { value: k }), k ? f(k) : '–'))); e.value = v || 0; };
     opts($('bd'), 31, d, (k) => k); opts($('bm'), 12, m, (k) => 'tháng ' + k);
     const save = () => { let a = +$('bd').value; const b = +$('bm').value; if (a && b) { a = Math.min(a, new Date(2024, b, 0).getDate()); $('bd').value = a; } if ((a && b) || (!a && !b) || D.cfg.sinhNhat) set('sinhNhat', a && b ? `${a}/${b}` : ''); }; $('bd').onchange = $('bm').onchange = save;
-    $('fests').replaceChildren(text(el('span', { class: 'try' }), 'Xem thử:'), ...[['nammoi', 'Năm mới'], ['tet', 'Tết'], ['trungthu', 'Trung thu'], ['halloween', 'Halloween'], ['noel', 'Giáng sinh'], ['sinhnhat', 'Sinh nhật']].map(([id, label]) => text(el('button', { title: 'Xem thử', on: ['click', () => chibiMenu.send('act', ['fest', id])] }), label)));
+    $('fests').replaceChildren(text(el('span', { class: 'try' }), 'Xem thử:'), ...[['nammoi', 'Năm mới'], ['tet', 'Tết'], ['trungthu', 'Trung thu'], ['halloween', 'Halloween'], ['noel', 'Giáng sinh'], ['sinhnhat', 'Sinh nhật']].map(([id, label]) => text(el('button', { ...dang(id), title: 'Xem thử', on: ['click', () => chibiMenu.send('act', ['fest', id])] }), label)));
   }
   { // sao lưu: chọn một bản cũ rồi bấm hai lần để khôi phục
     const l = D.luu || [], when = (t) => { const d = new Date(t), n = new Date(), day = (k) => new Date(k.getFullYear(), k.getMonth(), k.getDate()).getTime(), ago = Math.round((day(n) - day(d)) / 864e5), hm = d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false }); return `${ago === 0 ? 'Hôm nay' : ago === 1 ? 'Hôm qua' : `${d.getDate()}/${d.getMonth() + 1}`} ${hm}`; };

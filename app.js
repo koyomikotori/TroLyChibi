@@ -52,7 +52,7 @@ function sendBoxes() {
   if (tea.on) for (const i of tea.items) { if (grab && grab.item === i) held = boxes.length; const s = i.size * 0.62; boxes.push(r([i.x - s, i.y - s, i.x + s, i.y + s])); }
   if (juke.on) { if (grab && grab.juke) held = boxes.length; boxes.push(r(juke.box())); } // hộp nhạc nằm trước NPC nên được ưu tiên
   for (const p of [...pets].reverse()) { if (['hang', 'hunt', 'away', 'gather', 'card', 'duel', 'cau'].includes(p.state)) continue; /* đang đuổi hoặc bám chuột thì không chắn cú bấm của người dùng */ if (grab && grab.pet === p) held = boxes.length; boxes.push(r(p.box())); }
-  chibi.box({ boxes, held, aim, perch: pets.map((p) => p.perch).filter(Boolean), focus: focus.on ? Math.ceil(focus.left) : 0, food: food.on });
+  chibi.box({ boxes, held, aim, perch: pets.map((p) => p.perch).filter(Boolean), focus: focus.on ? Math.ceil(focus.left) : 0, food: food.on, dang: [sky.on, fest.on && fest.id, duo.now && duo.now.name].filter(Boolean) });
 }
 function setWorld(w) {
   Object.assign(world, w);
@@ -81,7 +81,8 @@ function onAct(name, arg) {
   if (name === 'food') { food.start(); return; }
   if (name === 'tag') { tag.start(); return; }
   if (name === 'stars') { stars.start(); return; }
-  if (name === 'fest') { fest.show(arg, true); return; }
+  if (name === 'fest') { if (fest.on && fest.id === arg) { fest.stop(); return; } // bấm lần nữa thì tắt
+    fest.show(arg, true); return; }
   if (name === 'cheese') { const p = pets[0]; if (!playing() && !focus.on && !fest.on && !p.script && CALM.includes(p.state)) { p.tell('happy', 2.5, 'chupanh'); } return; }
   if (name === 'cau') { cau.start(); return; }
   if (name === 'gun') { gun.start(); return; }
@@ -89,9 +90,9 @@ function onAct(name, arg) {
   if (name === 'focus') { focus.start(clampTo(+arg || 25, 0.05, 180)); return; }
   if (name === 'unfocus') { focus.stop(false); return; }
   if (name === 'goive') { if (playing()) stopGames(); if (duo.now) duo.now.cancel(); pets.forEach((p, i) => { if (grab && grab.pet === p) return; p.y = p.H * 1.2; p.home(innerWidth / 2 + (i - (pets.length - 1) / 2) * p.H * 0.95); }); return; }
-  if (name === 'troi') { if (TROI[arg]) { if (playing()) stopGames(); if (duo.now) duo.now.cancel(); sky.start(arg, true); } return; }
-  if (name === 'vo') { const r = findPlay(); if (r && startPlay(r)) { duo.nextPlay = T + 300; chibi.task('ru', 1); } return; }
-  if (name === 'duo') { if (arg === 'tea') tea.many = true; if (duo.play(arg)) chibi.task('ru', 1); return; }
+  if (name === 'troi') { if (sky.on === arg) { sky.stop(); return; } if (TROI[arg]) { if (playing()) stopGames(); if (duo.now) duo.now.cancel(); sky.start(arg, true); } return; }
+  if (name === 'vo') { if (duo.now && duo.now.name.startsWith('vo_')) { duo.now.cancel(); return; } const r = findPlay(); if (r && startPlay(r)) { duo.nextPlay = T + 300; chibi.task('ru', 1); } return; }
+  if (name === 'duo') { if (duo.now && duo.now.name === arg) { duo.now.cancel(); return; } if (arg === 'tea') tea.many = true; if (duo.play(arg)) chibi.task('ru', 1); return; }
   if (name === 'dance') chibi.task('mua', 1); stopGames(); for (const p of pets) p.act(name);
 }
 let stepAll = () => {};
@@ -112,6 +113,7 @@ let stepAll = () => {};
     }
   }).catch((e) => console.error(e)); });
   chibi.onConfig((c) => { cfg = c; if (c.thoiTiet === false && sky.on && !sky.forced) sky.stop(); for (const p of pets) { p.art.setHeight(p.H); if (p.audio) p.audio.volume = c.amLuong; p.voice.volume(c.amLuong); if (c.giong === 'tat') p.hush(); if (!c.cuaSo && p.perch) p.drop(); } });
+  sky.know(data.troi); chibi.onTroi((t) => sky.know(t));
   chibi.onAct(onAct); chibi.onMusic((c, v) => juke.command(c, v));
   chibi.onDay(() => { const p = pets[0]; if (!p || !p.greeted || fest.on || playing() || focus.on || world.full || world.busy || p.script || p.talking() || !CALM.includes(p.state)) return; chibi.task('bao'); p.tell('happy', 3, 'nhiemvu'); });
   chibi.onWear((id, w, slot) => { const p = pets.find((k) => k.id === id); if (p && p.art.wear) { const old = p.suit; p.dress(w); if (p.suit && p.suit !== old && !playing() && !focus.on && !fest.on && !BUSY.includes(p.state) && !p.trip) { p.interrupt(); p.stay = null; p.set('happy', 1.6); setTimeout(() => { if (pets.includes(p) && p.suit && !playing() && !focus.on && !BUSY.includes(p.state)) { const r = findPlay(p) || findPlay(pets.find((k) => k !== p && playOf(k, p))); if (r && startPlay(r)) { duo.nextPlay = T + 300; return; } p.interrupt(); p.perform(p.suit.id); } }, 1300); return; } if (ITEMS.WEAR[w[slot]] && !playing() && !focus.on && !BUSY.includes(p.state) && !p.trip) { p.tell('happy', 2, 'macdo', { mon: ITEMS.WEAR[w[slot]].name }); } } });

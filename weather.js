@@ -2,8 +2,12 @@
 const TROI = { mua: { n: 130, dur: 62 }, tuyet: { n: 62, dur: 66 }, la: { n: 20, dur: 46 }, hoa: { n: 30, dur: 46 } };
 const UMB = { linhnhi: ['#d8433f', '#f6d9a0', '#a82e35'], lunette: ['#3f5596', '#f4e3a4', '#2d3e74'], mai: ['#47404b', '#e2a83e', '#8f2f38'] };
 const sky = {
-  on: '', next: 500, el: null, bits: [], done: new Map(),
-  pickKind() { const m = new Date().getMonth(); return pick(m >= 10 || m < 1 ? ['tuyet', 'tuyet', 'mua', 'la'] : m < 4 ? ['hoa', 'hoa', 'mua', 'la'] : m < 8 ? ['mua', 'mua', 'mua', 'la'] : ['la', 'la', 'mua', 'mua']); },
+  on: '', next: 150, real: null, el: null, bits: [], done: new Map(),
+  know(t) { // thời tiết thật ngoài trời, null khi không biết
+    const was = this.real && this.real.kieu, now = t && t.kieu; this.real = t || null; if ((now === 'mua' || now === 'tuyet') && now !== was) this.next = Math.min(this.next, T + 40); // ngoài trời vừa đổ mưa thì sớm có mưa
+  },
+  gap() { return this.real && this.real.kieu === 'mua' ? rand(300, 540) : rand(480, 900); },
+  pickKind() { if (this.real && this.real.kieu && Math.random() < 0.75) return this.real.kieu; const m = new Date().getMonth(); return pick(m >= 10 || m < 1 ? ['tuyet', 'tuyet', 'mua', 'la'] : m < 4 ? ['hoa', 'hoa', 'mua', 'la'] : m < 8 ? ['mua', 'mua', 'mua', 'la'] : ['la', 'la', 'mua', 'mua']); },
   quiet: () => playing() || focus.on || fest.on || world.full || (duo.now && duo.now.name.startsWith('vo_')),
   start(kind, forced) {
     if (this.on) this.stop(true); const l = pets.filter((p) => ['idle', 'walk', 'sit', 'kneel', 'ledge', 'stretch', 'dance', 'sleep', 'happy'].includes(p.state) && !p.script); if (!l.length || (this.quiet() && !forced)) return false; const p = pick(l), H = p.H;
@@ -16,7 +20,7 @@ const sky = {
   },
   stop(now) { // tạnh dần, hoặc tắt ngay
     if (!this.on) return; for (const a of [...this.acts]) a.cancel(); this.acts = []; this.sound(false); const e = this.el; this.el = null; this.on = ''; if (now) e.remove(); else { e.classList.remove('on'); setTimeout(() => e.remove(), 1200); } if (this.man) { const m = this.man; this.man = null; m.style.opacity = 0; setTimeout(() => m.remove(), 1500); }
-    this.next = Math.max(this.next, T + rand(1100, 2000));
+    this.next = T + this.gap();
   },
   sound(on) { // tiếng mưa rất nhỏ, theo nút tắt tiếng
     if (this.rain) { const [s, a, c] = this.rain; this.rain = null; try { a.gain.setTargetAtTime(0, c.currentTime, 0.4); s.stop(c.currentTime + 2); } catch {} }
@@ -25,7 +29,7 @@ const sky = {
   },
   under(p) { return Math.abs(p.x - this.x) < this.W * 0.46 && Math.abs(p.y - this.gy) < 6; },
   step(dt) {
-    if (!this.on) { if (cfg.thoiTiet !== false && T > this.next) { if (this.quiet() || world.busy || juke.playing || !this.start(this.pickKind())) this.next = T + 40; } return; }
+    if (!this.on) { if (cfg.thoiTiet !== false && T > this.next) { if (this.quiet() || !this.start(this.pickKind())) this.next = T + 20; } return; }
     if (this.quiet()) { this.stop(); return; }
     const u = T - this.t0, left = this.end - T; if (left < -9 || (left < -1.5 && this.on !== 'mua' && !this.man)) { this.stop(); return; }
     this.pour = u > 1 && left > 0; if (left <= 0 && this.rain) this.sound(false); if (left <= 0 && this.on === 'mua') this.bow = Math.min(1, this.bow + dt / 1.4); if (left <= 0 && this.cloud && !this.gone) { this.gone = true; const q = this.el.querySelector('.nimbus'); if (q) q.style.opacity = 0; } else if (left > 0) this.gone = false;
@@ -59,10 +63,10 @@ const sky = {
     const host = this.lead; if (host && host.um && Math.random() < 0.55) { // có bạn che ô rồi thì chạy lại đứng ké
       const s = p.x < host.p.x ? -1 : 1; p.walkTo(host.p.x + s * p.H * 0.4, true); while (p.state === 'walk') yield 0.05; p.dir = -s; this.act(p, 'neplanh'); this.say(p, 'ttchung', { ten: host.p.label }); yield 2.5; p.set('happy'); while (this.end > T && this.lead === host) yield 0.3; p.set('happy'); yield 1.5; return;
     }
-    if (!host) this.lead = a; this.act(p, 'neplanh'); this.say(p, 'ttmua'); emit('sweat', 1, p.x - 4, p.y - p.H * 0.62, 2); yield 1.5; a.um = true; p.art.umb(UMB[p.id] || ['#5f9d8f', '#f6e6b8', '#3f7468']); this.act(p, 'dumua'); while (this.end + 0.6 > T) yield 0.3; a.um = false; p.set('happy'); this.say(p, 'tttanh', {}); yield 2.6;
+    if (!host) this.lead = a; this.act(p, 'neplanh'); const that = this.real && this.real.kieu === 'mua' && Math.random() < 0.6; this.say(p, that ? 'ttmuathat' : 'ttmua'); emit('sweat', 1, p.x - 4, p.y - p.H * 0.62, 2); yield 1.5; a.um = true; p.art.umb(UMB[p.id] || ['#5f9d8f', '#f6e6b8', '#3f7468']); this.act(p, 'dumua'); while (this.end + 0.6 > T) yield 0.3; a.um = false; p.set('happy'); this.say(p, 'tttanh', {}); yield 2.6;
   },
   *tuyet(p) {
-    this.act(p, 'hung'); this.say(p, 'tttuyet', {}); yield 5; this.act(p, 'neplanh'); this.say(p, 'ttlanh', {}); yield 3.4;
+    this.act(p, 'hung'); const lanh = this.real && this.real.kieu === 'tuyet' && Math.random() < 0.6; this.say(p, lanh ? 'ttlanhthat' : 'tttuyet', lanh ? { do: this.real.do } : {}); yield 5; this.act(p, 'neplanh'); this.say(p, 'ttlanh', {}); yield 3.4;
     if (!this.man && this.end - T > 16) { // nặn người tuyết
       const side = (d) => pets.filter((q) => q !== p && Math.abs(q.x - (p.x + d * p.H * 0.5)) < p.H * 0.4).length, s = side(1) === side(-1) ? (p.x > this.x ? -1 : 1) : side(1) < side(-1) ? 1 : -1, x = clampTo(p.x + s * p.H * 0.5, this.x - this.W * 0.42, this.x + this.W * 0.42), k = p.H / 200, m = this.man = document.createElement('div'); m.className = 'snowman'; m.style.cssText = `left:${x}px;top:${this.gy}px`;
       const ball = (y, r) => `<circle cx="0" cy="${y}" r="${r}" fill="#fbfdff" stroke="#33304a" stroke-width="3.400"/><path d="M${-r * 0.5} ${y + r * 0.6} q${r * 0.6} ${r * 0.35} ${r * 1.1} -${r * 0.2}" stroke="#c4d5e8" stroke-width="4" fill="none"/>`, parts = [ball(-24, 25), ball(-62, 18), `<path d="M-17 -50 Q0 -42 17 -50 L16 -43 Q0 -35 -16 -43Z M8 -44 l8 16 l-8 1 l-5 -15z" fill="#d8433f" stroke="#33304a" stroke-width="2.800"/><circle cx="-6" cy="-66" r="2.400" fill="#33304a"/><circle cx="6" cy="-66" r="2.400" fill="#33304a"/><path d="M0 -62 L14 -59 L0 -57Z" fill="#f29a3f" stroke="#33304a" stroke-width="2"/><path d="M-22 -34 L-38 -48 M22 -34 L38 -46" stroke="#7a4f30" stroke-width="4"/><path d="M-13 -78 H13 M-9 -78 V-92 H9 V-78Z" fill="#4a5d9c" stroke="#33304a" stroke-width="3.400"/>`]; let done = 0;
