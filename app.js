@@ -30,7 +30,7 @@ function onMove(e) {
   const now = performance.now(); trail.push({ t: now, x: e.x, y: e.y }); trail = trail.filter((q) => now - q.t < 110);
   if (!grab) { if (!juke.hit(e.x, e.y)) for (const p of pets) p.hover(e.x, e.y); return; }
   if (grab.cau || grab.tay) return;
-  if (grab.vuon) { vuon.drag(e.x); return; }
+  if (grab.vuon) { vuon.drag(e.x, e.y); return; }
   if (grab.juke) { if (!grab.moved && Math.hypot(e.x - grab.sx, e.y - grab.sy) > 6) grab.moved = true; if (grab.moved) juke.drag(e.x + grab.dx, e.y + grab.dy); return; }
   const p = grab.pet; if (!p) return;
   if (!grab.moved && Math.hypot(e.x - grab.sx, e.y - grab.sy) > 6) { grab.moved = true; p.grabStart(); }

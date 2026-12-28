@@ -55,6 +55,7 @@ CHƠI CÙNG
                    Bấm vào cây khát để tưới, cây có cỏ để nhổ, cây chín để hái. Tự tay chăm thì cây to hơn chút.
                    NPC cũng tự tưới, nhổ cỏ và đi tìm phân bón. Bấm vào cây đang lớn để chọn phân bón cho nó.
                    Để dành từ 6 túi phân trở lên thì NPC tự đem bón bớt.
+                   Bảng chọn hạt và bảng xem cây: nắm thanh gỗ phía trên để kéo đi chỗ khác.
                    Biển gỗ đầu luống: kéo để dời vườn, bấm để thu gọn thành chậu cây.
                    Kỷ lục kích thước nằm ở menu -> Sưu tập -> Sổ vườn.
   Chọc má        : bấm vào mặt. Chọc nhiều quá thì NPC phụng phịu.
