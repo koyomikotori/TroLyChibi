@@ -48,10 +48,11 @@ class Pet {
     const extra = event === 'noi' || event === 'cham' ? texts[`than${this.level}`] : null; // thân hơn thì nói chuyện khác đi
     return [...(Array.isArray(all) ? all : []), ...(Array.isArray(extra) ? [...extra, ...extra] : [])];
   }
-  say(event, vars = {}, force = true) {
+  say(event, vars = {}, force = true, luon = false) {
+    this.im = false; if (juke.playing && !luon) { if (!['nhodan', 'pinyeu', 'nhac'].includes(event)) return; this.im = true; } // đang nghe nhạc thì im lặng; việc cần nhắc chỉ hiện chữ
     if (!force && this.talking()) return;
     const ls = this.lines(event); let clip = null;
-    if (cfg.giong === 'file') {
+    if (cfg.giong === 'file' && !this.im) {
       let clips = sounds.filter((s) => s.event === event);
       if (!clips.length && VOICE_FALLBACK[event]) clips = sounds.filter((s) => s.event === VOICE_FALLBACK[event]);
       if (clips.length) clip = pick(clips);
@@ -69,7 +70,7 @@ class Pet {
       a.onended = () => { if (this.audio === a) this.hideBubble(700); }; hold = Math.max(hold, 15000);
     }
     if (!line) return 0;
-    const v = cfg.giong.startsWith('liulo') ? this.voice.speak(line, this.id, MOOD_OF[event] || event, cfg.amLuong, cfg.giong === 'liulo-viet' ? 'viet' : 'nhat') : null;
+    const v = !this.im && cfg.giong.startsWith('liulo') ? this.voice.speak(line, this.id, MOOD_OF[event] || event, cfg.amLuong, cfg.giong === 'liulo-viet' ? 'viet' : 'nhat') : null;
     if (v) {
       this.words = line.split(/\s+/).filter(Boolean).map((w) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; return s; });
       this.bubble.replaceChildren(...this.words.flatMap((s, k) => (k ? [' ', s] : [s]))); hold = Math.max(1600, v.end * 1000 + 1300);
@@ -462,6 +463,10 @@ class Pet {
     const sp = Math.hypot(vx, vy), k = sp > 2600 ? 2600 / sp : 1; this.vx = vx * k; this.vy = vy * k; this.bounced = false;
     if (sp > 650) { if (Math.abs(vx) > 40) this.dir = vx > 0 ? 1 : -1; this.rot = this.swing * this.dir; this.spin = Math.min(900, 220 + Math.abs(vx) * 0.35); this.thrown.push(T); this.set('fly'); this.say('nem'); }
     else { this.vx *= 0.5; this.vy = Math.max(0, this.vy); this.set('fall'); }
+  }
+  handAt(x, y) { // con trỏ có đang ở trên một bàn tay không
+    if (this.art.isImage || !this.art.hands || this.lie > 0.3 || this.back || this.script || this.trip || !this.greeted || !['idle', 'walk', 'sit', 'kneel', 'ledge', 'happy', 'stretch', 'dance', 'nhac', 'chocma'].includes(this.state)) return null;
+    const b = this.box(); if (x < b[0] - 20 || x > b[2] + 20 || y < b[1] || y > b[3] + 6) return null; const R = Math.max(14, this.H * 0.085); let best = null; for (const h of this.art.hands()) { if (!h) continue; const d = Math.hypot(h.x - x, h.y - y); if (d < R && (!best || d < best.d)) best = { x: h.x, y: h.y, d, R }; } return best;
   }
   cheek(x, y) { const k = this.low ? [0.55, 0.28] : [0.68, 0.42]; return x !== undefined && this.lie < 0.5 && Math.abs(x - this.x) < this.H * 0.21 && y > this.y - this.H * k[0] && y < this.y - this.H * k[1]; }
   poked(x) { // chọc má: vài cái thì nhột, nhiều quá thì phụng phịu

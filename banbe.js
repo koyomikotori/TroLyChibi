@@ -10,7 +10,7 @@ const inEl = (e, x, y, m = 0) => { const r = e.getBoundingClientRect(); return x
 const elBox = (e, m = 0) => { const r = e.getBoundingClientRect(); return [r.left - m, r.top - m, r.right + m, r.bottom + m]; };
 
 const ban = {
-  now: null, next: 420, target: null, stars: -999,
+  now: null, glow: null, next: 420, target: null, stars: -999,
   pickPet(p) { p = p && pets.includes(p) ? p : pets.includes(this.target) ? this.target : pets[0]; return p && !BUSY.includes(p.state) && !['stroll', 'present'].includes(p.state) && p.greeted ? p : null; },
   start(kind, p, tuMoi = false) {
     if (playing()) stopGames(); if (this.now) this.end(true); p = this.pickPet(p); if (!p) return false;
@@ -21,6 +21,18 @@ const ban = {
     else { p.say('moioan'); m.ban = m.npc = 0; m.till = T + 40; this.board(); }
     return true;
   },
+  /* Bấm thẳng vào bàn tay, không cần menu: giữ = nắm tay, bấm đúp = đập tay, bấm ba cái = oẳn tù tì */
+  catchHand(p, x, y) {
+    if (this.now) this.end(true); p.stay = null; p.interrupt(); p.lastTouch = T; p.dir = x >= p.x ? 1 : -1;
+    const m = this.now = { kind: 'tay', nhanh: true, p, at: T, phase: 'cam', els: [], lac: 0, xa: 0, run: 0, d: 0, ly: y, x, y, t1: T, till: T + 60, cancel: () => { if (this.now === m) this.end(true); } }; p.script = m; p.vx = 0; p.vui = false; p.set('dua'); this.aimHand(x, y); grab = { tay: p };
+  },
+  tap(m) { // vừa bấm một cái vào tay: giơ tay lên chờ cú đập
+    m.kind = 'dap'; m.mot = true; m.phase = 'moi'; m.i = 0; m.fx = m.x - m.p.x; m.fy = m.y - m.p.y; m.till = T + 1.2; m.p.vx = 0; this.palm(); gunSound('tick');
+  },
+  shine() { // bàn tay sáng lên khi rê chuột tới
+    let h = null; if (!this.now && !grab && !playing() && !focus.on && !tea.on && T - mouse.moved < 8) { const p = petAt(mouse.x, mouse.y); h = p && p.handAt(mouse.x, mouse.y); } if (!h) { if (this.glow) this.glow.style.opacity = 0; return; }
+    if (!this.glow) { this.glow = document.createElement('div'); this.glow.className = 'sangtay'; document.body.append(this.glow); } const z = h.R * 2; this.glow.style.opacity = 1; this.glow.style.width = this.glow.style.height = z + 'px'; this.glow.style.transform = `translate(${h.x - z / 2}px, ${h.y - z / 2}px)`;
+  },
   add(cls, html) { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; document.body.append(e); this.now.els.push(e); return e; },
   hint(s) { const m = this.now; m.hint = this.add('goiy', ''); m.hint.textContent = s; },
   palm() { const m = this.now; m.palm = this.add('bantay', tayEl('bao', m.p.H * 0.27)); },
@@ -28,23 +40,24 @@ const ban = {
     const m = this.now; if (!m) return; this.now = null; for (const e of m.els) e.remove(); const p = m.p; if (p.script === m) p.script = null; p.vx = 0; p.vui = false; if (grab && grab.tay === p) grab = null; if (p.state === 'dua') p.set('idle', cut ? 1 : 2); this.next = Math.max(this.next, T + rand(700, 1300));
   },
   love(p, n) { if (T - (p.banAt || -99) < 45) return; p.banAt = T; p.gain(n); },
-  palmAt() { const m = this.now, p = m.p, H = p.H; if (m.kind === 'tay') return { x: p.x + p.dir * H * 0.36, y: p.y - H * 0.36 }; const k = m.i === 1; return { x: p.x + p.dir * H * (k ? 0.34 : 0.36), y: p.y - H * (k ? 0.21 : 0.5) }; },
+  palmAt() { const m = this.now, p = m.p, H = p.H; if (m.mot) return { x: p.x + m.fx, y: p.y + m.fy }; if (m.kind === 'tay') return { x: p.x + p.dir * H * 0.36, y: p.y - H * 0.36 }; const k = m.i === 1; return { x: p.x + p.dir * H * (k ? 0.34 : 0.36), y: p.y - H * (k ? 0.21 : 0.5) }; },
   aimHand(x, y) { const p = this.now.p, H = p.H; p.handA = clampTo(Math.atan2((x - p.x) * p.dir - H * 0.07, y - (p.y - H * 0.37)) * 180 / Math.PI, 8, 150); },
   down(x, y) { // trả về true nếu cú bấm này thuộc về trò đang chơi
     const m = this.now; if (!m) return false; const p = m.p;
     if (m.kind === 'oan') { if (!inEl(m.box, x, y)) return false; if (inEl(m.box.querySelector('.x'), x, y, 3)) { this.end(true); return true; } if (m.phase === 'moi') for (const b of m.box.querySelectorAll('[data-k]')) if (inEl(b, x, y, 2)) this.choose(b.dataset.k); return true; }
     const q = this.palmAt(), near = Math.hypot(x - q.x, y - q.y) < p.H * 0.19;
     if (m.kind === 'tay') { if (m.phase !== 'moi' || !(near || p.hit(x, y))) return false; m.phase = 'cam'; m.ly = y; m.t1 = T; p.vui = true; p.hideBubble(200); gunSound('click'); grab = { tay: p }; return true; }
+    if (m.mot && m.phase === 'nghi' && T - m.t1 < 0.5 && (near || p.hit(x, y))) { this.end(true); this.start('oan', p); return true; }
     if (m.phase !== 'moi') return near || p.hit(x, y); if (near || (m.i === 0 && p.hit(x, y))) { this.smack(); return true; } return p.hit(x, y);
   },
-  up() { const m = this.now; if (!m || m.kind !== 'tay' || m.phase !== 'cam') return; const p = m.p; p.vx = 0; if (m.lac < 4 && m.xa < p.H * 0.5) { m.phase = 'lac'; m.t1 = T; return; } this.end(); p.set('happy', 1.8); },
+  up() { const m = this.now; if (!m || m.kind !== 'tay' || m.phase !== 'cam') return; const p = m.p; p.vx = 0; if (m.nhanh && m.lac < 4 && m.xa < p.H * 0.5) { if (T - m.t1 < 0.32 && Math.hypot(mouse.x - m.x, mouse.y - m.y) < 12) { this.tap(m); return; } if (T - m.t1 < 0.6) { this.end(true); return; } } if (m.lac < 4 && m.xa < p.H * 0.5) { m.phase = 'lac'; m.t1 = T; return; } this.end(); p.set('happy', 1.8); },
   smack() {
     const m = this.now, p = m.p, q = this.palmAt(); gunSound('hit'); emit('star', 6 + m.i * 3, q.x, q.y, 18); m.palm.classList.add('dap'); p.kickAt = T; m.phase = 'nghi'; m.t1 = T; p.vui = true;
     if (m.i === 0) { chibi.task('goi', 1); if (m.hint) m.hint.textContent = 'Nữa nè, nhanh lên!'; }
   },
   dung(p) { return p.state === 'dua' && p.script === this.now; },
   step(dt) {
-    const m = this.now; if (!m) { this.invite(); return; } const p = m.p;
+    this.shine(); const m = this.now; if (!m) { this.invite(); return; } const p = m.p;
     if (!pets.includes(p) || playing() || !this.dung(p)) { this.end(true); return; }
     if (m.hint) { const w = m.hint.offsetWidth, g = p.H * 0.34; if (!m.ben) m.ben = p.dir > 0 ? (p.x - g - w > 6 ? -1 : 1) : p.x + g + w < innerWidth - 6 ? 1 : -1; /* đứng bên không có tay */ m.hint.style.transform = `translate(${clampTo(m.ben < 0 ? p.x - g - w : p.x + g, 6, innerWidth - w - 6)}px, ${Math.min(p.y - 34, innerHeight - m.hint.offsetHeight - 6)}px)`; m.hint.style.opacity = m.phase === 'moi' && T - m.at < 9 ? 1 : 0; }
     this[m.kind](m, p, dt); if (this.now === m && m.palm) { const q = this.palmAt(); m.palm.style.transform = `translate(${q.x}px, ${q.y + Math.sin(T * 5) * 3}px) translate(-50%, -50%) scaleX(${p.dir})`; if (m.kind === 'dap') this.aimHand(q.x, q.y); }
@@ -53,7 +66,9 @@ const ban = {
     const H = p.H;
     if (m.phase === 'moi') { p.handA = 80 + Math.sin(T * 5) * 5; if (T > m.till) { p.say('bolo'); this.end(); } return; }
     if (m.phase === 'lac') { const u = T - m.t1; p.handA = 78 + Math.sin(u * 16) * 20; if (u > 1.3) { p.say('battay'); emit('heart', 4, p.x + p.dir * H * 0.3, p.y - H * 0.4, 16); this.love(p, 1); this.end(); p.set('happy', 1.8); } return; }
-    // đang nắm: tay NPC đi theo con trỏ
+    // đang nắm: tay NPC đi theo con trỏ; kéo hẳn lên cao thì nhấc bổng lên
+    if (mouse.y < p.y - H * 1.12) { this.end(true); grab = { pet: p, sx: mouse.x, sy: mouse.y, dx: clampTo(p.x - mouse.x, -H * 0.3, H * 0.3), dy: H * 0.95, moved: true }; p.grabStart(); return; }
+    if (m.nhanh && !p.vui && T - m.t1 > 0.35) p.vui = true;
     const dx = mouse.x - p.x, dy = mouse.y - m.ly; m.ly = mouse.y; if (m.palm) m.palm.style.opacity = 0; if (Math.abs(dx) > H * 0.12) p.dir = dx > 0 ? 1 : -1; this.aimHand(mouse.x, mouse.y);
     if (dy) { if (Math.sign(dy) !== m.d) { if (m.run > H * 0.045) { m.lac++; if (m.lac === 4) { p.say('battay'); emit('heart', 5, mouse.x, mouse.y, 18); gunSound('hit'); this.love(p, 2); } else if (m.lac > 4 && m.lac % 4 === 0) emit('heart', 1, mouse.x, mouse.y, 12); } m.d = Math.sign(dy); m.run = 0; } m.run += Math.abs(dy); }
     const xa = Math.abs(dx) - H * 0.42, [lo, hi] = p.range(), v = xa > 0 ? Math.min(xa * 3.4, H * 2.6) : 0, x = clampTo(p.x + p.dir * v * dt, lo, hi), d = Math.abs(x - p.x); p.vx = d > 0.2 ? p.dir * v : 0; p.x = x; p.dist += d; m.xa += d;
@@ -61,8 +76,9 @@ const ban = {
   },
   dap(m, p) {
     const H = p.H, q = this.palmAt();
-    if (m.phase === 'nghi') { if (T - m.t1 < 0.5) return; if (++m.i > 2) { p.say('dapgioi'); this.love(p, 2); emit('star', 10, p.x, p.y - H * 0.8, H * 0.4); this.end(); p.set('happy', 2.2); return; } m.phase = 'moi'; p.vui = false; m.palm.classList.remove('dap'); if (m.i === 2) p.dir *= -1; m.till = T + (m.i === 1 ? 3.2 : 1.9); gunSound('nem'); return; }
+    if (m.phase === 'nghi') { if (T - m.t1 < 0.5) return; if (m.mot) { if (Math.random() < 0.5) p.say('dapgioi'); this.love(p, 1); this.end(); p.set('happy', 1.6); return; } if (++m.i > 2) { p.say('dapgioi'); this.love(p, 2); emit('star', 10, p.x, p.y - H * 0.8, H * 0.4); this.end(); p.set('happy', 2.2); return; } m.phase = 'moi'; p.vui = false; m.palm.classList.remove('dap'); if (m.i === 2) p.dir *= -1; m.till = T + (m.i === 1 ? 3.2 : 1.9); gunSound('nem'); return; }
     if (m.i === 2 && m.trick && Math.hypot(mouse.x - q.x, mouse.y - q.y) < H * 0.32 && T - m.t1 > 0.75) { m.trick = false; p.dir *= -1; m.till = T + 2.2; p.say('dapne'); gunSound('nem'); return; } // rụt tay lại trêu một lần
+    if (T > m.till && m.mot) { this.end(true); return; }
     if (T > m.till) { p.say(m.i ? 'daphut' : 'bolo'); const j = m.i; this.end(); if (j) p.set('happy', 2); }
   },
 

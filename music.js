@@ -32,7 +32,7 @@ const juke = {
   async play(id) {
     this.setup(); this.list = await chibi.songs(); const s = this.list.find((k) => k.id === id) || this.list[0]; if (!s) { this.stop(); return; } if (!this.on) return;
     const fresh = !this.playing; this.song = s; this.audio.src = 'nhac://bai/' + s.id.split('/').map(encodeURIComponent).join('/'); this.ctx.resume(); Object.assign(this, { playing: true, avg: 0, peak: 40, lastBeat: 0, gaps: [], period: 0.5, bar: 0, ph: 0, beatN: 0 });
-    this.audio.play().catch(() => {}); this.tell(); if (fresh) this.gather();
+    for (const p of pets) { p.hush(); p.bubble.classList.remove('on'); } this.audio.play().catch(() => {}); this.tell(); if (fresh) this.gather();
   },
   pause() { if (!this.song) { this.play(); return; } if (this.playing) { this.audio.pause(); this.playing = false; } else { this.playing = true; this.ctx.resume(); this.audio.play().catch(() => {}); this.gather(); } this.tell(); },
   stop() { if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); this.audio.load(); } const was = this.playing; this.playing = false; this.song = null; this.tell(); if (was && pets[0] && pets[0].state === 'nhac') pets[0].say('hetnhac', {}, false); },

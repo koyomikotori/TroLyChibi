@@ -23,7 +23,7 @@ function onDown(e) {
   if (food.on) { const it = food.hit(e.x, e.y); if (it) { food.held = it; grab = { item: it }; return; } }
   if (cards.on) { const b = cards.rect; if (e.x > b[0] && e.x < b[2] && e.y > b[1] && e.y < b[3]) { cards.click(e.x, e.y); return; } }
   if (tea.on) { const it = tea.hit(e.x, e.y); if (it) { tea.held = it; grab = { item: it, tea: true }; return; } }
-  if (juke.hit(e.x, e.y)) { grab = { juke: true, sx: e.x, sy: e.y, dx: juke.x - e.x, dy: juke.y - e.y, moved: false }; return; } const p = petAt(e.x, e.y); if (p) grab = { pet: p, sx: e.x, sy: e.y, dx: p.x - e.x, dy: p.y - e.y, moved: false };
+  if (juke.hit(e.x, e.y)) { grab = { juke: true, sx: e.x, sy: e.y, dx: juke.x - e.x, dy: juke.y - e.y, moved: false }; return; } const p = petAt(e.x, e.y); if (p && !playing() && !focus.on && !tea.on && p.handAt(e.x, e.y)) { ban.catchHand(p, e.x, e.y); return; } if (p) grab = { pet: p, sx: e.x, sy: e.y, dx: p.x - e.x, dy: p.y - e.y, moved: false };
 }
 function onMove(e) {
   const now = performance.now(); trail.push({ t: now, x: e.x, y: e.y }); trail = trail.filter((q) => now - q.t < 110);
@@ -82,7 +82,7 @@ function onAct(name, arg) {
   if (!['voice', 'cheese', 'fest'].includes(name)) for (const p of pets) p.stay = null; // lệnh mới thay lệnh cũ
   if (name === 'ban') { if (ban.now && ban.now.kind === arg) ban.end(true); else ban.start(arg); return; }
   if (name === 'dan') { guide.stop(); guide.start(); return; }
-  if (name === 'voice') { pets[0].say('cham'); return; }
+  if (name === 'voice') { pets[0].say('cham', {}, true, true); return; }
   if (name === 'food') { food.start(); return; }
   if (name === 'tag') { tag.start(); return; }
   if (name === 'stars') { stars.start(); return; }
