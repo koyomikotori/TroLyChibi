@@ -6,6 +6,7 @@ window.createMai = () => createRig(({ O, SKIN, GOLD }) => {
   const ahoge = `<path d="M112 42 C104 20 92 10 70 16 C82 -6 124 -12 132 14 C135 26 130 36 124 43Z" fill="${HAIR}"/><path d="M116 34 C112 16 102 8 86 8" fill="none" stroke="${SHINE}" stroke-width="3.400"/>`;
   const tie = (x, s = 1) => `<g transform="translate(${x} 0) scale(${s} 1)"><path d="M-7 163 L7 163 L4 172 L9 193 L0 202 L-8 193 L-4 172Z" fill="${RED}"/><path d="M-4 172 H4" stroke-width="2.600"/><circle cy="167" r="2.600" fill="${GOLD}" stroke-width="1.600"/></g>`;
   return {
+    toc: '#ffcf57',
     iris: '#c98a22', sleeveL: COAT, sleeveR: COAT2, leg: PANT, antL: '120 40', antR: '120 40', top: 0.97,
     cuff: `<path d="M-8 -14 L8 -14 L10 0 Q0 4 -10 0Z" fill="${COAT}"/><path d="M-9 -8 Q0 -5 9 -8" fill="none" stroke="${RED2}" stroke-width="4"/><path d="M-9.500 -2.500 Q0 1 9.500 -2.500" fill="none" stroke="${TRIM}" stroke-width="2.400"/>`,
     boot: `<path d="M-11 -15 H10 L10 0 Q22 1 22 12 H-12 Z" fill="${BOOT}"/><path d="M-10 -10 H10 M9 3 Q15 2 19 5" fill="none" stroke="${TRIM}" stroke-width="3"/><path d="M-12 12 H22"/>`,

@@ -146,6 +146,10 @@
     vuongnganha: { slot: 'dau', price: 1000, name: 'Vương miện ngân hà', vb: '36 -30 170 114', f: `<path d="M68 66 L60 22 L86 42 L98 2 L121 34 L144 2 L156 42 L182 22 L174 66 Q121 48 68 66Z" fill="#5a4a9c"/><path d="M74 52 Q121 38 168 52" fill="none" stroke="#a78bf0" stroke-width="4"/><path d="M66 64 Q121 46 176 64 L175 74 Q121 56 67 74Z" fill="#ffe08a"/><circle cx="121" cy="34" r="10" fill="#ff9fd0"/><path d="M104 38 Q121 48 140 26" fill="none" stroke="#ffe08a" stroke-width="3.600"/><g fill="#fff" stroke="none"><circle cx="84" cy="50" r="2.400"/><circle cx="100" cy="34" r="2"/><circle cx="146" cy="36" r="2.400"/><circle cx="160" cy="46" r="2"/></g><circle cx="60" cy="20" r="5" fill="#8fe0f0" stroke-width="2.600"/><circle cx="98" cy="0" r="5" fill="#ffe08a" stroke-width="2.600"/><circle cx="144" cy="0" r="5" fill="#ffe08a" stroke-width="2.600"/><circle cx="182" cy="20" r="5" fill="#8fe0f0" stroke-width="2.600"/>${[['#ffd34d', 0], ['#8fe0f0', 1.7], ['#ff9fd0', 3.4]].map(([c, b]) => `<path d="M0 -9 L2.600 -2.600 L9 0 L2.600 2.600 L0 9 L-2.600 2.600 L-9 0 L-2.600 -2.600Z" fill="${c}" stroke-width="2.200"><animateMotion dur="5.1s" begin="-${b}s" repeatCount="indefinite" path="M42 30 a79 20 0 1 1 158 0 a79 20 0 1 1 -158 0"/></path>`).join('')}`, glow: true },
     rongcon: { slot: 'lung', price: 1200, name: 'Rồng con', vb: '156 84 100 112', f: `<g transform="translate(204 146)">${RONG}</g>`, s: `<g transform="translate(48 146)">${RONG}</g>`, b: `<g transform="translate(40 146) scale(-1 1)">${RONG}</g>`, glow: true },
     canhphuong: { slot: 'lung', price: 1500, name: 'Cánh phượng hoàng', vb: '-26 56 296 172', f: `<g transform="translate(112 184) scale(1.28)">${PHUONG}</g><g transform="translate(132 184) scale(-1.28 1.28)">${PHUONG}</g>`, s: `<g transform="translate(110 184) rotate(-4) scale(1.28)">${PHUONG}</g>`, b: `<g transform="translate(114 186) scale(1.28)">${PHUONG}</g><g transform="translate(130 186) scale(-1.28 1.28)">${PHUONG}</g>`, glow: true },
+    // ===== thưởng ném bóng
+    muthethao: { slot: 'dau', name: 'Mũ thể thao', vb: '40 0 172 104', f: `<path d="M58 78 Q50 16 121 12 Q192 16 184 78 Q121 52 58 78Z" fill="#5fb2e6"/><path d="M121 12 V58 M88 18 Q80 40 82 66 M154 18 Q162 40 160 66" fill="none" stroke="#3c86bf" stroke-width="3"/><path d="M56 78 Q90 46 150 56 Q186 62 206 88 Q180 84 150 80 Q96 72 56 92 Q50 86 56 78Z" fill="#ff7a6b"/><path d="M66 80 Q110 60 170 74" fill="none" stroke="#ffc2b8" stroke-width="3.400"/><circle cx="121" cy="13" r="6" fill="#ffd34d" stroke-width="3"/><circle cx="121" cy="38" r="10" fill="#fff" stroke-width="3"/><path d="M114 32 Q121 38 114 45 M128 32 Q121 38 128 45" fill="none" stroke="#c2343a" stroke-width="2.200"/>` },
+    coitrongtai: { slot: 'co', name: 'Còi trọng tài', vb: '90 146 66 70', f: `<path d="M100 156 Q104 182 122 188 Q140 182 144 156" fill="none" stroke-width="7"/><path d="M100 156 Q104 182 122 188 Q140 182 144 156" fill="none" stroke="#c2343a" stroke-width="3.200"/><path d="M110 188 H138 V196 H130 Q130 210 119 210 Q107 209 107 198 Q107 190 110 188Z" fill="#ffd34d" stroke-width="3.400"/><circle cx="118.500" cy="199" r="4" fill="#33304a" stroke="none"/>` },
+    cupvang: { slot: 'tay', name: 'Cúp vô địch', vb: '-32 -54 64 74', f: `<path d="M-15 -36 Q-28 -38 -25 -25 Q-22 -15 -10 -15 M15 -36 Q28 -38 25 -25 Q22 -15 10 -15" fill="none" stroke-width="8"/><path d="M-15 -36 Q-28 -38 -25 -25 Q-22 -15 -10 -15 M15 -36 Q28 -38 25 -25 Q22 -15 10 -15" fill="none" stroke="#f2bf4b" stroke-width="3.400"/><path d="M-17 -46 H17 Q18 -16 4 -10 V2 H11 V11 H-11 V2 H-4 V-10 Q-18 -16 -17 -46Z" fill="#ffd34d"/><path d="M-11 -41 Q-11 -26 -6 -19" fill="none" stroke="#fff6c9" stroke-width="3.600"/><path d="M2 -39 l2.600 5.400 l6 .8 l-4.400 4.200 l1 6 l-5.200 -2.900 l-5.200 2.900 l1 -6 l-4.400 -4.200 l6 -.8z" fill="#ff7a6b" stroke-width="2"/>`, glow: true },
     // ===== đợt hai: cổ tích, truyền thuyết
     nothan: { slot: 'tay', price: 380, name: 'Nỏ thần An Dương Vương', vb: '-44 -74 88 92', f: `<g transform="rotate(12)"><path d="M0 14 V-52" stroke-width="11"/><path d="M0 13 V-51" stroke="#a5603a" stroke-width="6"/><path d="M-36 -34 Q-24 -56 0 -54 Q24 -56 36 -34" fill="none" stroke-width="9"/><path d="M-36 -34 Q-24 -56 0 -54 Q24 -56 36 -34" fill="none" stroke="#6f9a4a" stroke-width="4"/><path d="M-36 -34 L0 -22 L36 -34" fill="none" stroke-width="2.600"/><path d="M0 -20 V-66" stroke-width="5"/><path d="M0 -20 V-64" stroke="#f2bf4b" stroke-width="2"/><path d="M-6 -62 L0 -74 L6 -62Z" fill="#f2bf4b" stroke-width="3"/><path d="M-7 -30 Q-7 -40 0 -40 Q7 -40 7 -30 Q0 -26 -7 -30Z" fill="#8fc46a" stroke-width="2.600"/><path d="M-3 -38 V-29 M3 -38 V-29" stroke="#3f6a34" stroke-width="1.800"/></g>`, glow: true },
     gaytre: { slot: 'tay', price: 260, name: 'Tre đằng ngà Thánh Gióng', vb: '-30 -106 60 142', f: `<g transform="rotate(16)"><path d="M0 32 V-86" stroke-width="13"/><path d="M0 31 V-85" stroke="#e8c65a" stroke-width="8"/><path d="M-6 -62 H6 M-6 -36 H6 M-6 -10 H6 M-6 16 H6" stroke="#8a6a24" stroke-width="3"/><path d="M4 -64 Q22 -70 26 -88 Q8 -86 4 -64Z M-4 -38 Q-22 -42 -26 -58 Q-8 -58 -4 -38Z M2 -86 Q-6 -98 -20 -98 Q-14 -84 2 -86Z M2 -88 Q6 -102 18 -104 Q16 -90 2 -88Z" fill="#8fc46a" stroke-width="3"/></g>` },
@@ -199,7 +203,7 @@
     ngoc: ['Ngọc sao băng', '<path d="M14 9 H34 L43 20 L24 43 L5 20Z" fill="#8fe0e8"/><path d="M5 20 H43 M14 9 L18 20 L24 43 L30 20 L34 9 M18 20 L24 9 L30 20" fill="none" stroke-width="2"/>', true]
   };
   // Thành tựu. stat: chỉ số được ghi lại; add: cộng dồn, nếu không thì lấy kỷ lục
-  const GAMES = { an: 'Cho ăn', duoi: 'Đuổi bắt', sao: 'Hứng sao', the: 'Lật thẻ', sung: 'Đấu súng', cau: 'Câu cá', nhip: 'Nhịp điệu', vuon: 'Vườn cây', nhat: 'Nhặt quà', dip: 'Ngày đặc biệt' };
+  const GAMES = { an: 'Cho ăn', duoi: 'Đuổi bắt', sao: 'Hứng sao', the: 'Lật thẻ', sung: 'Đấu súng', cau: 'Câu cá', nhip: 'Nhịp điệu', vuon: 'Vườn cây', bong: 'Ném bóng', nhat: 'Nhặt quà', dip: 'Ngày đặc biệt' };
   const MARKS = [
     { id: 'an1', game: 'an', name: 'Bụng đã lưng lửng', goal: 'Đạt 20 điểm một ván', stat: 'an_diem', need: 20, item: 'keomut' },
     { id: 'an2', game: 'an', name: 'Bếp trưởng', goal: 'Đạt 45 điểm một ván', stat: 'an_diem', need: 45, item: 'muburger' },
@@ -233,6 +237,9 @@
     { id: 'vuon3', game: 'vuon', name: 'Cây khổng lồ', goal: 'Thu hoạch 1 cây khổng lồ', stat: 'vuon_to', need: 1, item: 'tapde' },
     { id: 'vuon4', game: 'vuon', name: 'Bàn tay vàng', goal: 'Thu hoạch 1 cây vàng', stat: 'vuon_vang', need: 1, item: 'binhvang' },
     { id: 'vuon5', game: 'vuon', name: 'Đủ mười hai loài', goal: 'Thu hoạch đủ 12 loại cây', stat: 'vuon_loai', need: 12, item: 'canhla' },
+    { id: 'bong1', game: 'bong', name: 'Tay ném mới', goal: 'Bắt qua lại 5 lần không rớt', stat: 'bong_dem', need: 5, item: 'muthethao' },
+    { id: 'bong2', game: 'bong', name: 'Bóng không chạm đất', goal: 'Bắt qua lại 15 lần', stat: 'bong_dem', need: 15, item: 'coitrongtai' },
+    { id: 'bong3', game: 'bong', name: 'Đôi tay ăn ý', goal: 'Bắt qua lại 30 lần', stat: 'bong_dem', need: 30, item: 'cupvang' },
     { id: 'nhat1', game: 'nhat', name: 'Nhà sưu tầm', goal: 'Nhặt đủ 12 món', stat: 'tui', need: Object.keys(BAG).length, item: 'denlong' },
     { id: 'dip1', game: 'dip', name: 'Năm mới vui vẻ', goal: 'Đón năm mới 1/1', stat: 'dip_nammoi', need: 1, item: 'mutiec' },
     { id: 'dip2', game: 'dip', name: 'Xuân về rồi', goal: 'Đón Tết Nguyên đán', stat: 'dip_tet', need: 1, item: 'khanvan' },
@@ -248,6 +255,7 @@
     { id: 'goi', set: 'nhe', k: 'goi', need: 5, name: 'Bấm vào NPC để chào 5 lần' },
     { id: 'mua', set: 'nhe', k: 'mua', need: 2, name: 'Rủ NPC nhảy múa 2 lần', go: 'dance' },
     { id: 'mac', set: 'nhe', k: 'mac', need: 1, name: 'Mặc một phụ kiện cho NPC', wear: true, go: 'tab:shop' },
+    { id: 'cham', set: 'nhe', k: 'cham', need: 1, name: 'Chải tóc hoặc lau mặt cho NPC', go: 'tui' },
     { id: 'anh', set: 'nhe', k: 'anh', need: 1, name: 'Chụp một tấm ảnh kỷ niệm', go: 'photo' },
     { id: 'ngon', set: 'choi', k: 'ngon', need: 12, name: 'Cho NPC ăn 12 món ngon', go: 'food' },
     { id: 'an', set: 'choi', k: 'an', need: 15, max: true, name: 'Đạt 15 điểm một ván Cho ăn', go: 'food' },
@@ -257,6 +265,7 @@
     { id: 'sung', set: 'choi', k: 'sung', need: 2, name: 'Thắng 2 trận Đấu súng', go: 'gun' },
     { id: 'ca', set: 'choi', k: 'ca', need: 3, name: 'Câu được 3 con cá', go: 'cau' },
     { id: 'hai', set: 'choi', k: 'hai', need: 2, vuon: true, name: 'Thu hoạch 2 cây trong vườn' },
+    { id: 'bong', set: 'choi', k: 'bong', need: 5, max: true, name: 'Ném bóng 5 lần không rớt', go: 'tui' },
     { id: 'doc', set: 'cung', k: 'doc', need: 15, name: 'Cùng tập trung 15 phút', go: 'focus:15' },
     { id: 'nhac', set: 'cung', k: 'nhac', need: 1, song: true, name: 'Nghe trọn một bài nhạc', go: 'nhac' },
     { id: 'van', set: 'cung', k: 'van', need: 2, name: 'Chơi hết 2 ván mini game' },

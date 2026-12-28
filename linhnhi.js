@@ -18,6 +18,7 @@ window.createLinhNhi = () => createRig(({ O, SKIN, GOLD }) => {
     }
   };
   return {
+    toc: '#43343c',
     iris: '#9a5236', sleeveL: ROBE, sleeveR: ROBE2, leg: WHITE, top: 0.92,
     boot: `<path d="M-10 -8 H9 L10 0 Q21 1 21 12 H-11 Z" fill="${RED}"/><path d="M-10 -8 H9" stroke="${WHITE}" stroke-width="4"/><path d="M-11 12 H21"/>`,
     cuff: `<path d="M-8 -15 L8 -15 L13 1 Q0 6 -13 1Z" fill="${ROBE}"/><path d="M-11 -3 Q0 1 11 -3" fill="none" stroke="${WHITE}" stroke-width="3.200"/>`,

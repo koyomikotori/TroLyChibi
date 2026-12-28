@@ -552,7 +552,7 @@ if (!app.requestSingleInstanceLock()) {
 
     ipcMain.handle('tu', () => fits.list);
     ipcMain.handle('load', () => ({
-      vuon: aff.vuon || null, choi: alive(nhip), nho: danDue(), vang: ((v) => { vang = 0; return v; })(vang), troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
+      vuon: aff.vuon || null, choi: alive(nhip), nho: danDue(), vang: ((v) => { vang = 0; return v; })(vang), troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, bong: +aff.chiSo.bong_dem || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
     }));
     session.defaultSession.setSpellCheckerEnabled(false); session.defaultSession.setSpellCheckerLanguages([]);
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true })); // giao diện không được ra mạng; chỉ thoitiet.js được, khi đã chọn thành phố

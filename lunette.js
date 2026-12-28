@@ -3,6 +3,7 @@ window.createLunette = () => createRig(({ O, SKIN, GOLD, CREAM }) => {
   const HAIR = '#cdeee2', HAIR2 = '#a3d6c8', NAVY = '#33437a', NAVY2 = '#4a5d9c', BOOT = '#8a5a3c', WING = '#a9bfe0';
   const wing = `<path d="M0 4 C-30 8 -66 22 -56 48 C-44 66 -8 40 0 4Z" fill="${CREAM}"/><path d="M0 0 C-20 -50 -80 -60 -86 -22 C-88 6 -40 18 0 0Z" fill="${WING}"/><path d="M-62 -34 a13 13 0 1 0 8 20 a10 10 0 1 1 -8 -20z" fill="${CREAM}" stroke-width="2.5"/>`;
   return {
+    toc: '#cdeee2',
     iris: '#f0a030', sleeveL: NAVY2, sleeveR: NAVY, leg: SKIN, antL: '102 44', antR: '140 44', top: 0.97,
     boot: `<path d="M-10 -9 H9 L9 0 Q21 1 21 12 H-11 Z" fill="${BOOT}"/><path d="M-10 -9 H9" stroke="${CREAM}" stroke-width="5"/><path d="M-11 12 H21"/>`,
     back: `<g data-p="wingR">${wing}</g><g data-p="wingL">${wing}</g>`,

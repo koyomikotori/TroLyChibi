@@ -10,6 +10,7 @@ Các bạn chibi đi lại, trò chuyện và chơi đùa trên màn hình Windo
 - Leo cửa sổ, ngồi xem cùng khi bạn làm việc, che ô lúc trời mưa, nặn người tuyết, nhảy theo nhạc.
 - **7 mini game:** cho ăn, đuổi bắt, hứng sao, lật thẻ, đấu súng nút bần, câu cá, và game nhịp điệu tự xếp nốt từ file nhạc của bạn.
 - **Vườn cây** ngay trên đáy màn hình: 12 loại cây, NPC tự tưới, nhổ cỏ và đi tìm phân bón.
+- Túi đồ: đưa đồ ăn tận tay, ném bóng qua lại, chải tóc, lau mặt; NPC biết hỏi rủ bạn chơi.
 - Tủ đồ hơn 150 món, 30 bộ trang phục có tiết mục riêng, 11 vở diễn chung (3 vở cho ba nhân vật).
 - Chơi với chính bạn: nắm tay dắt đi, đập tay, oẳn tù tì, chọc má, cù lét. Dặn việc thì tới giờ NPC đưa giấy nhớ.
 - Nhiệm vụ hằng ngày, thành tựu, ngày lễ, chụp ảnh kỷ niệm, hẹn giờ tập trung.

@@ -49,6 +49,7 @@ window.createRig = function (design) {
       </g></g>
       ${X.hairFront}
       <g data-p="brow" fill="none" stroke-width="3"><path d="M90 97 q8 -5 16 -2"/><path d="M142 94 q9 -5 17 1"/></g>
+    <g data-p="xRoi" style="display:none" fill="${X.toc || '#43343c'}"><path d="M86 56 Q82 32 60 24 Q72 38 72 60Z M106 48 Q112 22 98 8 Q95 28 92 50Z M130 48 Q142 24 164 20 Q148 34 146 52Z M160 60 Q176 46 196 50 Q178 56 172 72Z" stroke-width="3.600"/><path d="M66 82 Q50 78 40 88 Q54 86 62 96Z" stroke-width="3.200"/></g><g data-p="xLem" style="display:none" stroke="none"><path d="M76 131 q8 -6 17 -1 q5 7 -3 10 q-13 3 -14 -9z M152 128 q7 -4 11 2 q1 8 -7 8 q-7 -3 -4 -10z" fill="#8a6a52" opacity=".6"/><g fill="#c98a4a"><circle cx="110" cy="147" r="2.600"/><circle cx="139" cy="149" r="2.300"/><circle cx="133" cy="154" r="1.800"/></g></g>
     <g data-p="wHead"></g></g>
     <g data-p="hdS" style="display:none">
       ${X.sideBack}
@@ -63,7 +64,7 @@ window.createRig = function (design) {
       <path data-p="mouthS" fill="none" transform="translate(159 140) scale(.5 .72) translate(-125 -143)"/>
       <g data-p="wFaceS"></g>
       ${X.hairSide}
-      <path data-p="browS" d="M145 96 q9 -5 16 0" fill="none" stroke-width="3"/><g data-p="wHeadS"></g>
+      <g data-p="xRoiS" style="display:none" fill="${X.toc || '#43343c'}"><path d="M80 54 Q68 36 48 38 Q62 46 66 66Z M104 44 Q102 20 84 10 Q88 28 90 48Z M126 44 Q134 22 154 18 Q142 32 142 50Z" stroke-width="3.600"/></g><g data-p="xLemS" style="display:none" stroke="none"><path d="M140 131 q8 -5 14 0 q3 8 -5 9 q-10 1 -9 -9z" fill="#8a6a52" opacity=".6"/><circle cx="162" cy="146" r="2.300" fill="#c98a4a"/></g><path data-p="browS" d="M145 96 q9 -5 16 0" fill="none" stroke-width="3"/><g data-p="wHeadS"></g>
     </g>
     </g>
     <g data-p="fr"><g data-p="frO">${X.collar}</g><g data-p="wAo"></g><g data-p="wNeck"></g></g><g data-p="sd" style="display:none"><g data-p="sdO">${X.collarSide}</g><g data-p="wAoS"></g><g data-p="wNeckS"></g></g><g data-p="bk" style="display:none" clip-path="url(#${uid}b)"><g data-p="bkO">${X.bodyBack}</g><g data-p="wAoB"></g><g data-p="wLungB"></g><g data-p="wNeckB"></g></g>
@@ -513,7 +514,7 @@ window.createRig = function (design) {
       const top = !h.f || m.top ? m.t || '' : '', topS = !h.f || m.top ? m.ts || '' : ''; headA = [(h.f || '') + top, (h.b || h.f || '') + (m.noback ? '' : m.back || top)]; p.wHead.innerHTML = headA[bhOn ? 1 : 0]; p.wHeadS.innerHTML = topS + (h.s ? h.s : h.sx ? side(h, h.sx) : side(h, 'translate(114 0) scale(.88 1) translate(-120 0)'));
       sanOn = !!g.san; p.san.innerHTML = g.san || ''; lung = get('lung'); p.wLungB.innerHTML = lung.b || ''; p.wLung.innerHTML = (profOn ? lung.s : lung.f) || ''; const ao = get('ao'); if (!ao.outfit) p.wAoB.innerHTML = ''; dressUp(ao.outfit || null); p.bootL.innerHTML = p.bootR.innerHTML = (ao.outfit && ao.outfit.gown ? ao.outfit.hem2 : '') + ((g.san ? '' : g.f) || (ao.outfit && ao.outfit.shoe) || dyed(X.boot)); carry = c.f || ''; p.carry.innerHTML = carry; p.wFace.innerHTML = m.f || ''; p.wFaceS.innerHTML = m.s || ''; p.wNeck.innerHTML = (n.f || '') + (m.n || ''); p.wNeckB.innerHTML = n.b || n.f || ''; p.wNeckS.innerHTML = (m.ns || '') + (n.s ? n.s : side(n, 'translate(125 0) scale(.72 1) translate(-122 0)')); pon = ao.pon || null; if (pon) p.wAoB.innerHTML = pon.b; ponUp();
     }, umb([a, b, k]) { p.umb.innerHTML = `<path d="M0 14 V-196" stroke-width="8"/><path d="M0 14 V-196" stroke="#c98f4a" stroke-width="3"/><path d="M-104 -146 Q-88 -214 0 -222 Q88 -214 104 -146 Q86 -160 69 -146 Q52 -160 35 -146 Q17 -160 0 -146 Q-17 -160 -35 -146 Q-52 -160 -69 -146 Q-86 -160 -104 -146Z" fill="${a}"/><path d="M-35 -147 Q-34 -196 0 -221 Q34 -196 35 -147 Q17 -160 0 -146 Q-17 -160 -35 -147Z" fill="${k}"/><path d="M-92 -166 Q-74 -198 -38 -210" fill="none" stroke="${b}" stroke-width="4"/><path d="M0 -222 v-9" stroke-width="6"/><g fill="${b}" stroke-width="2"><circle cx="-62" cy="-176" r="6"/><circle cx="62" cy="-176" r="6"/><circle cx="0" cy="-182" r="7"/></g>`; }, gun(svg) { p.hGun.innerHTML = p.beltGun.innerHTML = svg; }, pose, soft: P, flip(e) { side = Math.min(side, 0.3); if (root) { root.x = e.x; root.vx *= -1; env = e; for (const q of soft) q.vx += clamp(root.vx, 300) * -0.6; } }, cycle: () => CYCLE * H / 300, size: () => ({ w: H * 0.62, h: H * X.top }), lieHalf: () => H * 0.24,
-    hands: () => [p.handL, p.handR].map((e) => { const r = e.getBoundingClientRect(); return r.width ? { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 } : null; }), // vị trí thật của hai bàn tay trên màn hình
+    xau: (r, l) => { for (const k of ['xRoi', 'xRoiS']) p[k].style.display = r ? '' : 'none'; for (const k of ['xLem', 'xLemS']) p[k].style.display = l ? '' : 'none'; }, hands: () => [p.handL, p.handR].map((e) => { const r = e.getBoundingClientRect(); return r.width ? { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 } : null; }), // vị trí thật của hai bàn tay trên màn hình
     setHeight(h) { H = h; svg.style.height = h + 'px'; svg.style.width = h * 260 / 300 + 'px'; svg.style.marginBottom = -h * 0.03 + 'px'; }
   };
 };

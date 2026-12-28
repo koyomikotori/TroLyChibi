@@ -69,6 +69,7 @@ function render() {
   $('photo').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Chụp ảnh</span>`; $('photo').onclick = () => chibiMenu.send('act', 'photo');
   $('nhipb').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h5V5l6 7l-6 7v-4H4zM19 5v14"/></svg><span>Nhịp điệu</span>'; $('nhipb').onclick = () => chibiMenu.send('act', 'nhip');
   $('vuonb').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 13q-7 0-8-8q8 0 8 8q0-6 7-7q0 7-7 9M5 21h14"/></svg><span>Vườn cây</span>'; { const v = !!(D.vuon && D.vuon.hien); $('vuonb').setAttribute('aria-pressed', v); $('vuonb').title = v ? 'Cất vườn đi, cây vẫn lớn' : 'Mở vườn cây'; } $('vuonb').onclick = () => chibiMenu.send('act', 'vuon');
+  $('tuib').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1 11H6zM9 9V7a3 3 0 0 1 6 0v2M9.500 14h5"/></svg><span>Túi đồ</span>'; $('tuib').title = 'Đưa đồ ăn, ném bóng, chải tóc cho NPC'; $('tuib').onclick = () => chibiMenu.send('act', 'tui');
   $('juke').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><span>Hộp nhạc</span>'; $('juke').onclick = () => chibiMenu.send('act', 'nhac');
   $('cards').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.cards}</svg><span>Lật thẻ</span>`; $('cards').setAttribute('aria-expanded', pickLv); $('cards').onclick = () => { pickLv = !pickLv; $('lv').hidden = !pickLv; $('cards').setAttribute('aria-expanded', pickLv); size(); };
   $('lv').hidden = !pickLv; $('lv').replaceChildren(...[['de', 'Dễ'], ['tb', 'Trung Bình'], ['kho', 'Khó']].map(([v, label]) => text(el('button', { on: ['click', () => chibiMenu.send('act', ['cards', v])] }), label)));
@@ -93,7 +94,7 @@ function render() {
     if (key === 'amLuong') inp.addEventListener('change', () => chibiMenu.send('try'));
     row.append(text(el('span', {}), label), inp, out); return row;
   }));
-  const togs = [['dungYen', 'Đứng yên một chỗ'], ['baoGio', 'Báo khi sang giờ mới'], ['thoiTiet', 'Thỉnh thoảng có mưa, tuyết, lá rơi'], ['quanTam', 'Nhắc ngủ khi khuya, báo pin yếu']];
+  const togs = [['dungYen', 'Đứng yên một chỗ'], ['baoGio', 'Báo khi sang giờ mới'], ['thoiTiet', 'Thỉnh thoảng có mưa, tuyết, lá rơi'], ['quanTam', 'Nhắc ngủ, báo pin yếu, rủ bạn chơi']];
   if (D.windows) togs.push(['cuaSo', 'Leo lên cửa sổ đang mở']);
   togs.push(['nhinCung', 'Xem cùng khi gõ phím, chơi game']);
   if (String(D.cfg.nhanVat).startsWith('anh')) togs.push(['anhNhinSangTrai', 'Ảnh gốc nhìn sang trái']);

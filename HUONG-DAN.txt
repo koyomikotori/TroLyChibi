@@ -62,6 +62,14 @@ CHƠI CÙNG
                    Bảng chọn hạt và bảng xem cây: nắm thanh gỗ phía trên để kéo đi chỗ khác.
                    Biển gỗ đầu luống: kéo để dời vườn, bấm để thu gọn thành chậu cây.
                    Kỷ lục kích thước nằm ở menu -> Sưu tập -> Sổ vườn.
+  Túi đồ         : menu -> Chơi -> Túi đồ. Nắm thanh trên cùng để dời, bấm X hay bấm nút lần nữa để cất.
+                   Đồ ăn, hoa: kéo thả vào tay NPC. Ăn nhiều quá thì NPC no, chờ vài phút.
+                   Quả bóng: giữ chuột rồi vung để ném. NPC chụp rồi ném lại chỗ con trỏ, bấm vào bóng để bắt.
+                   Mỗi lần bắt được tính một điểm, bóng chạm đất là đếm lại từ đầu.
+                   Lược, khăn: giữ chuột rồi chà qua lại trên đầu NPC. Té, bị ném, ngủ dậy thì tóc rối;
+                   ăn nhiều, làm vườn thì lem mặt. Để lâu thì tự gọn lại.
+  NPC rủ chơi    : lâu lâu NPC hỏi rủ, có nút nhận lời và nút Để sau. Từ chối không bị trừ gì, và NPC sẽ rủ
+                   thưa hơn. Muốn tắt: Cài đặt -> Nhắc ngủ, báo pin yếu, rủ bạn chơi.
   Chọc má        : bấm vào mặt. Chọc nhiều quá thì NPC phụng phịu.
   Cù lét         : rê chuột qua lại thật nhanh trên bụng.
   Bàn tay NPC    : rê chuột tới bàn tay, tay sáng lên là bấm được. Có NPC bằng ảnh thì menu -> Chơi hiện thêm nút.
