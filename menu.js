@@ -56,7 +56,7 @@ chibiMenu.onNoi((r) => { if (r.q !== noiGo) return; noiL = r.l && r.l.length ? r
   chibiMenu.onNho((l) => { if (!D) return; D.dan = l; renderNho(); size(); });
 }
 function render() {
-  renderNho(); $('voiban').replaceChildren(...[['tay', 'Nắm tay'], ['dap', 'Đập tay'], ['oan', 'Oẳn tù tì']].map(([a, label]) => text(el('button', { ...dang('ban_' + a), on: ['click', () => chibiMenu.send('act', ['ban', a])] }), label)));
+  renderNho(); $('vbbox').hidden = !D.chars.some((c) => !c.drawn && D.cast.includes(c.id)); /* NPC vẽ sẵn thì bấm thẳng vào tay; chỉ NPC bằng ảnh mới cần nút */ $('voiban').replaceChildren(...[['tay', 'Nắm tay'], ['dap', 'Đập tay'], ['oan', 'Oẳn tù tì']].map(([a, label]) => text(el('button', { ...dang('ban_' + a), on: ['click', () => chibiMenu.send('act', ['ban', a])] }), label)));
   const cur = D.chars.find((c) => c.id === D.cfg.nhanVat) || D.chars[0];
   $('name').textContent = cur.label;
   const pts = cur.pts, lv = LEVELS.reduce((k, l, i) => (pts >= l[1] ? i : k), 0), nx = LEVELS[lv + 1], from = LEVELS[lv][1];

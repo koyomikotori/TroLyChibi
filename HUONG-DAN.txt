@@ -51,12 +51,11 @@ CHƠI CÙNG
                    Bài có trống rõ khớp tốt nhất; bài chậm, đổi nhịp nhiều có thể lệch.
   Chọc má        : bấm vào mặt. Chọc nhiều quá thì NPC phụng phịu.
   Cù lét         : rê chuột qua lại thật nhanh trên bụng.
-  Bàn tay NPC    : rê chuột tới bàn tay, tay sáng lên là bấm được (NPC bằng ảnh thì dùng menu).
+  Bàn tay NPC    : rê chuột tới bàn tay, tay sáng lên là bấm được. Có NPC bằng ảnh thì menu -> Chơi hiện thêm nút.
                    Giữ chuột: nắm tay. Lắc lên xuống để bắt tay, kéo sang bên để dắt đi.
                    Kéo hẳn lên cao thì nhấc NPC lên như thường.
                    Bấm đúp: đập tay. Bấm ba cái liền: oẳn tù tì.
-  Đập tay thử tài: menu -> Chơi -> Đập tay, bấm trúng bàn tay ba lần, càng lúc càng nhanh.
-  Oẳn tù tì      : menu -> Chơi -> Oẳn tù tì, ai thắng hai lượt trước thì thắng. Mỗi NPC có một thói quen.
+  Oẳn tù tì      : ai thắng hai lượt trước thì thắng. Mỗi NPC có một thói quen.
                    Các bạn cũng lâu lâu tự rủ bạn nắm tay, đập tay.
   Dặn nhắc việc  : cuối thẻ Chơi. Ghi việc, chọn giờ, tới lúc đó NPC đưa giấy nhớ ra.
                    Phải mở ứng dụng thì mới nhắc được; lỡ giờ thì lần mở sau NPC đưa bù.
