@@ -43,6 +43,7 @@ const DEFAULTS = {
   amLuong: 0.8,         // 0 -> 1
   sinhNhat: '',         // ngày/tháng, ví dụ '15/8'; để trống thì thôi
   amNhac: 0.6,          // âm lượng hộp nhạc, 0 tới 1
+  nhipTre: 0,           // độ trễ của loa hoặc tai nghe trong game nhịp (mili giây)
   lapNhac: 'ke',        // hết bài: 'ke' = bài kế, 'mot' = lặp một bài, 'tron' = ngẫu nhiên
   viTriMenu: null,      // { x, y } góc dưới bên trái của menu sau khi kéo, null = cạnh con trỏ
   giong: 'liulo',       // 'liulo' (líu lo kiểu Nhật), 'liulo-viet', 'file' (mp3 trong giong-noi), 'tat'
@@ -153,7 +154,7 @@ function daily() {
 function doTask(k, v) {
   const n = daily(); let any = false;
   if (k === 'bao') { n.bao = true; lateAff(); return; }
-  if (k === 'van') { if (!GAMES[v]) return; if (!Array.isArray(n.da)) n.da = []; if (!n.da.includes(v)) { n.da.push(v); doTask('khac', 1); } v = 1; }
+  if (k === 'van') { if (!GAMES[v] && v !== 'nhip') return; if (!Array.isArray(n.da)) n.da = []; if (!n.da.includes(v)) { n.da.push(v); doTask('khac', 1); } v = 1; }
   if (!Number.isFinite(v) || v <= 0 || v > 999) return;
   for (const t of n.viec) {
     const d = DAILY.find((q) => q.id === t.id), had = +t.co || 0; if (d.k !== k || had >= d.need) continue;
@@ -405,6 +406,19 @@ function openPhoto() { // phòng chụp ảnh: một cửa sổ bình thường,
   photo.setMenu(null); photo.once('ready-to-show', () => photo.show()); photo.on('closed', () => { photo = null; }); photo.webContents.on('will-navigate', (e) => e.preventDefault()); photo.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   photo.loadFile(path.join(__dirname, 'photo.html'));
 }
+let nhip = null; if (!aff.nhip || typeof aff.nhip !== 'object' || Array.isArray(aff.nhip)) aff.nhip = {};
+function xongNhip(r) { // lưu kỷ lục từng bài, thưởng sao theo hạng
+  const H = { D: 0, C: 2, B: 4, A: 6, S: 8, SS: 10 }, M = { de: 0.7, tb: 1, kho: 1.4 }; if (!r || typeof r.id !== 'string' || r.id.length > 400 || !(r.hang in H) || !(r.muc in M) || ![r.diem, r.ty, r.max, r.not].every(Number.isFinite)) return null;
+  const sao = r.not >= 40 ? Math.round(H[r.hang] * M[r.muc]) : 0, b = Object.hasOwn(aff.nhip, r.id) ? aff.nhip[r.id] : (aff.nhip[r.id] = {}), old = b[r.muc], moi = r.diem > 0 && (!old || r.diem > old.diem); if (moi) b[r.muc] = { diem: Math.round(r.diem), ty: Math.round(r.ty * 10) / 10, hang: r.hang, max: r.max };
+  aff.sao += sao; lateAff(); doTask('van', 'nhip'); return { sao, moi, ky: aff.nhip };
+}
+function openNhip() { // game nhịp cần bàn phím nên mở cửa sổ riêng
+  if (alive(nhip)) { if (nhip.isMinimized()) nhip.restore(); nhip.focus(); return; }
+  const a = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea, w = Math.min(1180, a.width - 40), h = Math.min(730, a.height - 40);
+  nhip = new BrowserWindow({ width: w, height: h, x: a.x + Math.round((a.width - w) / 2), y: a.y + Math.round((a.height - h) / 2), minWidth: 760, minHeight: 500, show: false, backgroundColor: '#2b2140', title: 'Nhịp điệu', icon: path.join(__dirname, 'icon.png'), webPreferences: { spellcheck: false, backgroundThrottling: false, preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  nhip.setMenu(null); nhip.once('ready-to-show', () => { nhip.show(); nhip.focus(); }); nhip.on('closed', () => { nhip = null; if (alive(win)) win.webContents.send('vang', false); }); nhip.webContents.on('will-navigate', (e) => e.preventDefault()); nhip.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  if (alive(win)) { win.webContents.send('nhac', 'dung'); win.webContents.send('vang', true); } nhip.loadFile(path.join(__dirname, 'nhip.html'));
+}
 const isPng = (b) => b && b.length > 100 && b.length < 80e6 && b.readUInt32BE(0) === 0x89504e47;
 function savePhoto(buf) {
   const b = Buffer.from(buf); if (!isPng(b)) return { error: 'Ảnh bị lỗi, chưa lưu được' };
@@ -455,7 +469,7 @@ const VALID = {
 function onMenu(type, v) {
   if (type === 'size') sizePanel(v);
   else if (['grab', 'drag', 'drop', 'home'].includes(type)) dragPanel(type);
-  else if (type === 'act') { closePanel(); const a = Array.isArray(v) ? v : [v]; if (a[0] === 'photo') { openPhoto(); return; } win.webContents.send('act', a[0], a[1]); }
+  else if (type === 'act') { closePanel(); const a = Array.isArray(v) ? v : [v]; if (a[0] === 'photo') { openPhoto(); return; } if (a[0] === 'nhip') { openNhip(); return; } win.webContents.send('act', a[0], a[1]); }
   else if (type === 'timnoi') { const q = String(v || ''); meteo.tim(q).then((l) => ({ q, l }), () => ({ q, loi: true })).then((r) => { if (alive(panel)) panel.webContents.send('menu:noi', r); }); }
   else if (type === 'nho') themDan(v);
   else if (type === 'nhobo') xongDan(v, 'xong');
@@ -519,7 +533,7 @@ if (!app.requestSingleInstanceLock()) {
 
     ipcMain.handle('tu', () => fits.list);
     ipcMain.handle('load', () => ({
-      nho: danDue(), vang: ((v) => { vang = 0; return v; })(vang), troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
+      choi: alive(nhip), nho: danDue(), vang: ((v) => { vang = 0; return v; })(vang), troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
     }));
     session.defaultSession.setSpellCheckerEnabled(false); session.defaultSession.setSpellCheckerLanguages([]);
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true })); // giao diện không được ra mạng; chỉ thoitiet.js được, khi đã chọn thành phố
@@ -529,6 +543,7 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle('photo', () => ({ cfg, all: allChars().map(({ id, label }) => ({ id, label })), cast: cast(), have: haveAll(), bac: Object.fromEntries(DRAWN.map((c) => [c.id, bondOf(c.id)])), own: Object.fromEntries(DRAWN.map((c) => [c.id, ownList(c.id)])) }));
     ipcMain.handle('photo:save', (_e, buf) => savePhoto(buf));
     ipcMain.handle('photo:copy', async (_e, buf) => { const b = Buffer.from(buf); if (!isPng(b)) return false; try { await clipboard.write([new ClipboardItem({ 'image/png': new Blob([b], { type: 'image/png' }) })]); return true; } catch (e) { console.error(e); return false; } });
+    ipcMain.handle('nhip', () => { const id = isDrawn(cfg.nhanVat) ? cfg.nhanVat : (cast().find(isDrawn) || 'linhnhi'); const doi = [id, ...cast().filter((c) => c !== id && isDrawn(c))]; return { cfg, songs: songs(), npc: { id, ten: DRAWN.find((c) => c.id === id).label }, doi: doi.map((c) => ({ id: c, wear: wearOf(c) })), tu: fits.list, ky: aff.nhip }; }); ipcMain.handle('nhip:xong', (_e, r) => xongNhip(r)); ipcMain.on('nhip:tre', (_e, v) => { if (Number.isFinite(v) && Math.abs(v) <= 400) { cfg.nhipTre = Math.round(v); clearTimeout(saveTimer); saveTimer = setTimeout(saveCfg, 400); } });
     ipcMain.on('photo:dir', () => { fs.mkdirSync(DIR_PIC, { recursive: true }); shell.openPath(DIR_PIC); });
     ipcMain.handle('char', (_e, id) => charData(id));
     ipcMain.on('box', (_e, b) => { box = b; boxAt = Date.now(); });

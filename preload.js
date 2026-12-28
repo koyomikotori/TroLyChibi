@@ -33,6 +33,7 @@ contextBridge.exposeInMainWorld('chibi', {
   tally: (o) => ipcRenderer.send('tally', o),
   best: (s) => ipcRenderer.send('best', s),
   nho: (id, viec) => ipcRenderer.send('nho', id, viec),
+  onVang: (fn) => ipcRenderer.on('vang', (_e, v) => fn(v)),
   onNho: (fn) => ipcRenderer.on('nho', (_e, l) => fn(l)),
   onTroi: (fn) => ipcRenderer.on('troi', (_e, t) => fn(t)),
   onConfig: (fn) => ipcRenderer.on('config', (_e, c) => fn(c))
@@ -46,6 +47,7 @@ contextBridge.exposeInMainWorld('chibiMenu', {
   onFits: (fn) => ipcRenderer.on('tu', (_e, l) => fn(l)),
   onOpen: (fn) => ipcRenderer.on('menu:open', (_e, d) => fn(d))
 });
+contextBridge.exposeInMainWorld('chibiNhip', { load: () => ipcRenderer.invoke('nhip'), tre: (v) => ipcRenderer.send('nhip:tre', v), xong: (r) => ipcRenderer.invoke('nhip:xong', r) });
 contextBridge.exposeInMainWorld('chibiPhoto', {
   load: () => ipcRenderer.invoke('photo'),
   save: (buf) => ipcRenderer.invoke('photo:save', buf),

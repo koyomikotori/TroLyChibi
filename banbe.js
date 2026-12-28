@@ -104,13 +104,13 @@ const nho = {
     this.now = k; this.n = 0; this.again = T + 60; const e = this.el = document.createElement('div'), d = new Date(k.luc); e.className = 'giay'; e.innerHTML = '<small></small><p></p><div><span data-b="xong">Xong rồi</span><span data-b="hoan">10 phút nữa</span></div>'; const hm = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`, tre = Date.now() - k.luc > 180000;
     e.querySelector('small').textContent = tre ? `Bạn dặn lúc ${hm}${d.toDateString() === new Date().toDateString() ? '' : ` ngày ${d.getDate()}/${d.getMonth() + 1}`}` : `Bạn dặn, ${hm}`; e.querySelector('p').textContent = k.chu; document.body.append(e); this.call();
   },
-  call() { gunSound('go'); const p = pets[0]; if (!p) return; if (playing() || BUSY.includes(p.state) || ['stroll', 'present'].includes(p.state) || p.script) p.say('nhodan'); else p.tell('happy', 3, 'nhodan'); },
+  call() { gunSound('go'); const p = pets[0]; if (!p || vangMat) return; if (playing() || BUSY.includes(p.state) || ['stroll', 'present'].includes(p.state) || p.script) p.say('nhodan'); else p.tell('happy', 3, 'nhodan'); },
   hit(x, y) { return !!this.el && inEl(this.el, x, y); },
   down(x, y) { const b = [...this.el.querySelectorAll('[data-b]')].find((k) => inEl(k, x, y, 3)); if (!b) return; const k = this.now, p = pets[0]; chibi.nho(k.id, b.dataset.b); this.el.remove(); this.el = this.now = null; this.next = T + 1.5; if (b.dataset.b === 'xong' && p) { p.say('nhoxong'); emit('star', 6, p.x, p.y - p.H * 0.8, p.H * 0.35); } },
   step() {
-    if (!this.now) { if (this.list.length && T > (this.next || 0) && pets[0] && pets[0].greeted) this.show(this.list.shift()); return; }
+    if (!this.now) { if (this.list.length && (vangMat || T > (this.next || 0)) && pets[0] && pets[0].greeted) this.show(this.list.shift()); return; }
     if (T > this.again && this.n < 4) { this.n++; this.again = T + 90; this.call(); }
-    const e = this.el, p = pets[0], w = e.offsetWidth, h = e.offsetHeight, top = !p || playing() || ban.now || BUSY.includes(p.state) || p.state === 'stroll'; let x, y;
+    const e = this.el, p = pets[0], w = e.offsetWidth, h = e.offsetHeight, top = !p || vangMat || playing() || ban.now || BUSY.includes(p.state) || p.state === 'stroll'; let x, y;
     if (top) { x = (innerWidth - w) / 2; y = 12; } else { const right = p.x + p.half + w + 8 < innerWidth; x = right ? p.x + p.half : p.x - p.half - w; y = p.y - p.H * 0.5 - h * 0.4; } e.style.transform = `translate(${clampTo(x, 4, innerWidth - w - 4)}px, ${clampTo(y, 4, innerHeight - h - 6)}px)`;
   }
 };
@@ -120,7 +120,7 @@ const deY = {
   khuya: 0, pin: null, low: false, vang: 0,
   async start(vang) { this.vang = vang || 0; try { const b = this.pin = await navigator.getBattery(); b.addEventListener('levelchange', () => this.battery()); b.addEventListener('chargingchange', () => this.battery()); this.due = T + 20; } catch {} },
   battery() { // báo một lần khi còn 20%, một lần nữa khi còn 10%
-    const b = this.pin; if (!b || cfg.quanTam === false) return; const n = Math.round(b.level * 100); if (b.charging) { if (this.low) { this.low = false; this.tell('camsac'); } this.said = 0; return; } const muc = n <= 10 ? 2 : n <= 20 ? 1 : 0; if (muc > (this.said || 0)) { this.said = muc; this.low = true; this.tell('pinyeu', { pin: n }); }
+    const b = this.pin; if (!b || vangMat || cfg.quanTam === false) return; const n = Math.round(b.level * 100); if (b.charging) { if (this.low) { this.low = false; this.tell('camsac'); } this.said = 0; return; } const muc = n <= 10 ? 2 : n <= 20 ? 1 : 0; if (muc > (this.said || 0)) { this.said = muc; this.low = true; this.tell('pinyeu', { pin: n }); }
   },
   tell(k, v) { const p = pets[0]; if (!p) return; if (playing() || focus.on || BUSY.includes(p.state) || p.script) p.say(k, v); else p.tell('happy', 2.6, k, v); },
   hello(p) { // câu chào lúc mở máy

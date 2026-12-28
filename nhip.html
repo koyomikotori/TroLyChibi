@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Nhịp điệu</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src nhac:; worker-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<style>
+:root{color-scheme:light;--ink:#3b2c33;--soft:#8a7078;--orange:#ee8259;--red:#c2343a;--cream:#fff9f0;--peach:#fde6d8;--line:#efdccb}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#2b2140;color:var(--ink);font:500 15px/1.45 "Segoe UI",system-ui,sans-serif;user-select:none;overflow:hidden}
+[hidden]{display:none!important}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #f2bf4b;outline-offset:1px}
+#san{position:absolute;inset:0}#san canvas{position:absolute;inset:0;width:100%;height:100%}#npc{position:absolute;left:0;top:0;width:0;height:0}#npc>div{position:absolute;left:0;bottom:0;transform-origin:0 100%}#npc svg{position:absolute;left:0;bottom:0;transform:translateX(-50%);overflow:visible}
+.tam{position:absolute;inset:0;display:grid;place-items:center;background:#1a1236a6}.hop{width:min(640px,calc(100% - 40px));max-height:calc(100% - 40px);display:flex;flex-direction:column;background:var(--cream);border:2px solid var(--ink);border-radius:20px;padding:20px 22px;overflow:hidden}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:13px;color:var(--soft);margin:14px 0 6px;font-weight:600}p{margin:4px 0;color:var(--soft)}
+#ds{overflow-y:auto;min-height:90px;flex:1 1 auto;scrollbar-width:thin;scrollbar-color:var(--orange) transparent}#ds button{display:flex;gap:12px;width:100%;text-align:left;padding:8px 12px;border-radius:11px;font-weight:600}#ds span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ds i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--orange);white-space:pre}#ds button:hover{background:var(--peach)}#ds .on{background:var(--ink);color:#fff}#ds .on:hover{background:var(--ink)}
+.seg{display:flex;background:var(--peach);border-radius:12px;padding:3px}.seg button{flex:1;padding:7px 11px;border-radius:9px;font-weight:600}.seg .on{background:var(--red);color:#fff}
+.hang{display:flex;gap:10px;align-items:center;margin-top:12px}.to{background:var(--red);color:#fff;font-weight:700;padding:9px 24px;border-radius:12px;font-size:16px}.to:hover{background:#a92a30}.to:disabled{opacity:.5;cursor:default}.phu{padding:9px 16px;border-radius:12px;background:var(--peach);font-weight:600}.phu:hover{background:#fbd3bd}
+.tre{display:grid;grid-template-columns:auto 1fr 62px auto;gap:10px;align-items:center}.tre input{accent-color:var(--orange);width:100%}.tre output{text-align:right;font-variant-numeric:tabular-nums}
+#kq{display:grid;grid-template-columns:1fr auto;gap:3px 20px;margin:10px 0;font-variant-numeric:tabular-nums}#kq b{text-align:right}#hang{font-size:58px;font-weight:800;color:var(--red);line-height:1;float:right}
+#go{width:120px;height:120px;border-radius:50%;margin:16px auto;background:var(--peach);display:grid;place-items:center;font-weight:700;text-align:center}#go.n{background:var(--orange);color:#fff}
+</style></head><body>
+<div id="san"><canvas id="c"></canvas><div id="npc"></div></div>
+<div class="tam" id="chon"><div class="hop"><h1>Nhịp điệu</h1><p id="mo">Phím mũi tên hoặc D F J K. NPC hát trước, tới lượt bạn thì đáp lại.</p>
+<h2>Chọn bài trong thư mục nhac</h2><div id="ds"></div>
+<h2>Mức độ</h2><div class="seg" id="muc"></div>
+<h2>Độ trễ của loa hoặc tai nghe</h2><div class="tre"><span>Sớm</span><input id="tre" type="range" min="-150" max="350" step="5" aria-label="Độ trễ"><output id="treo"></output><button class="phu" id="do">Đo giúp</button></div>
+<div class="hang"><button class="to" id="vao">Chơi</button><span id="tin"></span></div></div></div>
+<div class="tam" id="tam" hidden><div class="hop" style="width:320px"><h1>Tạm dừng</h1><div class="hang" style="flex-wrap:wrap"><button class="to" data-g="tiep">Tiếp tục</button><button class="phu" data-g="lai">Chơi lại</button><button class="phu" data-g="ve">Chọn bài khác</button></div></div></div>
+<div class="tam" id="xong" hidden><div class="hop" style="width:420px"><div><span id="hang"></span><h1 id="xt"></h1><p id="xb"></p></div><div id="kq"></div><p id="sao" style="font-weight:700;color:#c98a14;font-size:17px;white-space:pre;min-height:25px"></p><p id="xl"></p><div class="hang"><button class="to" data-g="lai">Chơi lại</button><button class="phu" data-g="ve">Chọn bài khác</button></div></div></div>
+<div class="tam" id="dot" hidden><div class="hop" style="width:380px;text-align:center"><h1>Đo độ trễ</h1><p>Nghe tiếng gõ đều, bấm phím cách đúng lúc nghe thấy. Nghe bằng tai, đừng nhìn.</p><div id="go">0/16</div><button class="phu" id="dthoi">Thôi</button></div></div>
+<script src="items.js"></script><script src="rig.js"></script><script src="linhnhi.js"></script><script src="lunette.js"></script><script src="mai.js"></script><script src="taonot.js"></script><script src="nhip.js"></script></body></html>

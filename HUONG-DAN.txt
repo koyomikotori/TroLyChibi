@@ -44,6 +44,11 @@ CHƠI CÙNG
                    Gọi ngay: menu -> NPC -> Cả nhóm.
   Vở diễn chung  : cho hai NPC mặc đúng cặp bộ (xem ở menu -> Sưu tập) thì hai bạn diễn với nhau.
                    Muốn xem lại: menu -> NPC -> Diễn.
+  Nhịp điệu      : menu -> Chơi -> Nhịp điệu. Dùng nhạc trong thư mục nhac, ứng dụng tự nghe rồi xếp nốt.
+                   Bấm phím mũi tên hoặc D F J K khi nốt chạm hàng trên cùng; nốt có đuôi thì giữ phím.
+                   NPC hát trước, tới lượt bạn thì đáp lại. Esc để tạm dừng.
+                   Nghe tai nghe bluetooth thì bấm "Đo giúp" ở mục Độ trễ trước khi chơi.
+                   Bài có trống rõ khớp tốt nhất; bài chậm, đổi nhịp nhiều có thể lệch.
   Chọc má        : bấm vào mặt. Chọc nhiều quá thì NPC phụng phịu.
   Cù lét         : rê chuột qua lại thật nhanh trên bụng.
   Nắm tay        : menu -> Chơi -> Nắm tay, rồi giữ chuột vào bàn tay NPC. Lắc lên xuống để bắt tay,
