@@ -118,10 +118,10 @@ const parts = [];
 function emit(kind, n, x, y, spread = 30, text) {
   for (let i = 0; i < n && parts.length < 90; i++) {
     const e = document.createElement('div'); e.className = 'fx ' + kind;
-    e.textContent = text || { heart: '♥', star: '★', note: '♪', z: 'z', dust: '', fire: '', puff: '', petal: '', leaf: '', foxfire: '', drop: '', moon: '✦', sweat: '' }[kind];
+    e.textContent = text || { giot: '', heart: '♥', star: '★', note: '♪', z: 'z', dust: '', fire: '', puff: '', petal: '', leaf: '', foxfire: '', drop: '', moon: '✦', sweat: '' }[kind];
     document.body.append(e);
     const quick = kind === 'drop' || kind === 'dust' || kind === 'puff';
-    parts.push({ e, x: x + rand(-spread, spread), y: y + rand(-6, 6), vx: kind === 'sweat' ? 0 : quick ? rand(-90, 90) : kind === 'text' ? 0 : rand(-22, 22), vy: kind === 'sweat' ? 55 : kind === 'petal' || kind === 'leaf' || kind === 'moon' ? rand(28, 62) : kind === 'foxfire' ? rand(-50, -20) : kind === 'drop' ? rand(-190, -90) : quick ? rand(-40, -5) : kind === 'fire' ? rand(-130, -70) : kind === 'text' ? -46 : rand(-70, -35), life: 0, max: quick ? 0.5 : kind === 'petal' || kind === 'leaf' || kind === 'moon' ? rand(1.3, 2.2) : kind === 'foxfire' ? rand(0.5, 0.9) : kind === 'fire' ? rand(0.35, 0.6) : rand(0.9, 1.5) });
+    parts.push({ e, x: x + rand(-spread, spread), y: y + rand(-6, 6), vx: kind === 'sweat' || kind === 'giot' ? 0 : quick ? rand(-90, 90) : kind === 'text' ? 0 : rand(-22, 22), vy: kind === 'sweat' ? 55 : kind === 'giot' ? rand(130, 190) : kind === 'petal' || kind === 'leaf' || kind === 'moon' ? rand(28, 62) : kind === 'foxfire' ? rand(-50, -20) : kind === 'drop' ? rand(-190, -90) : quick ? rand(-40, -5) : kind === 'fire' ? rand(-130, -70) : kind === 'text' ? -46 : rand(-70, -35), life: 0, max: quick || kind === 'giot' ? 0.5 : kind === 'petal' || kind === 'leaf' || kind === 'moon' ? rand(1.3, 2.2) : kind === 'foxfire' ? rand(0.5, 0.9) : kind === 'fire' ? rand(0.35, 0.6) : rand(0.9, 1.5) });
   }
 }
 function stepFx(dt) {

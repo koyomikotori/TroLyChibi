@@ -49,6 +49,14 @@ CHƠI CÙNG
                    NPC hát trước, tới lượt bạn thì đáp lại. Esc để tạm dừng.
                    Nghe tai nghe bluetooth thì bấm "Đo giúp" ở mục Độ trễ trước khi chơi.
                    Bài có trống rõ khớp tốt nhất; bài chậm, đổi nhịp nhiều có thể lệch.
+  Vườn cây       : menu -> Chơi -> Vườn cây để mở, bấm lần nữa để cất (cây vẫn lớn).
+                   Bấm ô trống để chọn hạt, bấm nút + ở cuối luống để mua thêm ô, tối đa 8 ô.
+                   Cây chỉ lớn khi ứng dụng đang mở. Khát nước hoặc có cỏ thì lớn chậm một nửa, không chết.
+                   Bấm vào cây khát để tưới, cây có cỏ để nhổ, cây chín để hái. Tự tay chăm thì cây to hơn chút.
+                   NPC cũng tự tưới, nhổ cỏ và đi tìm phân bón. Bấm vào cây đang lớn để chọn phân bón cho nó.
+                   Để dành từ 6 túi phân trở lên thì NPC tự đem bón bớt.
+                   Biển gỗ đầu luống: kéo để dời vườn, bấm để thu gọn thành chậu cây.
+                   Kỷ lục kích thước nằm ở menu -> Sưu tập -> Sổ vườn.
   Chọc má        : bấm vào mặt. Chọc nhiều quá thì NPC phụng phịu.
   Cù lét         : rê chuột qua lại thật nhanh trên bụng.
   Bàn tay NPC    : rê chuột tới bàn tay, tay sáng lên là bấm được. Có NPC bằng ảnh thì menu -> Chơi hiện thêm nút.

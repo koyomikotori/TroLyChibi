@@ -55,5 +55,5 @@ const stars = {
   }
 };
 const playing = () => food.on || tag.on || stars.on || cards.on || gun.on || cau.on;
-function stopGames() { if (food.on) food.stop(true); tag.stop(); stars.stop(); cards.stop(); gun.stop(); cau.stop(); fest.stop(); sky.stop(true); focus.stop(false); tag.doneTill = stars.doneTill = cards.doneTill = 0; if (duo.now) duo.now.cancel(); if (ban.now) ban.end(true); $('hud').classList.remove('on'); }
+function stopGames() { if (food.on) food.stop(true); tag.stop(); stars.stop(); cards.stop(); gun.stop(); cau.stop(); fest.stop(); sky.stop(true); focus.stop(false); tag.doneTill = stars.doneTill = cards.doneTill = 0; if (duo.now) duo.now.cancel(); if (ban.now) ban.end(true); vuon.dong(); $('hud').classList.remove('on'); }
 function wallet(n) { if (n > 0) chibi.stars(Math.round(n)); }

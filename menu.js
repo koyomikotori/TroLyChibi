@@ -68,6 +68,7 @@ function render() {
   $('cau').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L17 3M17 3v9M14.500 14.500a2.500 2.500 0 1 0 5 0c0-1.500-1.200-2-2.500-2.500M4 12c2-2 4.500-2 6 0c-1.500 2-4 2-6 0zM4 12l-2-1.800v3.600z"/></svg><span>Câu cá</span>'; $('cau').onclick = () => chibiMenu.send('act', 'cau');
   $('photo').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Chụp ảnh</span>`; $('photo').onclick = () => chibiMenu.send('act', 'photo');
   $('nhipb').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h5V5l6 7l-6 7v-4H4zM19 5v14"/></svg><span>Nhịp điệu</span>'; $('nhipb').onclick = () => chibiMenu.send('act', 'nhip');
+  $('vuonb').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 13q-7 0-8-8q8 0 8 8q0-6 7-7q0 7-7 9M5 21h14"/></svg><span>Vườn cây</span>'; { const v = !!(D.vuon && D.vuon.hien); $('vuonb').setAttribute('aria-pressed', v); $('vuonb').title = v ? 'Cất vườn đi, cây vẫn lớn' : 'Mở vườn cây'; } $('vuonb').onclick = () => chibiMenu.send('act', 'vuon');
   $('juke').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg><span>Hộp nhạc</span>'; $('juke').onclick = () => chibiMenu.send('act', 'nhac');
   $('cards').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.cards}</svg><span>Lật thẻ</span>`; $('cards').setAttribute('aria-expanded', pickLv); $('cards').onclick = () => { pickLv = !pickLv; $('lv').hidden = !pickLv; $('cards').setAttribute('aria-expanded', pickLv); size(); };
   $('lv').hidden = !pickLv; $('lv').replaceChildren(...[['de', 'Dễ'], ['tb', 'Trung Bình'], ['kho', 'Khó']].map(([v, label]) => text(el('button', { on: ['click', () => chibiMenu.send('act', ['cards', v])] }), label)));
@@ -157,6 +158,10 @@ function renderFish() { // sổ cá: chưa câu được thì chỉ thấy bóng
   const ids = Object.keys(SOCA.CA); $('cah').textContent = `Sổ cá: ${ids.filter((k) => D.ca[k]).length}/${ids.length}`;
   $('soca').replaceChildren(...ids.map((k) => { const q = D.ca[k], s = SOCA.CA[k], e = el('div', { class: q ? '' : 'none', title: q ? `${s.name}: ${q[0]} con` : `Chưa câu được, sống ở ${SOCA.VUNG[s.v].name}` }, `<svg viewBox="-110 -62 220 124">${SOCA.ve(k)}</svg><b></b><span></span>`); e.querySelector('b').textContent = q ? s.name : '???'; e.querySelector('span').textContent = q ? `${String(q[1]).replace('.', ',')} kg` : SOCA.VUNG[s.v].name; return e; }));
 }
+function renderVuon() { // sổ vườn: loại nào hái rồi thì hiện kích thước kỷ lục
+  const v = D.vuon, ids = Object.keys(VUON.CAY); $('sovuon').hidden = !v; if (!v) return; $('vuonh').textContent = `Sổ vườn: ${ids.filter((k) => v.so[k]).length}/${ids.length}`;
+  $('sov').replaceChildren(...ids.map((k) => { const q = v.so[k], c = VUON.CAY[k], e = el('div', { class: q ? '' : 'none', title: q ? `${c.ten}: ${q[0]} cây${q[2] ? `, ${q[2]} cây vàng` : ''}` : 'Chưa thu hoạch' }, `<svg viewBox="-70 -122 140 136">${VUON.ve(k, 2)}</svg><b></b><span></span>`); e.querySelector('b').textContent = c.ten; e.querySelector('span').textContent = q ? `${String(q[1]).replace('.', ',')} cm` : 'chưa có'; return e; }));
+}
 function renderSets() { // các bộ trang phục: món đã có thì sáng
   $('seth').textContent = `Bộ trang phục: ${D.bo.length}/${ITEMS.SETS.length}`;
   $('sets').replaceChildren(...ITEMS.SETS.map((q) => {
@@ -169,7 +174,7 @@ function renderPlays() { // vở diễn chung: cần hai NPC mặc hai bộ
   $('vos').replaceChildren(...ITEMS.PLAYS.map((v) => { const e = el('div', { class: D.vo.includes(v.id) ? 'got' : '' }, '<p><b></b><span></span></p>'); e.querySelector('b').textContent = v.name; e.querySelector('span').textContent = v.a === v.b ? `Cả hai cùng mặc bộ ${n(v.a)}` : `${n(v.a)} và ${n(v.b)}`; return e; }));
 }
 function renderMarks() {
-  renderBond(); renderSets(); renderFish(); renderPlays();
+  renderBond(); renderSets(); renderFish(); renderVuon(); renderPlays();
   $('marks').replaceChildren(...Object.entries(ITEMS.GAMES).flatMap(([g, label]) => {
     const list = ITEMS.MARKS.filter((m) => m.game === g), n = list.filter((m) => D.moc.includes(m.id)).length, grid = el('div', { class: 'marks' });
     for (const m of list) { const got = D.moc.includes(m.id), it = ITEMS.WEAR[m.item], v = Math.min(m.need, +D.chiSo[m.stat] || 0), e = el('div', { class: got ? 'got' : '', title: got ? `${m.name}: ${it.name}` : m.name }, `<svg viewBox="${it.vb}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" fill="none">${it.f}</svg>`); e.append(text(el('b', {}), got ? it.name : m.goal), text(el('i', {}), got ? 'Đã nhận' : `${v}/${m.need}`)); grid.append(e); }

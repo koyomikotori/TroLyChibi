@@ -185,6 +185,7 @@
     { id: 'cap', set: 'choi', k: 'cap', need: 5, name: 'Lật trúng 5 cặp thẻ', go: 'lv' },
     { id: 'sung', set: 'choi', k: 'sung', need: 2, name: 'Thắng 2 trận Đấu súng', go: 'gun' },
     { id: 'ca', set: 'choi', k: 'ca', need: 3, name: 'Câu được 3 con cá', go: 'cau' },
+    { id: 'hai', set: 'choi', k: 'hai', need: 2, vuon: true, name: 'Thu hoạch 2 cây trong vườn' },
     { id: 'doc', set: 'cung', k: 'doc', need: 15, name: 'Cùng tập trung 15 phút', go: 'focus:15' },
     { id: 'nhac', set: 'cung', k: 'nhac', need: 1, song: true, name: 'Nghe trọn một bài nhạc', go: 'nhac' },
     { id: 'van', set: 'cung', k: 'van', need: 2, name: 'Chơi hết 2 ván mini game' },

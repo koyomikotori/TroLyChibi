@@ -15,6 +15,7 @@ const DIR_MUS = path.join(BASE, 'nhac'), MUSIC = { '.mp3': 'audio/mpeg', '.ogg':
 const FILE_AFF = path.join(BASE, 'than-thiet.json');
 const { Backup, writeSafe } = require('./backup.js');
 const SOCA = require('./ca.js');
+const VUON = require('./cay.js');
 const DIR_BAK = path.join(BASE, 'sao-luu'), bak = new Backup(DIR_BAK); let restored = 0;
 const outfit = require('./outfit.js');
 const { nap, WEAR, BAG, MARKS, SLOTS, GAMES, PLAYS, PLAY_STARS, SETS, SET_STARS, setOf, BOND_AT, BOND_NAME, BOND, HABIT, DAILY, DAILY_STARS, DAILY_BONUS } = require('./items.js');
@@ -147,7 +148,7 @@ const dayKey = () => { const d = new Date(); d.setHours(d.getHours() - 4); retur
 function daily() {
   const n = aff.ngay, key = dayKey(), ok = n && typeof n === 'object' && Array.isArray(n.viec) && n.viec.length === 3 && n.viec.every((v) => v && DAILY.some((d) => d.id === v.id));
   if (ok && n.ngay === key) return n;
-  const old = ok ? n.viec.map((v) => v.id) : [], here = cast(), can = (d) => (!d.song || songs().length > 0) && (!d.two || here.length > 1) && (!d.wear || (aff.do.length > 0 && here.some(isDrawn)));
+  const old = ok ? n.viec.map((v) => v.id) : [], here = cast(), can = (d) => (!d.song || songs().length > 0) && (!d.vuon || !!(aff.vuon && aff.vuon.hien)) && (!d.two || here.length > 1) && (!d.wear || (aff.do.length > 0 && here.some(isDrawn)));
   const viec = ['nhe', 'choi', 'cung'].map((set) => { const all = DAILY.filter((d) => d.set === set && can(d)), l = all.filter((d) => !old.includes(d.id)), q = l.length ? l : all; return { id: q[Math.floor(Math.random() * q.length)].id, co: 0 }; }); // tránh trùng việc hôm trước
   aff.ngay = { ngay: key, viec, da: [], bao: false }; lateAff(); return aff.ngay;
 }
@@ -195,6 +196,18 @@ const gapNhau = () => { aff.lanCuoi = Date.now(); lateAff(); };
 function sendDan() { if (alive(panel) && panel.isVisible()) panel.webContents.send('menu:nho', aff.dan); }
 function themDan(v) { const chu = String((v && v.chu) || '').replace(/\s+/g, ' ').trim().slice(0, 120), luc = +(v && v.luc); if (!chu || !Number.isFinite(luc) || luc > Date.now() + 366 * 864e5 || aff.dan.length >= 12) return; aff.dan.push({ id: Math.max(0, ...aff.dan.map((k) => k.id)) + 1, chu, luc: Math.round(luc) }); aff.dan.sort((a, b) => a.luc - b.luc); saveAff(); sendDan(); }
 function xongDan(id, viec) { const k = aff.dan.find((q) => q.id === id); if (!k) return; if (viec === 'hoan') k.luc = Date.now() + 600000; else aff.dan = aff.dan.filter((q) => q !== k); saveAff(); sendDan(); }
+/* ---- Vườn cây ---- */
+function sachVuon(v, n) { // chỉ nhận dữ liệu đúng kiểu; n là số ô đã mua, trang không tự thêm được
+  const so = (x, a, b, d = a) => (Number.isFinite(x) ? Math.max(a, Math.min(b, x)) : d), o = [], phan = {}, sg = {}; if (!v || typeof v !== 'object') v = {};
+  for (let i = 0; i < n; i++) { const q = Array.isArray(v.o) ? v.o[i] : null, c = q && Object.hasOwn(VUON.CAY, q.c) && VUON.CAY[q.c]; if (!c) { o.push(null); continue; } const p = {}; for (const k in VUON.PHAN) if (q.p && q.p[k]) p[k] = 1; o.push({ c: q.c, g: so(q.g, 0, c.phut * 60 + 10), n: so(q.n, 0, 1), co: q.co ? 1 : 0, cd: so(q.cd, 0, 5000, 900), p, k: so(q.k, 0.5, 1.5, 1), tay: so(q.tay, 0, 999), dac: ['vang', 'to'].includes(q.dac) ? q.dac : '' }); }
+  for (const k in VUON.PHAN) phan[k] = Math.round(so(v.phan && v.phan[k], 0, VUON.TUI)); for (const k in VUON.CAY) { const s = v.so && Array.isArray(v.so[k]) ? v.so[k] : null; if (s) sg[k] = [Math.round(so(s[0], 0, 1e6)), so(s[1], 0, 5000), Math.round(so(s[2], 0, 1e6))]; }
+  return { hien: v.hien !== false, gon: !!v.gon, x: so(v.x, 0, 1, 0.06), o, phan, so: sg };
+}
+if (aff.vuon) aff.vuon = sachVuon(aff.vuon, Math.max(2, Math.min(VUON.O_GIA.length, Array.isArray(aff.vuon.o) ? aff.vuon.o.length : 2)));
+function muaVuon(kieu, c) {
+  if (kieu === 'moi') { if (!aff.vuon) aff.vuon = sachVuon({ phan: { nhanh: 1 } }, 2); lateAff(); return { ok: true, d: aff.vuon }; } if (!aff.vuon) return null;
+  const g = kieu === 'o' ? VUON.O_GIA[aff.vuon.o.length] : kieu === 'hat' && Object.hasOwn(VUON.CAY, c) ? VUON.CAY[c].gia : undefined; if (!(g >= 0) || aff.sao < g) return { ok: false }; aff.sao -= g; if (kieu === 'o') aff.vuon.o.push(null); lateAff(); return { ok: true };
+}
 /* ---- Thời tiết thật ---- */
 let troi = null, troiLoi = false, troiHen = null, troiLan = 0;
 const troiNow = () => (cfg.noiO && troi && Date.now() - troi.luc < 5400000 ? troi : null); // quá 90 phút thì coi như không biết
@@ -431,7 +444,7 @@ function openMenu() {
   panel.webContents.send('menu:open', menuData()); if (alive(win)) win.webContents.send('mo');
 }
 function menuData() {
-  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), noi: { noiO: cfg.noiO, troi: troiNow(), loi: troiLoi }, dang: (box && box.dang) || [], dan: aff.dan, soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: isDrawn(id) })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
+  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), noi: { noiO: cfg.noiO, troi: troiNow(), loi: troiLoi }, dang: (box && box.dang) || [], dan: aff.dan, soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, vuon: aff.vuon || null, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: isDrawn(id) })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
 }
 function placePanel(h, fresh) {
   const s = cfg.viTriMenu, keep = s && Number.isFinite(s.x) && Number.isFinite(s.y), b = panel.getBounds();
@@ -533,7 +546,7 @@ if (!app.requestSingleInstanceLock()) {
 
     ipcMain.handle('tu', () => fits.list);
     ipcMain.handle('load', () => ({
-      choi: alive(nhip), nho: danDue(), vang: ((v) => { vang = 0; return v; })(vang), troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
+      vuon: aff.vuon || null, choi: alive(nhip), nho: danDue(), vang: ((v) => { vang = 0; return v; })(vang), troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
     }));
     session.defaultSession.setSpellCheckerEnabled(false); session.defaultSession.setSpellCheckerLanguages([]);
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true })); // giao diện không được ra mạng; chỉ thoitiet.js được, khi đã chọn thành phố
@@ -543,6 +556,7 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle('photo', () => ({ cfg, all: allChars().map(({ id, label }) => ({ id, label })), cast: cast(), have: haveAll(), bac: Object.fromEntries(DRAWN.map((c) => [c.id, bondOf(c.id)])), own: Object.fromEntries(DRAWN.map((c) => [c.id, ownList(c.id)])) }));
     ipcMain.handle('photo:save', (_e, buf) => savePhoto(buf));
     ipcMain.handle('photo:copy', async (_e, buf) => { const b = Buffer.from(buf); if (!isPng(b)) return false; try { await clipboard.write([new ClipboardItem({ 'image/png': new Blob([b], { type: 'image/png' }) })]); return true; } catch (e) { console.error(e); return false; } });
+    ipcMain.on('vuon', (_e, d) => { if (aff.vuon) { aff.vuon = sachVuon(d, aff.vuon.o.length); lateAff(); } }); ipcMain.handle('vuon:mua', (_e, k, c) => muaVuon(k, c)); ipcMain.handle('vuon:sao', () => aff.sao);
     ipcMain.handle('nhip', () => { const id = isDrawn(cfg.nhanVat) ? cfg.nhanVat : (cast().find(isDrawn) || 'linhnhi'); const doi = [id, ...cast().filter((c) => c !== id && isDrawn(c))]; return { cfg, songs: songs(), npc: { id, ten: DRAWN.find((c) => c.id === id).label }, doi: doi.map((c) => ({ id: c, wear: wearOf(c) })), tu: fits.list, ky: aff.nhip }; }); ipcMain.handle('nhip:xong', (_e, r) => xongNhip(r)); ipcMain.on('nhip:tre', (_e, v) => { if (Number.isFinite(v) && Math.abs(v) <= 400) { cfg.nhipTre = Math.round(v); clearTimeout(saveTimer); saveTimer = setTimeout(saveCfg, 400); } });
     ipcMain.on('photo:dir', () => { fs.mkdirSync(DIR_PIC, { recursive: true }); shell.openPath(DIR_PIC); });
     ipcMain.handle('char', (_e, id) => charData(id));
