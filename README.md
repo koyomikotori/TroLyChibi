@@ -10,6 +10,7 @@ Các bạn chibi đi lại, trò chuyện và chơi đùa trên màn hình Windo
 - Leo cửa sổ, ngồi xem cùng khi bạn làm việc, che ô lúc trời mưa, nặn người tuyết, nhảy theo nhạc.
 - **6 mini game:** cho ăn, đuổi bắt, hứng sao, lật thẻ, đấu súng nút bần, câu cá.
 - Tủ đồ hơn 100 món, 15 bộ trang phục có tiết mục riêng, 4 vở diễn chung.
+- Chơi với chính bạn: nắm tay dắt đi, đập tay, oẳn tù tì, chọc má, cù lét. Dặn việc thì tới giờ NPC đưa giấy nhớ.
 - Nhiệm vụ hằng ngày, thành tựu, ngày lễ, chụp ảnh kỷ niệm, hẹn giờ tập trung.
 
 ## Cài đặt (Windows 10, 11, 64-bit)

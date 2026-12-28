@@ -130,7 +130,7 @@ window.createRig = function (design) {
   let blinkAt = 2, last = 0;
   function pose(state, t, talking, c = {}) {
     const dt = Math.min(0.05, Math.max(0, t - last)); last = t;
-    view.spin = view.gunRot = undefined; view.gunUp = 0; view.umb = false; view.hold = ''; view.noCarry = ['gather', 'hang', 'sleep', 'hug', 'chew', 'drag', 'tired', 'kneel', 'sulk', 'duel', 'aimgun', 'ouch', 'giveup'].includes(state) || !!c.kneel; simDt = dt; if (c.env) env = c.env; view.belt = ['duel', 'aimgun', 'ouch', 'giveup'].includes(state) || !!c.belt;
+    view.spin = view.gunRot = undefined; view.gunUp = 0; view.umb = false; view.hold = ''; view.noCarry = ['gather', 'hang', 'sleep', 'hug', 'chew', 'drag', 'tired', 'kneel', 'sulk', 'duel', 'aimgun', 'ouch', 'giveup', 'culet', 'phung'].includes(state) || !!c.kneel; simDt = dt; if (c.env) env = c.env; view.belt = ['duel', 'aimgun', 'ouch', 'giveup'].includes(state) || !!c.belt;
     const g = { ...REST }; let rate = 14, eyes = 'eOpen', mouth = 'smirk', flush = 0, tint = '#ff5a5a', back = !!c.back, sideOn = !!c.side && !c.back, legs = true, prop = false, kneel = false;
     const u = c.u || 0; // giây kể từ lúc vào trạng thái
     g.lookX = c.lookX || 0; g.lookY = c.lookY || 0;
@@ -316,6 +316,15 @@ window.createRig = function (design) {
       const s = sin(t * 4); eyes = 'eHappy'; mouth = 'cat'; g.aL = 74; g.eL = 14; g.aR = 84; g.eR = 10; g.lean = 7 + s; g.head = 6 + s * 3; flush = 0.14; tint = '#ff8a9a';
     } else if (state === 'reach') { // há miệng chờ món ăn
       const s = sin(t * 9); mouth = c.open > 0.55 ? 'open' : c.open > 0.15 ? 'o' : 'cat'; g.aL = 44 + s * 6; g.eL = 66; g.aR = 74 - s * 6; g.eR = 40; g.head = -g.lookY * -5; g.hip = HIP + 2 + s * 1.5; if (c.open > 0.55) eyes = 'eHappy';
+    } else if (state === 'dua') { // đưa tay cho bạn: c.hand là góc tay phải
+      const s = sin(t * 5); rate = 26; g.aR = c.hand === undefined ? 82 : c.hand; g.eR = 5; g.aL = -18 + s * 3; g.eL = 24; g.lean = 3; g.head = s * 2; g.hip = HIP + 1 + Math.abs(s); mouth = 'cat'; if (c.vui) { eyes = 'eHappy'; mouth = 'open'; }
+      if (c.move) { const ph = (c.dist || 0) / CYCLE, L = foot(ph), R = foot(ph + 0.5); rate = 40; g.lx = L.x; g.ly = L.y; g.la = L.a; g.rx = R.x; g.ry = R.y; g.ra = R.a; g.hip = HIP + 2.5 + 3 * cos(ph * PI2 * 2 - 0.7); g.lean = 6; g.sway = 4 * sin(ph * PI2); }
+    } else if (state === 'chocma') { // bị chọc má
+      const k = Math.exp(-u * 3) * sin(u * 26); rate = 24; eyes = u < 0.6 ? 'eSquint' : 'eOpen'; mouth = u < 0.6 ? 'o' : 'small'; flush = 0.3; tint = '#ff8a9a'; g.head = -9 + k * 5; g.lean = -3; g.aR = 34; g.eR = 104; g.aL = -14; g.eL = 24; g.brow = -3;
+    } else if (state === 'phung') { // phụng phịu, khoanh tay
+      const s = sin(t * 3); eyes = sin(t * 1.4) > 0.3 ? 'eOpen' : 'eShut'; mouth = 'frown'; flush = 0.26; tint = '#ff8a9a'; g.aL = 44; g.eL = 98; g.aR = -40; g.eR = -98; g.head = -8 + s * 2; g.hip = HIP + 2 + s; g.brow = 5; g.lookX = -1; g.ant = -12;
+    } else if (state === 'culet') { // bị cù, cười ngặt nghẽo
+      const s = sin(t * 17), q = sin(t * 6.3); rate = 30; eyes = 'eHappy'; mouth = 'open'; flush = 0.2; tint = '#ff8a9a'; g.lean = q * 9 + s * 2; g.head = -q * 8 + s * 3; g.hip = HIP + 8 + Math.abs(s) * 3; g.aL = 40 + s * 8; g.eL = 100; g.aR = -36 + s * 8; g.eR = -100; g.lx = -6; g.rx = 6 + q * 4; g.ant = s * 16; g.wing = 0.8 + 0.25 * s;
     } else if (state === 'offer') {
       g.aR = 84; g.eR = 6; g.aL = -16; g.eL = 24; g.lean = 4; eyes = 'eHappy'; mouth = 'cat';
     } else { // đứng

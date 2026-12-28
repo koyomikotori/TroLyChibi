@@ -64,6 +64,7 @@ function clean(img, removeBg) {
 // Mỗi trạng thái dùng ảnh đầu tiên có trong danh sách
 const POSES = {
   idle: ['dung'], sit: ['ngoi'], sleep: ['ngu'], happy: ['vui'], drag: ['keo'], fall: ['roi', 'keo'], fly: ['nem', 'keo'],
+  chocma: ['xoa', 'vui'], culet: ['vui', 'xoa'], phung: ['doi', 'dung'], dua: ['chao', 'vui', 'dung'],
   splat: ['te', 'ngu'], getup: ['ngoi'], pat: ['xoa', 'vui'], crouch: ['nhun', 'dung'], jump: ['nhay', 'vui'], dance: ['mua', 'vui'], stretch: ['vuon', 'vui'],
   ledge: ['ngoi'], watch: ['lung', 'ngoi'], read: ['doc', 'ngoi'], chew: ['an', 'vui'], yum: ['ngon', 'vui'], yuck: ['do', 'keo'], spicy: ['cay', 'keo'],
   sulk: ['doi', 'ngoi'], hang: ['keo'], gather: ['hung', 'di', 'vui'], glide: ['bay', 'di', 'dung'], kneel: ['quy', 'ngoi'], tea: ['tra', 'quy', 'ngoi'], aim: ['nhun', 'dung'], tired: ['met', 'ngoi'], talk: ['noi', 'dung'], hifive: ['vui'], hug: ['vui'], reach: ['cho', 'dung'], offer: ['dung']

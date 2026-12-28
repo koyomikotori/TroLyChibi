@@ -4,7 +4,7 @@ const RATIO = [['ngang', 'Ngang', 1138], ['vuong', 'Vuông', 640], ['doc', 'Dọ
 // tên, tư thế, tham số cho khung xương
 const DANG = [
   ['dung', 'Đứng', 'idle'], ['vui', 'Vẫy tay', 'happy'], ['mua', 'Nhảy múa', 'dance'], ['dap', 'Đập tay', 'hifive', { side: true }], ['quy', 'Ngồi quỳ', 'kneel'], ['ngoi', 'Ngồi bệt', 'sit'], ['tra', 'Uống trà', 'tea', { side: true, mode: 'idle', hold: 'cup' }],
-  ['quat', 'Múa quạt', 'muaquat', { npc: 'linhnhi', u: 1 }], ['banh', 'Tung bánh', 'tungbanh', { npc: 'mai', u: 4.4 }], ['bay', 'Bay lượn', 'glide', { npc: 'lunette', side: true }], ['doc', 'Đọc sách', 'read'], ['ngon', 'Ăn ngon', 'yum'], ['qua', 'Đưa tay mời', 'offer'], ['om', 'Ôm', 'hug', { side: true }], ['di', 'Đi dạo', 'walk', { side: true }], ['ngu', 'Ngủ', 'sleep'], ['vuon', 'Vươn vai', 'stretch', { u: 1.2 }],
+  ['quat', 'Múa quạt', 'muaquat', { npc: 'linhnhi', u: 1 }], ['phung', 'Phụng phịu', 'phung'], ['cuoi', 'Cười lăn', 'culet'], ['banh', 'Tung bánh', 'tungbanh', { npc: 'mai', u: 4.4 }], ['bay', 'Bay lượn', 'glide', { npc: 'lunette', side: true }], ['doc', 'Đọc sách', 'read'], ['ngon', 'Ăn ngon', 'yum'], ['qua', 'Đưa tay mời', 'offer'], ['om', 'Ôm', 'hug', { side: true }], ['di', 'Đi dạo', 'walk', { side: true }], ['ngu', 'Ngủ', 'sleep'], ['vuon', 'Vươn vai', 'stretch', { u: 1.2 }],
   ['sung', 'Giơ súng', 'aimgun', { side: true, hold: 'gun' }], ['hang', 'Vẫy cờ trắng', 'giveup', { hold: 'flag' }], ['doi', 'Quay lưng', 'watch', { back: true }]
 ];
 const star5 = (r) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * 0.48 : r; return `${i ? 'L' : 'M'}${(Math.cos(a) * k).toFixed(1)} ${(Math.sin(a) * k).toFixed(1)}`; }).join('') + 'Z';

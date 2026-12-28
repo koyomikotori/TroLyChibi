@@ -15,7 +15,9 @@ const petAt = (x, y) => [...pets].reverse().find((p) => !['hang', 'hunt', 'away'
 const onHud = (x, y) => { if (!playing()) return false; const r = $('hudx').getBoundingClientRect(); return x > r.left - 6 && x < r.right + 6 && y > r.top - 6 && y < r.bottom + 6; };
 function onDown(e) {
   trail = [];
+  if (nho.hit(e.x, e.y)) { nho.down(e.x, e.y); return; }
   if (onHud(e.x, e.y)) { stopGames(); return; }
+  if (ban.down(e.x, e.y)) return;
   if (cau.on && cau.inside(e.x, e.y)) { grab = { cau: true }; cau.down(e.x, e.y); return; }
   if (gun.on && gun.inside(e.x, e.y)) { gun.shoot(e.x, e.y); return; }
   if (food.on) { const it = food.hit(e.x, e.y); if (it) { food.held = it; grab = { item: it }; return; } }
@@ -26,7 +28,7 @@ function onDown(e) {
 function onMove(e) {
   const now = performance.now(); trail.push({ t: now, x: e.x, y: e.y }); trail = trail.filter((q) => now - q.t < 110);
   if (!grab) { if (!juke.hit(e.x, e.y)) for (const p of pets) p.hover(e.x, e.y); return; }
-  if (grab.cau) return;
+  if (grab.cau || grab.tay) return;
   if (grab.juke) { if (!grab.moved && Math.hypot(e.x - grab.sx, e.y - grab.sy) > 6) grab.moved = true; if (grab.moved) juke.drag(e.x + grab.dx, e.y + grab.dy); return; }
   const p = grab.pet; if (!p) return;
   if (!grab.moved && Math.hypot(e.x - grab.sx, e.y - grab.sy) > 6) { grab.moved = true; p.grabStart(); }
@@ -36,14 +38,15 @@ function onUp() {
   const g = grab; grab = null; const now = performance.now(), q = trail.filter((k) => now - k.t < 110), a = q[0], b = q[q.length - 1]; let vx = 0, vy = 0;
   if (q.length > 1 && b.t - a.t > 8) { vx = (b.x - a.x) / (b.t - a.t) * 1000; vy = (b.y - a.y) / (b.t - a.t) * 1000; }
   if (g.cau) { cau.up(); return; }
+  if (g.tay) { ban.up(); return; }
   if (g.juke) { if (g.moved) juke.toss(vx, vy); else juke.click(); return; }
   if (g.tea) { if (tea.held === g.item) tea.drop(g.item); return; }
   if (g.item) { const i = g.item; if (food.held === i) { food.held = null; i.vx = clampTo(vx, -1800, 1800); i.vy = clampTo(vy, -1800, 1800); i.toss = 1.4; i.move = 'arc'; i.t = Math.min(i.t, i.life - 3); } return; }
-  g.pet.lastTouch = T; g.pet.pat.n = 0; if (g.moved) g.pet.letGo(vx, vy); else g.pet.click(); guide.did(g.moved ? 'drag' : 'click', g.pet);
+  g.pet.lastTouch = T; g.pet.pat.n = 0; if (g.moved) g.pet.letGo(vx, vy); else g.pet.click(g.sx, g.sy); guide.did(g.moved ? 'drag' : 'click', g.pet);
 }
 // Các vùng cần nhận chuột; cửa sổ nhỏ của tiến trình chính sẽ nhảy tới vùng đang nằm dưới con trỏ
 function sendBoxes() {
-  if (!pets.length) return; const boxes = [], r = (b) => b.map(Math.round); let held = -1;
+  if (!pets.length) return; const boxes = [], r = (b) => b.map(Math.round); let held = -1; if (nho.el) boxes.push(r(elBox(nho.el))); for (const b of ban.boxes()) boxes.push(r(b));
   if (playing()) { const h = $('hudx').getBoundingClientRect(); boxes.push(r([h.left - 6, h.top - 6, h.right + 6, h.bottom + 6])); }
   if (cards.on) boxes.push(r(cards.rect));
   let aim = -1; if (gun.on) { aim = boxes.length; boxes.push(r(gun.rect)); }
@@ -51,8 +54,8 @@ function sendBoxes() {
   if (food.on) { for (const i of [...food.items].reverse()) { if (grab && grab.item === i) held = boxes.length; const s = i.size * 0.62; boxes.push(r([i.x - s, i.y - s, i.x + s, i.y + s])); } }
   if (tea.on) for (const i of tea.items) { if (grab && grab.item === i) held = boxes.length; const s = i.size * 0.62; boxes.push(r([i.x - s, i.y - s, i.x + s, i.y + s])); }
   if (juke.on) { if (grab && grab.juke) held = boxes.length; boxes.push(r(juke.box())); } // hộp nhạc nằm trước NPC nên được ưu tiên
-  for (const p of [...pets].reverse()) { if (['hang', 'hunt', 'away', 'gather', 'card', 'duel', 'cau'].includes(p.state)) continue; /* đang đuổi hoặc bám chuột thì không chắn cú bấm của người dùng */ if (grab && grab.pet === p) held = boxes.length; boxes.push(r(p.box())); }
-  chibi.box({ boxes, held, aim, perch: pets.map((p) => p.perch).filter(Boolean), focus: focus.on ? Math.ceil(focus.left) : 0, food: food.on, dang: [sky.on, fest.on && fest.id, duo.now && duo.now.name].filter(Boolean) });
+  for (const p of [...pets].reverse()) { if (['hang', 'hunt', 'away', 'gather', 'card', 'duel', 'cau'].includes(p.state)) continue; /* đang đuổi hoặc bám chuột thì không chắn cú bấm của người dùng */ if (grab && (grab.pet === p || grab.tay === p)) held = boxes.length; boxes.push(r(p.box())); }
+  chibi.box({ boxes, held, aim, perch: pets.map((p) => p.perch).filter(Boolean), focus: focus.on ? Math.ceil(focus.left) : 0, food: food.on, dang: [sky.on, fest.on && fest.id, duo.now && duo.now.name, ban.now && 'ban_' + ban.now.kind].filter(Boolean) });
 }
 function setWorld(w) {
   Object.assign(world, w);
@@ -76,6 +79,7 @@ setInterval(() => {
 function onAct(name, arg) {
   if (!pets.length) return; if (name === 'nhac') { juke.toggle(); return; }
   if (!['voice', 'cheese', 'fest'].includes(name)) for (const p of pets) p.stay = null; // lệnh mới thay lệnh cũ
+  if (name === 'ban') { if (ban.now && ban.now.kind === arg) ban.end(true); else ban.start(arg); return; }
   if (name === 'dan') { guide.stop(); guide.start(); return; }
   if (name === 'voice') { pets[0].say('cham'); return; }
   if (name === 'food') { food.start(); return; }
@@ -117,11 +121,11 @@ let stepAll = () => {};
   chibi.onAct(onAct); chibi.onMusic((c, v) => juke.command(c, v));
   chibi.onDay(() => { const p = pets[0]; if (!p || !p.greeted || fest.on || playing() || focus.on || world.full || world.busy || p.script || p.talking() || !CALM.includes(p.state)) return; chibi.task('bao'); p.tell('happy', 3, 'nhiemvu'); });
   chibi.onWear((id, w, slot) => { const p = pets.find((k) => k.id === id); if (p && p.art.wear) { const old = p.suit; p.dress(w); if (p.suit && p.suit !== old && !playing() && !focus.on && !fest.on && !BUSY.includes(p.state) && !p.trip) { p.interrupt(); p.stay = null; p.set('happy', 1.6); setTimeout(() => { if (pets.includes(p) && p.suit && !playing() && !focus.on && !BUSY.includes(p.state)) { const r = findPlay(p) || findPlay(pets.find((k) => k !== p && playOf(k, p))); if (r && startPlay(r)) { duo.nextPlay = T + 300; return; } p.interrupt(); p.perform(p.suit.id); } }, 1300); return; } if (ITEMS.WEAR[w[slot]] && !playing() && !focus.on && !BUSY.includes(p.state) && !p.trip) { p.tell('happy', 2, 'macdo', { mon: ITEMS.WEAR[w[slot]].name }); } } });
-  chibi.onMenu(() => guide.did('menu')); if (data.moi) guide.start();
+  chibi.onMenu(() => { ban.target = petAt(mouse.x, mouse.y) || null; guide.did('menu'); }); nho.add(data.nho || []); chibi.onNho((l) => nho.add(l)); deY.start(data.vang); if (data.moi) guide.start();
   if (data.error) setTimeout(() => { if (pets[0]) pets[0].speak('File loi-thoai.json bị gõ sai chỗ nào đó, tạm dùng lời mặc định nha!', 'noi'); }, 7000);
   stepAll = (dt) => {
     T += dt; stepFx(dt); if (performance.now() - (mouse.ms || 0) > 80) mouse.vx = mouse.vy = 0;
-    focus.step(); food.step(dt); tag.step(dt); stars.step(dt); cards.step(dt); gun.step(dt); cau.step(dt); fest.step(dt); juke.step(dt); stepToast(); duo.step(); tea.step(dt); sky.step(dt); guide.step();
+    focus.step(); food.step(dt); tag.step(dt); stars.step(dt); cards.step(dt); gun.step(dt); cau.step(dt); fest.step(dt); juke.step(dt); stepToast(); duo.step(); tea.step(dt); sky.step(dt); guide.step(); ban.step(dt); nho.step(); deY.step();
     for (const p of pets) { if (p.state === 'drag' && !(grab && grab.pet === p)) { p.vx = p.vy = 0; p.set('fall'); } p.step(dt); p.rescue(dt); }
     collide(); for (const p of pets) p.draw();
   };

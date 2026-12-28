@@ -32,6 +32,8 @@ contextBridge.exposeInMainWorld('chibi', {
   onWear: (fn) => ipcRenderer.on('wear', (_e, id, w, slot) => fn(id, w, slot)),
   tally: (o) => ipcRenderer.send('tally', o),
   best: (s) => ipcRenderer.send('best', s),
+  nho: (id, viec) => ipcRenderer.send('nho', id, viec),
+  onNho: (fn) => ipcRenderer.on('nho', (_e, l) => fn(l)),
   onTroi: (fn) => ipcRenderer.on('troi', (_e, t) => fn(t)),
   onConfig: (fn) => ipcRenderer.on('config', (_e, c) => fn(c))
 });
@@ -39,6 +41,7 @@ contextBridge.exposeInMainWorld('chibiMenu', {
   send: (type, v) => ipcRenderer.send('menu', type, v),
   onData: (fn) => ipcRenderer.on('menu:data', (_e, d) => fn(d)),
   onTroi: (fn) => ipcRenderer.on('menu:troi', (_e, d) => fn(d)),
+  onNho: (fn) => ipcRenderer.on('menu:nho', (_e, l) => fn(l)),
   onNoi: (fn) => ipcRenderer.on('menu:noi', (_e, d) => fn(d)),
   onFits: (fn) => ipcRenderer.on('tu', (_e, l) => fn(l)),
   onOpen: (fn) => ipcRenderer.on('menu:open', (_e, d) => fn(d))

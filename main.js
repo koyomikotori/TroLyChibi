@@ -56,7 +56,8 @@ const DEFAULTS = {
   nhinCung: true,       // ngồi xem cùng khi bạn gõ phím hoặc chơi game
   xoaNen: true,         // tự xoá nền một màu của ảnh
   nhacNghiMoiPhut: 45,  // 0 = tắt
-  baoGio: true
+  baoGio: true,
+  quanTam: true         // nhắc ngủ khi khuya, báo khi pin yếu
 };
 
 function readJson(file, fallback) {
@@ -185,6 +186,14 @@ function checkSet(id) { // lần đầu mặc đủ một bộ thì được th�
 function wearOf(id) { const w = aff.mac[id] || {}, o = {}; for (const s of Object.keys(SLOTS)) if (WEAR[w[s]] && WEAR[w[s]].slot === s && owns(w[s], id)) o[s] = w[s]; return o; }
 if (aff.daChao === undefined) aff.daChao = Object.keys(aff.diem || {}).length > 0; // ai chơi từ trước thì khỏi chào lại
 const cast = () => [cfg.nhanVat, ...cfg.banDongHanh.filter((id) => id !== cfg.nhanVat && allChars().some((c) => c.id === id))]; // những ai đang có mặt
+/* ---- Giấy nhớ và ngày gặp gần nhất ---- */
+if (!Array.isArray(aff.dan)) aff.dan = []; aff.dan = aff.dan.filter((k) => k && typeof k.chu === 'string' && Number.isFinite(k.luc) && Number.isFinite(k.id));
+const danDue = () => aff.dan.filter((k) => k.luc <= Date.now());
+let vang = 0; { const d = (t) => { const q = new Date(t); return Date.UTC(q.getFullYear(), q.getMonth(), q.getDate()) / 864e5; }; if (Number.isFinite(aff.lanCuoi)) vang = Math.max(0, Math.min(999, d(Date.now()) - d(aff.lanCuoi))); }
+const gapNhau = () => { aff.lanCuoi = Date.now(); lateAff(); };
+function sendDan() { if (alive(panel) && panel.isVisible()) panel.webContents.send('menu:nho', aff.dan); }
+function themDan(v) { const chu = String((v && v.chu) || '').replace(/\s+/g, ' ').trim().slice(0, 120), luc = +(v && v.luc); if (!chu || !Number.isFinite(luc) || luc > Date.now() + 366 * 864e5 || aff.dan.length >= 12) return; aff.dan.push({ id: Math.max(0, ...aff.dan.map((k) => k.id)) + 1, chu, luc: Math.round(luc) }); aff.dan.sort((a, b) => a.luc - b.luc); saveAff(); sendDan(); }
+function xongDan(id, viec) { const k = aff.dan.find((q) => q.id === id); if (!k) return; if (viec === 'hoan') k.luc = Date.now() + 600000; else aff.dan = aff.dan.filter((q) => q !== k); saveAff(); sendDan(); }
 /* ---- Thời tiết thật ---- */
 let troi = null, troiLoi = false, troiHen = null, troiLan = 0;
 const troiNow = () => (cfg.noiO && troi && Date.now() - troi.luc < 5400000 ? troi : null); // quá 90 phút thì coi như không biết
@@ -408,7 +417,7 @@ function openMenu() {
   panel.webContents.send('menu:open', menuData()); if (alive(win)) win.webContents.send('mo');
 }
 function menuData() {
-  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), noi: { noiO: cfg.noiO, troi: troiNow(), loi: troiLoi }, dang: (box && box.dang) || [], soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: isDrawn(id) })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
+  return { may: { doc: !!reader, tren: topFixes, win: process.platform === 'win32' }, luu: bak.list().slice(0, 14), ngay: daily(), noi: { noiO: cfg.noiO, troi: troiNow(), loi: troiLoi }, dang: (box && box.dang) || [], dan: aff.dan, soNgay: +aff.soNgay || 0, sao: aff.sao, owned: haveAll(), tuLoi: fits.err, bag: aff.tui, moc: aff.moc, bo: aff.bo, vo: aff.vo, ca: aff.ca, chiSo: aff.chiSo, cast: cast(), cfg, chars: allChars().map(({ id, label }) => ({ id, label, pts: +aff.diem[id] || 0, bac: bondOf(id), own: ownList(id), wear: wearOf(id), drawn: isDrawn(id) })), focus: (box && box.focus) || 0, food: !!(box && box.food), windows: !!reader, login: canLogin() ? app.getLoginItemSettings().openAtLogin : null };
 }
 function placePanel(h, fresh) {
   const s = cfg.viTriMenu, keep = s && Number.isFinite(s.x) && Number.isFinite(s.y), b = panel.getBounds();
@@ -441,13 +450,15 @@ const VALID = {
   amNhac: (v) => Number.isFinite(v) && v >= 0 && v <= 1, lapNhac: (v) => ['ke', 'mot', 'tron'].includes(v),
   sinhNhat: (v) => v === '' || (/^\d{1,2}\/\d{1,2}$/.test(v) && (([d, m]) => m >= 1 && m <= 12 && d >= 1 && d <= new Date(2024, m, 0).getDate())(v.split('/').map(Number))),
   chieuCao: (v) => v >= 120 && v <= 420, tocDo: (v) => v >= 20 && v <= 200, amLuong: (v) => v >= 0 && v <= 1, nhacNghiMoiPhut: (v) => v >= 0 && v <= 600,
-  giong: (v) => ['liulo', 'liulo-viet', 'file', 'tat'].includes(v), dungYen: (v) => typeof v === 'boolean', baoGio: (v) => typeof v === 'boolean', cuaSo: (v) => typeof v === 'boolean', nhinCung: (v) => typeof v === 'boolean', anhNhinSangTrai: (v) => typeof v === 'boolean'
+  giong: (v) => ['liulo', 'liulo-viet', 'file', 'tat'].includes(v), dungYen: (v) => typeof v === 'boolean', baoGio: (v) => typeof v === 'boolean', quanTam: (v) => typeof v === 'boolean', cuaSo: (v) => typeof v === 'boolean', nhinCung: (v) => typeof v === 'boolean', anhNhinSangTrai: (v) => typeof v === 'boolean'
 };
 function onMenu(type, v) {
   if (type === 'size') sizePanel(v);
   else if (['grab', 'drag', 'drop', 'home'].includes(type)) dragPanel(type);
   else if (type === 'act') { closePanel(); const a = Array.isArray(v) ? v : [v]; if (a[0] === 'photo') { openPhoto(); return; } win.webContents.send('act', a[0], a[1]); }
   else if (type === 'timnoi') { const q = String(v || ''); meteo.tim(q).then((l) => ({ q, l }), () => ({ q, loi: true })).then((r) => { if (alive(panel)) panel.webContents.send('menu:noi', r); }); }
+  else if (type === 'nho') themDan(v);
+  else if (type === 'nhobo') xongDan(v, 'xong');
   else if (type === 'try') win.webContents.send('act', 'voice');
   else if (type === 'restore') restore(v);
   else if (type === 'char') { if (allChars().some((c) => c.id === v)) pickChar(v); }
@@ -508,7 +519,7 @@ if (!app.requestSingleInstanceLock()) {
 
     ipcMain.handle('tu', () => fits.list);
     ipcMain.handle('load', () => ({
-      troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
+      nho: danDue(), vang: ((v) => { vang = 0; return v; })(vang), troi: troiNow(), moi: !aff.daChao, ca: aff.ca, trum: +aff.chiSo.cau_trum || 0, cfg, le: aff.le && typeof aff.le === 'object' ? aff.le : {}, chars: cast().map(charData), best: +aff.kyLucChoAn || 0, tally: aff.duoiBat && Number.isFinite(aff.duoiBat.ban) && Number.isFinite(aff.duoiBat.npc) ? aff.duoiBat : null, world: worldNow, ...loadTexts(), sounds: loadDir(DIR_SND, 'audio')
     }));
     session.defaultSession.setSpellCheckerEnabled(false); session.defaultSession.setSpellCheckerLanguages([]);
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true })); // giao diện không được ra mạng; chỉ thoitiet.js được, khi đã chọn thành phố
@@ -549,7 +560,8 @@ if (!app.requestSingleInstanceLock()) {
     });
     ipcMain.on('menu', (_e, type, v) => onMenu(type, v));
 
-    createWindow(); createPanel(); setTimeout(hoiTroi, 4000);
+    createWindow(); createPanel(); setTimeout(hoiTroi, 4000); setTimeout(gapNhau, 5000); setInterval(gapNhau, 600000); setInterval(() => { const l = danDue(); if (l.length && alive(win)) win.webContents.send('nho', l); }, 5000);
+    ipcMain.on('nho', (_e, id, viec) => xongDan(id, viec));
     if (restored) { saveAff(); setTimeout(() => { if (alive(win)) win.webContents.send('mark', { bond: true, back: true, title: 'Đã lấy lại dữ liệu', text: `Dùng bản sao lưu ${new Date(restored).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}` }); }, 9000); }
     setTimeout(backup, 20000); setInterval(backup, 600000);
     setInterval(tick, 16); setInterval(tickWorld, 250); setTimeout(checkMarks, 9000); setTimeout(() => cast().forEach(checkBond), 10000);

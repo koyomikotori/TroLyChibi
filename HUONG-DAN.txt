@@ -44,6 +44,16 @@ CHƠI CÙNG
                    Gọi ngay: menu -> NPC -> Cả nhóm.
   Vở diễn chung  : cho hai NPC mặc đúng cặp bộ (xem ở menu -> Sưu tập) thì hai bạn diễn với nhau.
                    Muốn xem lại: menu -> NPC -> Diễn.
+  Chọc má        : bấm vào mặt. Chọc nhiều quá thì NPC phụng phịu.
+  Cù lét         : rê chuột qua lại thật nhanh trên bụng.
+  Nắm tay        : menu -> Chơi -> Nắm tay, rồi giữ chuột vào bàn tay NPC. Lắc lên xuống để bắt tay,
+                   kéo sang bên để dắt đi.
+  Đập tay        : menu -> Chơi -> Đập tay, bấm trúng bàn tay ba lần, càng lúc càng nhanh.
+  Oẳn tù tì      : menu -> Chơi -> Oẳn tù tì, ai thắng hai lượt trước thì thắng. Mỗi NPC có một thói quen.
+                   Các bạn cũng lâu lâu tự rủ bạn nắm tay, đập tay.
+  Dặn nhắc việc  : cuối thẻ Chơi. Ghi việc, chọn giờ, tới lúc đó NPC đưa giấy nhớ ra.
+                   Phải mở ứng dụng thì mới nhắc được; lỡ giờ thì lần mở sau NPC đưa bù.
+  Để ý tới bạn   : nhắc ngủ khi khuya, báo pin yếu (máy tính xách tay). Tắt trong Cài đặt.
   Thời tiết      : thỉnh thoảng có mưa, tuyết, lá rơi, hoa bay quanh NPC khoảng một phút.
                    Gọi thử hoặc tắt hẳn: menu -> Cài đặt. Bấm lại nút đang sáng thì tạnh.
                    Muốn theo thời tiết thật: gõ tên thành phố ở mục Thời tiết rồi chọn nơi của bạn.

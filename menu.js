@@ -48,7 +48,15 @@ function renderNoi() {
 }
 chibiMenu.onTroi((n) => { if (!D || noiL || document.activeElement === $('noi').querySelector('input')) return; D.noi = n; renderNoi(); size(); });
 chibiMenu.onNoi((r) => { if (r.q !== noiGo) return; noiL = r.l && r.l.length ? r.l : null; noiMsg = r.loi ? 'Không kết nối được mạng. Thử lại sau nhé.' : noiL ? 'Bấm vào nơi của bạn.' : 'Không thấy nơi này. Thử gõ không dấu hoặc tên thành phố lớn gần đó.'; renderNoi(); size(); });
+{ // giấy nhớ
+  const MOC = [[5, '5 phút nữa'], [10, '10 phút nữa'], [15, '15 phút nữa'], [30, '30 phút nữa'], [60, '1 tiếng nữa'], [120, '2 tiếng nữa'], [0, 'Vào lúc…']], hm = (d) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  $('nhot').replaceChildren(...MOC.map(([v, l]) => text(el('option', { value: v }), l))); $('nhot').value = 15; $('nhot').onchange = () => { const o = $('nhot').value === '0'; $('nhog').hidden = !o; if (o && !$('nhog').value) $('nhog').value = hm(new Date(Date.now() + 3600000)); size(); };
+  $('nhof').onsubmit = (e) => { e.preventDefault(); const chu = $('nhoc').value.trim(); if (!chu) { $('nhoc').focus(); return; } let luc = Date.now() + $('nhot').value * 60000; if ($('nhot').value === '0') { const m = /^(\d\d):(\d\d)/.exec($('nhog').value); if (!m) { $('nhog').focus(); return; } const d = new Date(); d.setHours(+m[1], +m[2], 0, 0); if (d <= Date.now()) d.setDate(d.getDate() + 1); luc = +d; } $('nhoc').value = ''; chibiMenu.send('nho', { chu, luc }); };
+  window.renderNho = () => { const l = D.dan || [], full = l.length >= 12; $('nhof').querySelector('button').disabled = full; $('nhol').replaceChildren(...l.map((k) => { const d = new Date(k.luc), r = el('div', { class: 'bday' }), s = el('span', {}, '<b></b> '); s.firstChild.textContent = d.toDateString() === new Date().toDateString() ? hm(d) : `${hm(d)} ngày ${d.getDate()}/${d.getMonth() + 1}`; s.append(k.chu); r.append(s, text(el('button', { on: ['click', () => chibiMenu.send('nhobo', k.id)] }), 'Bỏ')); return r; }), ...(full ? [text(el('p', { class: 'hint' }), 'Đã đủ 12 tờ, bỏ bớt mới dặn thêm được.')] : [])); };
+  chibiMenu.onNho((l) => { if (!D) return; D.dan = l; renderNho(); size(); });
+}
 function render() {
+  renderNho(); $('voiban').replaceChildren(...[['tay', 'Nắm tay'], ['dap', 'Đập tay'], ['oan', 'Oẳn tù tì']].map(([a, label]) => text(el('button', { ...dang('ban_' + a), on: ['click', () => chibiMenu.send('act', ['ban', a])] }), label)));
   const cur = D.chars.find((c) => c.id === D.cfg.nhanVat) || D.chars[0];
   $('name').textContent = cur.label;
   const pts = cur.pts, lv = LEVELS.reduce((k, l, i) => (pts >= l[1] ? i : k), 0), nx = LEVELS[lv + 1], from = LEVELS[lv][1];
@@ -83,7 +91,7 @@ function render() {
     if (key === 'amLuong') inp.addEventListener('change', () => chibiMenu.send('try'));
     row.append(text(el('span', {}), label), inp, out); return row;
   }));
-  const togs = [['dungYen', 'Đứng yên một chỗ'], ['baoGio', 'Báo khi sang giờ mới'], ['thoiTiet', 'Thỉnh thoảng có mưa, tuyết, lá rơi']];
+  const togs = [['dungYen', 'Đứng yên một chỗ'], ['baoGio', 'Báo khi sang giờ mới'], ['thoiTiet', 'Thỉnh thoảng có mưa, tuyết, lá rơi'], ['quanTam', 'Nhắc ngủ khi khuya, báo pin yếu']];
   if (D.windows) togs.push(['cuaSo', 'Leo lên cửa sổ đang mở']);
   togs.push(['nhinCung', 'Xem cùng khi gõ phím, chơi game']);
   if (String(D.cfg.nhanVat).startsWith('anh')) togs.push(['anhNhinSangTrai', 'Ảnh gốc nhìn sang trái']);
@@ -183,4 +191,4 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') chibiMenu.send('do'
   bar.addEventListener('pointerup', drop); bar.addEventListener('pointercancel', drop);
   bar.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) chibiMenu.send('home'); });
 }
-chibiMenu.onOpen((d) => { D = d; tab = 'play'; pickLv = false; const p = $('panel'); p.style.animation = 'none'; render(); showTab('play'); void p.offsetWidth; p.style.animation = ''; });
+chibiMenu.onOpen((d) => { document.documentElement.style.setProperty('--cao', Math.max(260, screen.availHeight - 160) + 'px'); D = d; tab = 'play'; pickLv = false; const p = $('panel'); p.style.animation = 'none'; render(); showTab('play'); void p.offsetWidth; p.style.animation = ''; });
