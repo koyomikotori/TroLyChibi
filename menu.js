@@ -199,7 +199,7 @@ function renderMarks() {
   $('bag').replaceChildren(...ids.map((k) => { const n = D.bag[k] || 0, e = el('div', { class: n ? '' : 'none', title: n ? ITEMS.BAG[k][0] : '???' }, `<svg viewBox="0 0 48 48" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${ITEMS.BAG[k][1]}</svg>`); if (n > 1) e.append(text(el('i', {}), '×' + n)); return e; }));
 }
 chibi.fits().then((l) => { ITEMS.nap(l); if (D) renderShop(); }); chibiMenu.onFits((l) => { ITEMS.nap(l); if (D) renderShop(); });
-chibiMenu.onData((d) => { D = d; renderDay(); renderShop(); renderMarks(); size(); });
+chibiMenu.onData((d) => { D = d; if (d.doiNguoi) { const cu = ['play', 'who', 'shop', 'col', 'set'].map((k) => [$(k), $(k).scrollTop]); render(); for (const [e, y] of cu) e.scrollTop = y; return; } renderDay(); renderShop(); renderMarks(); size(); });
 document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 document.querySelectorAll('[data-do]').forEach((b) => b.addEventListener('click', () => chibiMenu.send('do', b.dataset.do)));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') chibiMenu.send('do', 'close'); });

@@ -224,9 +224,10 @@ function macVo(id, vai) { // ai đóng vai gì: chọn đồ cho từng vai từ
 }
 function toggleMate(id) { // thả thêm hoặc cho về, không cần nạp lại
   const l = cfg.banDongHanh; if (l.includes(id)) cfg.banDongHanh = l.filter((k) => k !== id); else if (id !== cfg.nhanVat && l.length < 3) cfg.banDongHanh = [...l, id]; else return;
-  saveCfg(); refreshTray(); win.webContents.send('cast', cast());
+  saveCfg(); refreshTray(); win.webContents.send('cast', cast()); menuMoi();
 }
-function pickChar(id) { cfg.banDongHanh = cfg.banDongHanh.map((k) => (k === id ? cfg.nhanVat : k)); cfg.nhanVat = id; saveCfg(); refreshTray(); win.webContents.reload(); }
+function menuMoi() { if (alive(panel) && panel.isVisible()) panel.webContents.send('menu:data', { ...menuData(), doiNguoi: true }); } // đổi người trong lúc menu đang mở: vẽ lại hết, khỏi tắt mở lại
+function pickChar(id) { cfg.banDongHanh = cfg.banDongHanh.map((k) => (k === id ? cfg.nhanVat : k)); cfg.nhanVat = id; saveCfg(); refreshTray(); if (box) box.dang = []; win.webContents.reload(); menuMoi(); }
 
 // Không để Windows coi cửa sổ là "bị che" rồi ngừng vẽ
 app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion'); for (const k of ['disable-component-update', 'disable-background-networking', 'disable-domain-reliability', 'no-pings']) app.commandLine.appendSwitch(k); app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND'); app.commandLine.appendSwitch('no-proxy-server'); // lõi trình duyệt không được tự gọi ra mạng
