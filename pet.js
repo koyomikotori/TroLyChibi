@@ -59,7 +59,7 @@ class Pet {
     }
     let line = clip && texts.theoFile && texts.theoFile[clip.name];
     if (!line && ls.length) line = pick(ls);
-    if (line) for (const k in vars) line = line.replaceAll(`{${k}}`, vars[k]);
+    if (line) for (const k in vars) line = line.replaceAll(`{${k}}`, (_, at, all) => { const v = String(vars[k]); return /^[^\p{L}\p{N}]*$|[^.][.!?]\s+$/u.test(all.slice(0, at)) ? v.charAt(0).toUpperCase() + v.slice(1) : v; }); // đứng đầu câu thì viết hoa
     this.speak(line, event, clip);
   }
   speak(line, event, clip) {
