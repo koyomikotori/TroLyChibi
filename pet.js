@@ -278,7 +278,7 @@ class Pet {
 
   step(dt) {
     const st = this.state, lying = st === 'splat' && !(this.art.isImage && this.art.own('te'));
-    if (st === 'hunt') this.rot = approach(this.rot, clampTo(this.vy / 900, -1, 1) * 22, 6, dt); else if (st !== 'fly') this.rot = approach(this.rot, lying ? (this.rot >= 0 ? 88 : -88) : 0, lying ? 16 : 11, dt);
+    if (st === 'hunt') this.rot = approach(this.rot, clampTo(this.vy / 900, -1, 1) * 22, 6, dt); else if (st !== 'fly') this.rot = approach(this.rot, lying ? (this.rot >= 0 ? 88 : -88) : this.nghieng || 0, lying ? 16 : 11, dt);
     this.lie = approach(this.lie, lying ? 1 : 0, lying ? 16 : 11, dt); this.swing = approach(this.swing, 0, 5, dt); this.open = approach(this.open, 0, 6, dt);
     if (this.stone) { if (T < this.stone && !['drag', 'fly', 'fall', 'getup'].includes(st) && !playing()) return; this.stone = 0; this.root.style.filter = ''; emit('dust', 6, this.x, this.y - this.H * 0.4, this.H * 0.3); if (st === 'idle' && !this.stay) this.set('stretch', 2.4); if (CALM.includes(st)) this.say('hetda', {}, false); }
     if (st === 'drag') return;
@@ -420,7 +420,7 @@ class Pet {
     const peek = st === 'watch' && (T > this.peekAt || u < 0.5), back = st === 'watch' ? !peek : st === 'sulk' && u % 9 < 7.5;
     if (back !== this.back) { this.back = back; this.turnAt = T; }
     const toUser = this.talking() && !this.script && ['sit', 'ledge', 'read'].includes(st); // nói với bạn thì quay ra nhìn bạn
-    this.side = !toUser && (st === 'duel' || (st === 'cau' && (this.cauPose || 'cau') === 'cau') || (st === 'bo' && (this.boPose || ['rung', 'danh', 'do', 'cao', 'ne', 'chayda'].includes(this.boAct) || (this.boAct === 'taysung' && u > 3.9 && u < 5.8))) || (st === 'card' && this.cardSide) || (st === 'gather' && Math.abs(this.vx) > 60) || SIDE.includes(st) || (!!this.script && (st === 'idle' || st === 'reach')) || ((st === 'jump' || st === 'crouch') && Math.abs(st === 'jump' ? this.vx : this.jumpX || 0) > 60));
+    this.side = !toUser && !this.nhinThang && (st === 'duel' || (st === 'cau' && (this.cauPose || 'cau') === 'cau') || (st === 'bo' && (this.boPose || ['rung', 'danh', 'do', 'cao', 'ne', 'chayda'].includes(this.boAct) || (this.boAct === 'taysung' && u > 3.9 && u < 5.8))) || (st === 'card' && this.cardSide) || (st === 'gather' && Math.abs(this.vx) > 60) || SIDE.includes(st) || (!!this.script && (st === 'idle' || st === 'reach')) || ((st === 'jump' || st === 'crouch') && Math.abs(st === 'jump' ? this.vx : this.jumpX || 0) > 60));
     const env = { x: this.x * this.dir * 300 / h, y: (this.y + (this.dy || 0)) * 300 / h, rot: st === 'drag' || st === 'hang' ? this.swing * this.dir : this.rot };
     if (this.dir !== this.lastDir) { this.lastDir = this.dir; if (this.art.flip) this.art.flip(env); }
     const running = st === 'walk' && this.run || st === 'hunt', aloft = st === 'hunt' && this.y < FLOOR() - 6, q0 = this.hunt;

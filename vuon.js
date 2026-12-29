@@ -108,7 +108,7 @@ const vuon = {
   hai(i) {
     const q = this.d.o[i], c = this.loai(q), cm = this.so(this.co_(q)), n = this.ban(q), s = this.d.so[q.c] || [0, 0, 0], moi = cm > s[1]; this.d.so[q.c] = [s[0] + 1, Math.max(s[1], cm), s[2] + (q.dac === 'vang' ? 1 : 0)]; this.d.o[i] = null; const x = this.tam(i), y = FLOOR() - this.W * 0.9;
     flyEl(`<svg viewBox="-50 -130 100 150" width="${this.W * 1.12}">${VUON.ve(q.c, 2)}</svg>`, 'left:0;top:0', [{ transform: `translate(${x - this.W * 0.56}px, ${y - this.W * 0.6}px) scale(1)`, opacity: 1 }, { transform: `translate(${x - this.W * 0.56}px, ${y - this.W * 1.5}px) scale(1.15) rotate(6deg)`, opacity: 1, offset: 0.5 }, { transform: `translate(${x - this.W * 0.56}px, ${y - this.W * 1.9}px) scale(.4) rotate(20deg)`, opacity: 0 }], 1100);
-    wallet(n); if (q.dac === 'to') chibi.stat('vuon_to', 1); chibi.task('hai', 1); gunSound('go'); emit('star', q.dac ? 18 : 8, x, y, this.W * 0.5); emit('text', 1, x, y - 34, 4, `${c.ten} ${c.don} ${cm} cm${q.dac === 'vang' ? ', cây vàng!' : q.dac === 'to' ? ', khổng lồ!' : ''}`); emit('text', 1, x, y - 6, 4, `+${n} ★${moi && s[0] ? '  Kỷ lục mới!' : ''}`);
+    wallet(n); nha.them(q.c); if (q.dac === 'to') chibi.stat('vuon_to', 1); chibi.task('hai', 1); gunSound('go'); emit('star', q.dac ? 18 : 8, x, y, this.W * 0.5); emit('text', 1, x, y - 34, 4, `${c.ten} ${c.don} ${cm} cm${q.dac === 'vang' ? ', cây vàng!' : q.dac === 'to' ? ', khổng lồ!' : ''}`); emit('text', 1, x, y - 6, 4, `+${n} ★${moi && s[0] ? '  Kỷ lục mới!' : ''}`);
     const p = pets.find((k) => !BUSY.includes(k.state) && !k.script); if (p) p.say(q.dac === 'vang' ? 'vuonvang' : q.dac === 'to' ? 'vuonto' : 'vuonhai', { cay: c.ten.toLowerCase(), cm }, !!q.dac); this.luuNgay(); this.ve();
   },
 

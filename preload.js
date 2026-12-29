@@ -35,6 +35,8 @@ contextBridge.exposeInMainWorld('chibi', {
   nho: (id, viec) => ipcRenderer.send('nho', id, viec),
   vuon: (d) => ipcRenderer.send('vuon', d),
   vuonMua: (k, c) => ipcRenderer.invoke('vuon:mua', k, c),
+  nha: (d) => ipcRenderer.send('nha', d),
+  nhaMua: (k) => ipcRenderer.invoke('nha:mua', k),
   vuonSao: () => ipcRenderer.invoke('vuon:sao'),
   onVang: (fn) => ipcRenderer.on('vang', (_e, v) => fn(v)),
   onNho: (fn) => ipcRenderer.on('nho', (_e, l) => fn(l)),

@@ -18,11 +18,12 @@ const choi = {
   get R() { return clampTo(cfg.chieuCao * 0.13, 20, 40); },
   bat() { if (this.el) this.dong(); else this.mo(); },
   mo() {
-    if (this.el || vangMat) return; if (playing() || focus.on) stopGames(); const e = this.el = document.createElement('div'); e.className = 'tui'; document.body.append(e); const l = [...GOOD].sort(() => Math.random() - 0.5).slice(0, 3); this.o = [...l, pick(['ot', 'khoqua', 'hanh']), 'hoa', 'bong', 'luoc', 'khan']; this.ve();
+    if (this.el || vangMat) return; if (playing() || focus.on) stopGames(); const e = this.el = document.createElement('div'); e.className = 'tui'; document.body.append(e); const l = [...GOOD].sort(() => Math.random() - 0.5).slice(0, 3); this.o = [...l, pick(['ot', 'khoqua', 'hanh']), 'hoa', 'bong', 'luoc', 'khan']; this.xep(); this.ve();
     const p = pets[0], w = e.offsetWidth, h = e.offsetHeight; if (!this.noi) this.noi = { x: p ? p.x - w / 2 : innerWidth / 2, y: FLOOR() - cfg.chieuCao * 1.5 - h }; this.dat();
   },
   dat() { const e = this.el, w = e.offsetWidth, h = e.offsetHeight; this.noi.x = clampTo(this.noi.x, 6, Math.max(6, innerWidth - w - 6)); this.noi.y = clampTo(this.noi.y, 6, Math.max(6, FLOOR() - h - 6)); e.style.transform = `translate(${this.noi.x}px, ${this.noi.y}px)`; },
-  ve() { this.el.innerHTML = `<header><b>Túi đồ</b><em>${this.ky ? `Bóng: kỷ lục ${this.ky}` : ''}</em><span class="x">✕</span></header><div class="ds">${this.o.map((k, i) => `<div data-i="${i}" class="${k === 'bong' && this.bong ? 'het' : ''}">${doVe(k, 40)}<i>${DOCHOI[k] ? DOCHOI[k][0] : FOODS[k][0]}</i></div>`).join('')}</div><p>Kéo đồ thả vào tay các bạn. Lược, khăn thì chà qua lại trên đầu.</p>`; },
+  ve() { this.el.innerHTML = `<header><b>Túi đồ</b><em>${this.ky ? `Bóng: kỷ lục ${this.ky}` : ''}</em><span class="x">✕</span></header><div class="ds">${this.o.map((k, i) => `<div data-i="${i}" class="${k === 'bong' && this.bong ? 'het' : ''}">${doVe(k, 40)}<i>${DOCHOI[k] ? DOCHOI[k][0] : FOODS[k][0]}</i>${k.startsWith('m_') ? `<b class="so">${nha.d.mon[k.slice(2)]}</b>` : ''}</div>`).join('')}</div><p>Kéo đồ thả vào tay các bạn. Lược, khăn thì chà qua lại trên đầu.</p>`; },
+  xep() { const l = nha.d ? Object.keys(nha.d.mon).filter((k) => nha.d.mon[k] > 0 && MON[k]) : []; this.o = [...this.o.filter((k) => !k.startsWith('m_')), ...l.slice(0, 8).map((k) => 'm_' + k)]; }, // món đã nấu xếp dưới cùng
   dong() { if (this.el) { this.el.remove(); this.el = null; } if (this.cam) this.buong(true); this.catBong(); if (grab && grab.choi) grab = null; },
 
   /* ---- Chuột ---- */
@@ -60,10 +61,11 @@ const choi = {
   },
   nhan(c, p) {
     const H = p.H, e = c.el, m = c.m, het = () => e.remove(), ok = () => p.script === m && pets.includes(p), bay = (x, y, k, ms) => { const a = e.animate([{ transform: e.style.transform }, { transform: `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${k})` }], { duration: ms, easing: 'ease-in-out' }); e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${k})`; return a; }; m.cancel = () => { if (p.script === m) p.script = null; p.vui = false; het(); };
-    if (this.el) { if (!DOCHOI[c.id]) { const con = [...GOOD, 'ot', 'khoqua', 'hanh'].filter((k) => !this.o.includes(k)); this.o[c.i] = pick(con); } this.ve(); }
+    const mon = c.id.startsWith('m_') ? c.id.slice(2) : ''; if (mon) { if (!(nha.d.mon[mon] > 0)) { het(); this.tra(p, m); return; } }
+    if (this.el) { if (!DOCHOI[c.id] && !mon) { const con = [...GOOD, 'ot', 'khoqua', 'hanh'].filter((k) => !this.o.includes(k)); this.o[c.i] = pick(con); } this.ve(); }
     if (c.id === 'hoa') { bay(p.x + p.dir * H * 0.34, p.y - H * 0.42, 0.9, 200); p.handA = 88; p.vui = true; p.say('nhanhoa'); emit('heart', 6, p.x, p.y - H * 0.9, H * 0.3); this.thuong(p, 'hoa', 2); setTimeout(() => { if (!ok()) return; het(); this.tra(p, m, 'happy', 2); emit('petal', 6, p.x + p.dir * H * 0.3, p.y - H * 0.45, 14); }, 2600); return; }
-    p.no = (p.no || []).filter((t) => T - t < 240); if (p.no.length >= 5) { p.say('noroi'); p.set('idle', 2); bay(p.x + p.dir * H * 0.55, p.y - H * 0.2, 0.7, 300); setTimeout(het, 320); this.tra(p, m); return; } p.no.push(T);
-    bay(p.x + p.dir * H * 0.33, p.y - H * 0.42, 0.95, 160); setTimeout(() => { if (!ok()) return; const q = p.mouth(); p.handA = 140; bay(q.x + p.dir * H * 0.03, q.y, 0.35, 340); setTimeout(() => { if (!ok()) return; het(); p.set('chew'); emit('crumb', 5, q.x, q.y, 8); setTimeout(() => { if (!ok()) return; p.script = null; react(p, c.id, false); if (GOOD.includes(c.id)) { const t = TASTE[p.id] || TASTE.linhnhi; this.thuong(p, 'an', t.love.includes(c.id) ? 2 : 1); } }, 950); }, 350); }, 420);
+    p.no = (p.no || []).filter((t) => T - t < 240); if (p.no.length >= 5) { p.say('noroi'); p.set('idle', 2); bay(p.x + p.dir * H * 0.55, p.y - H * 0.2, 0.7, 300); setTimeout(het, 320); this.tra(p, m); return; } p.no.push(T); if (mon) { nha.d.mon[mon]--; nha.luu(); this.xep(); if (this.el) { this.ve(); this.dat(); } }
+    bay(p.x + p.dir * H * 0.33, p.y - H * 0.42, 0.95, 160); setTimeout(() => { if (!ok()) return; const q = p.mouth(); p.handA = 140; bay(q.x + p.dir * H * 0.03, q.y, 0.35, 340); setTimeout(() => { if (!ok()) return; het(); p.set('chew'); emit('crumb', 5, q.x, q.y, 8); setTimeout(() => { if (!ok()) return; p.script = null; if (mon) { p.set('yum', 2.6); p.say('monngon', { mon: FOODS[c.id][0] }); emit('heart', 9, p.x, p.y - p.ph * 0.9, p.H * 0.4); p.gain(MON[mon].tim); chibi.task('ngon', 1); return; } react(p, c.id, false); if (GOOD.includes(c.id)) { const t = TASTE[p.id] || TASTE.linhnhi; this.thuong(p, 'an', t.love.includes(c.id) ? 2 : 1); } }, 950); }, 350); }, 420);
   },
   thuong(p, k, n) { p.duocThuong = p.duocThuong || {}; if (T - (p.duocThuong[k] || -99) < 60) return; p.duocThuong[k] = T; p.gain(n); },
 

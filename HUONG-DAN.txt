@@ -70,6 +70,13 @@ CHƠI CÙNG
                    ăn nhiều, làm vườn thì lem mặt. Để lâu thì tự gọn lại.
   NPC rủ chơi    : lâu lâu NPC hỏi rủ, có nút nhận lời và nút Để sau. Từ chối không bị trừ gì, và NPC sẽ rủ
                    thưa hơn. Muốn tắt: Cài đặt -> Nhắc ngủ, báo pin yếu, rủ bạn chơi.
+  Đồ đặt         : menu -> Chơi -> Đồ đặt. Mua bằng sao, bày sát thanh taskbar, kéo để dời chỗ, cất đi rồi
+                   bày lại lúc nào cũng được. NPC tự tới ngồi ghế, đu xích đu, ngủ võng, cho cá ăn; trời mưa thì
+                   chạy vô lều. Bấm vào món đồ để gọi bạn gần nhất tới dùng. Đèn đường tự sáng lúc tối, bấm để
+                   bật tắt.
+  Nấu ăn         : cần Bếp lửa. Thu hoạch cây vẫn nhận sao như cũ, và chừa lại một phần trong kho. Bấm vào bếp để
+                   chọn món; trong lúc nấu, bấm vào nồi thì chín nhanh hơn. Món nấu xong nằm trong Túi đồ, kéo
+                   cho NPC ăn được nhiều thân thiết hơn món thường. Có 12 món, nấu món mới lần đầu được 10 sao.
   Chọc má        : bấm vào mặt. Chọc nhiều quá thì NPC phụng phịu.
   Cù lét         : rê chuột qua lại thật nhanh trên bụng.
   Bàn tay NPC    : rê chuột tới bàn tay, tay sáng lên là bấm được. Có NPC bằng ảnh thì menu -> Chơi hiện thêm nút.
