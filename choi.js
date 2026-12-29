@@ -77,7 +77,7 @@ const choi = {
   },
   xau(p, k, v) { if (!p.art.xau) return; p.xau = p.xau || { roi: 0, lem: 0 }; if (p.xau[k] === v) return; p.xau[k] = v; if (v) p.xauAt = T; p.art.xau(p.xau.roi, p.xau.lem); },
   soi() { // té, bị ném, ngủ dậy thì tóc rối; ăn nhiều, làm vườn thì lem mặt; để lâu tự gọn lại
-    for (const p of pets) { const st = p.state, cu = p.stCu; if (st !== cu) { p.stCu = st; if (cu === 'splat' || (cu === 'fly' && Math.random() < 0.5) || (cu === 'sleep' && T - (p.stTu || T) > 40 && Math.random() < 0.6)) this.xau(p, 'roi', 1); if (cu === 'chew' && (p.anN = (p.anN || 0) + 1) >= 3) { p.anN = 0; this.xau(p, 'lem', 1); } if (cu === 'bo' && p.boAct === 'nantuyet' && Math.random() < 0.5) this.xau(p, 'lem', 1); p.stTu = T; } if (p.xau && (p.xau.roi || p.xau.lem) && T - p.xauAt > 900) { this.xau(p, 'roi', 0); this.xau(p, 'lem', 0); } }
+    for (const p of pets) { const st = p.state, cu = p.stCu; if (st !== cu) { p.stCu = st; if (cu === 'splat' || (cu === 'fly' && Math.random() < 0.5) || (cu === 'sleep' && T - (p.stTu || T) > 40 && Math.random() < 0.6)) { this.xau(p, 'roi', 1); if (cu === 'sleep') { p.say('tocroi', {}, false); } } if (cu === 'chew' && (p.anN = (p.anN || 0) + 1) >= 3) { p.anN = 0; this.xau(p, 'lem', 1); } if (cu === 'bo' && p.boAct === 'nantuyet' && Math.random() < 0.5) this.xau(p, 'lem', 1); p.stTu = T; } if (p.xau && (p.xau.roi || p.xau.lem) && T - p.xauAt > 900) { this.xau(p, 'roi', 0); this.xau(p, 'lem', 0); } }
   },
 
   /* ---- Ném bóng ---- */
