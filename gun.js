@@ -89,7 +89,7 @@ const gun = {
     const u = this.k, hs = 150 * u; this.hol = { x: x + 100 * u, y: y + V - 92 * u, r: 66 * u }; this.pivot = { x: x + 262 * u, y: y + V + 4 * u };
     Object.assign(this.el.hol.style, { width: hs + 'px', transform: `translate(${25 * u}px, ${V - 160 * u}px)` }); Object.assign(this.el.ring.style, { width: 132 * u - 10 + 'px', height: 132 * u - 10 + 'px', left: 34 * u + 'px', top: V - 158 * u + 'px' });
     Object.assign(this.el.mine.style, { width: 90 * 2.9 * u + 'px', transformOrigin: `${30 * 2.9 * u}px ${30 * 2.9 * u}px` }); Object.assign(this.el.us.style, { left: '16px', top: '14px' });
-    $('hud').classList.add('on', 'gon'); this.enter();
+    $('hud').classList.add('on', 'hudsung'); this.enter();
   },
   inside(x, y) { const b = this.rect; return x > b[0] && x < b[2] && y > b[1] && y < b[3]; },
   holstered() { return Math.hypot(mouse.x - this.hol.x, mouse.y - this.hol.y) < this.hol.r; },
@@ -169,7 +169,7 @@ const gun = {
   },
   /* ---- Tính thưởng, dọn dẹp ---- */
   settle(full) { if (this.saved) return; this.saved = true; wallet(this.stars); if (this.won) { chibi.stat('sung_tran', this.won); chibi.stat('sung_thang', this.won); } if (full) { chibi.task('van', 'sung'); for (const p of pets) p.gain(3 + this.won); } },
-  close(then) { this.on = false; const p = this.npc; this.npc = null; if (p) this.release(p, then); for (const e of [this.stage, this.front]) if (e) e.remove(); this.stage = this.front = null; this.shots = []; $('big').classList.remove('on'); $('hud').classList.remove('on', 'gon'); },
+  close(then) { this.on = false; const p = this.npc; this.npc = null; if (p) this.release(p, then); for (const e of [this.stage, this.front]) if (e) e.remove(); this.stage = this.front = null; this.shots = []; $('big').classList.remove('on'); $('hud').classList.remove('on', 'hudsung'); },
   stop() { if (!this.on) return; this.settle(false); this.close('idle'); },
   count(s) { const b = $('big'); b.textContent = s; b.classList.toggle('on', !!s); },
   step(dt) {
@@ -209,7 +209,7 @@ const gun = {
     const o = this.rect, u = this.k, out = (f === 'fight' || f === 'bonus') && !inn, m = this.el.mine, x = this.pivot.x - o[0], y = this.pivot.y - o[1], S = 2.9 * u; this.kick = approach(this.kick, 0, 14, dt);
     m.style.display = out ? '' : 'none'; this.el.g.style.display = out ? 'none' : ''; this.el.ring.style.display = f === 'wait' || f === 'count' || ((f === 'fight' || f === 'bonus') && !this.ammo) ? '' : 'none'; this.el.ring.classList.toggle('go', f !== 'count' || !inn);
     if (out) { const a = Math.atan2(mouse.y - this.pivot.y, mouse.x - this.pivot.x) * 180 / Math.PI, left = Math.abs(a) > 90; m.style.transform = `translate(${x - 30 * S}px, ${y - 30 * S - 18 * u}px) rotate(${a - (left ? -1 : 1) * this.kick * 26}deg) scaleY(${left ? -1 : 1})`; }
-    this.el.them.style.display = ['bonus', 'rest', 'champ'].includes(f) ? 'none' : '';
+    this.el.them.style.display = ['bonus', 'rest', 'champ', 'chon'].includes(f) ? 'none' : '';
     this.el.cl.setAttribute('transform', `translate(${Math.sin(T * 0.05) * 60} 0)`); const wx = (T * 95) % 1900 - 200; this.el.weed.setAttribute('transform', `translate(${wx} ${478 - Math.abs(Math.sin(T * 3.4)) * 26}) rotate(${T * 190})`);
   }
 };

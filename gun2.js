@@ -60,11 +60,11 @@ Object.assign(gun, {
 
   /* ---- Chọn bản đồ ---- */
   choose() {
-    this.phase = 'chon'; this.sky(0); const c = this.el.chon = document.createElement('div'); c.className = 'chon'; c.innerHTML = '<h3>Chọn nơi thách đấu</h3><div></div>'; this.front.append(c); this.front.classList.add('chonsung'); this.el.us.style.display = this.el.who.style.display = 'none';
+    this.phase = 'chon'; this.sky(0); const c = this.el.chon = document.createElement('div'); c.className = 'chon'; c.innerHTML = '<h3>Chọn nơi thách đấu</h3><div></div>'; this.front.append(c); this.front.classList.add('chonsung'); this.el.us.style.display = this.oten().style.display = 'none';
     c.lastChild.append(...MAN.map((m, i) => { const e = document.createElement('div'), mo = this.moDuoc(i); e.className = 'cho' + (mo ? '' : ' khoa'); e.dataset.i = i; e.style.background = `linear-gradient(${m.nen})`; e.innerHTML = `<div class="bia">${Array.from({ length: m.so }, () => `<svg viewBox="0 0 60 92" stroke="${GO}" stroke-width="3.600" stroke-linejoin="round"><path d="M8 92 V58 Q8 42 30 42 Q52 42 52 58 V92Z" fill="${['#c8373c', '#5a4a7a', '#4f7f5c'][i % 3]}"/><path d="M14 30 Q14 14 30 14 Q46 14 46 30 Q46 46 30 46 Q14 46 14 30Z" fill="#ffe3cf"/><path d="M13 32 Q30 42 47 32 L44 44 Q30 50 16 44Z" fill="#c2343a"/><path d="M4 20 Q30 28 56 20 L46 14 Q44 0 30 4 Q16 0 14 14Z" fill="#8a5a3c"/><path d="M23 29 v3 M37 29 v3" stroke-width="5" stroke-linecap="round"/></svg>`).join('')}</div><b></b><small></small>`; e.querySelector('b').textContent = m.ten; e.querySelector('small').textContent = mo ? m.mo : i === 1 ? 'Qua 4 trận ở thị trấn để mở' : 'Thắng bản đồ trước để mở'; return e; }));
   },
   chonMan(i) {
-    if (!this.moDuoc(i)) { gunSound('click'); return; } gunSound('go'); this.dangChon = false; this.el.us.style.display = this.el.who.style.display = ''; this.el.chon.remove(); this.front.classList.remove('chonsung'); this.man = i; this.round = 0; if (!i) { this.enter(); return; }
+    if (!this.moDuoc(i)) { gunSound('click'); return; } gunSound('go'); this.dangChon = false; this.el.us.style.display = this.oten().style.display = ''; this.el.chon.remove(); this.front.classList.remove('chonsung'); this.man = i; this.round = 0; if (!i) { this.enter(); return; }
     const m = MAN[i]; this.stage.innerHTML = m.canh; this.stage.querySelectorAll('[data-t]').forEach((e) => { this.el[e.dataset.t] = e; }); this.front.firstChild.innerHTML = ''; this.quay = 0;
     const t = this.el.tim = document.createElement('div'); t.className = 'tim'; this.el.us.prepend(t); const n = this.el.nup = document.createElement('div'), u = this.k; n.innerHTML = `<svg viewBox="-110 -190 420 200" width="${420 * u}" stroke="${GO}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-100 10 V-150 H290 V10Z" fill="#b9814e"/><path d="M-106 -162 H296 V-138 H-106Z" fill="#8f5f3a"/><path d="M0 -138 V10 M96 -138 V10 M192 -138 V10" stroke-width="4" opacity=".5"/><path d="M-90 -128 L280 0 M280 -128 L-90 0" stroke="#8f5f3a" stroke-width="13" opacity=".55"/></svg>`; this.put(n); this.nupY = 1; this.vaoTran();
   },
@@ -83,6 +83,7 @@ Object.assign(gun, {
     this.npc = this.doi[0].p; Object.assign(this, { phase: 'intro', at: T + 1.7, ammo: GUN_AMMO, hatOn: true, cool: 0, tim: this.round ? this.tim : 3, dinh: 0, khoaBan: 0, lien: 0, ha: 0, prop: null, cap: null }); this.load(); this.veTim(); this.el.nup.style.display = lv.nup ? '' : 'none'; this.el.who.textContent = lv.trum ? 'Tướng cướp trăng đỏ' : `Còn ${lv.n} tay súng`; const noi = pick(this.doi).p; noi.say(lv.trum ? 'sungtrum' : 'sungnhom', {}, false);
     
   },
+  oten() { const e = this.el.who; return e.parentNode === this.front ? e : e.parentNode; },
   X_(x) { return this.rect[0] + x * this.k; },
   veTim() { this.el.tim.innerHTML = [0, 1, 2].map((i) => TIMSUNG(i < this.tim)).join(''); },
   veMau(f) { f.bar.innerHTML = f.max > 1 && f.hp > 0 ? Array.from({ length: f.max }, (_, i) => `<i class="${i < f.hp ? '' : 'no'}"></i>`).join('') : ''; f.bar.classList.toggle('trum', !!f.trum); },
