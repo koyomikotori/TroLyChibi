@@ -13,16 +13,22 @@ const ruKieu = {
 };
 const doVe = (k, z) => `<svg viewBox="0 0 48 48" width="${z}" height="${z}" style="display:block"><g ${VK}>${(DOCHOI[k] || FOODS[k])[1]}</g></svg>`;
 
+const THE = [['tui', 'Túi đồ'], ['do', 'Đồ đặt'], ['thu', 'Thú cưng']], theDau = (on, r) => `<header>${THE.map(([k, t]) => `<b class="tab ${k === on ? 'on' : ''}" data-t="${k}">${t}</b>`).join('')}<em>${r}</em><span class="x">✕</span></header>`; // một bảng, ba thẻ
+
 const choi = {
   el: null, o: [], cam: null, bong: null, ky: 0, rot: null, ru: null, ruAt: 900, ruHoan: 1, noi: null,
   get R() { return clampTo(cfg.chieuCao * 0.13, 20, 40); },
-  bat() { if (this.el) this.dong(); else this.mo(); },
+  bat() { if (nha.bang && nha.bang.loai !== 'bep') { nha.dong(); this.catBong(); } else if (this.el) this.dong(); else { nha.dong(); this.mo(); } },
+  async sangThe(k) { // đổi thẻ: bảng giữ nguyên chỗ, canh theo mép dưới
+    const e = this.el || (nha.bang && nha.bang.el); if (!e) return; const r = e.getBoundingClientRect(); gunSound('tick'); if (k === 'tui') { nha.dong(); this.noi = { x: r.left, y: r.bottom }; this.mo(); if (this.el) { this.noi.y = r.bottom - this.el.offsetHeight; this.dat(); } return; }
+    if (nha.bang) nha.dong(); await nha.mo(k, { x: r.left, day: r.bottom }); if (this.el && nha.bang) { this.el.remove(); this.el = null; }
+  },
   mo() {
     if (this.el || vangMat) return; if (playing() || focus.on) stopGames(); const e = this.el = document.createElement('div'); e.className = 'tui'; document.body.append(e); const l = [...GOOD].sort(() => Math.random() - 0.5).slice(0, 3); this.o = [...l, pick(['ot', 'khoqua', 'hanh']), 'hoa', 'bong', 'luoc', 'khan']; this.xep(); this.ve();
     const p = pets[0], w = e.offsetWidth, h = e.offsetHeight; if (!this.noi) this.noi = { x: p ? p.x - w / 2 : innerWidth / 2, y: FLOOR() - cfg.chieuCao * 1.5 - h }; this.dat();
   },
   dat() { const e = this.el, w = e.offsetWidth, h = e.offsetHeight; this.noi.x = clampTo(this.noi.x, 6, Math.max(6, innerWidth - w - 6)); this.noi.y = clampTo(this.noi.y, 6, Math.max(6, FLOOR() - h - 6)); e.style.transform = `translate(${this.noi.x}px, ${this.noi.y}px)`; },
-  ve() { this.el.innerHTML = `<header><b>Túi đồ</b><em>${this.ky ? `Bóng: kỷ lục ${this.ky}` : ''}</em><span class="x">✕</span></header><div class="ds">${this.o.map((k, i) => `<div data-i="${i}" class="${k === 'bong' && this.bong ? 'het' : ''}">${doVe(k, 40)}<i>${DOCHOI[k] ? DOCHOI[k][0] : FOODS[k][0]}</i>${k.startsWith('m_') ? `<b class="so">${nha.d.mon[k.slice(2)]}</b>` : ''}</div>`).join('')}</div><p>Kéo đồ thả vào tay các bạn. Lược, khăn thì chà qua lại trên đầu.</p>`; },
+  ve() { this.el.innerHTML = theDau('tui', this.ky ? `Bóng: ${this.ky}` : '') + `<div class="ds">${this.o.map((k, i) => `<div data-i="${i}" class="${k === 'bong' && this.bong ? 'het' : ''}">${doVe(k, 40)}<i>${DOCHOI[k] ? DOCHOI[k][0] : FOODS[k][0]}</i>${k.startsWith('m_') ? `<b class="so">${nha.d.mon[k.slice(2)]}</b>` : ''}</div>`).join('')}</div><p>Kéo đồ thả vào tay các bạn. Lược, khăn thì chà qua lại trên đầu.</p>`; },
   xep() { const l = nha.d ? Object.keys(nha.d.mon).filter((k) => nha.d.mon[k] > 0 && MON[k]) : []; this.o = [...this.o.filter((k) => !k.startsWith('m_')), ...l.slice(0, 8).map((k) => 'm_' + k)]; }, // món đã nấu xếp dưới cùng
   dong() { if (this.el) { this.el.remove(); this.el = null; } if (this.cam) this.buong(true); this.catBong(); if (grab && grab.choi) grab = null; },
 
@@ -32,6 +38,7 @@ const choi = {
   down(x, y) {
     const k = this.at(x, y); if (!k) return false; if (k === 'ru') { const b = [...this.ru.el.querySelectorAll('[data-r]')].find((q) => inEl(q, x, y, 2)); if (b) this.dap(b.dataset.r === 'co'); return true; }
     if (k === 'bong') { this.chop(); return true; } if (inEl(this.el.querySelector('.x'), x, y, 4)) { this.dong(); return true; }
+    const tb = [...this.el.querySelectorAll('[data-t]')].find((q) => inEl(q, x, y)); if (tb) { if (tb.dataset.t !== 'tui') this.sangThe(tb.dataset.t); return true; }
     const c = [...this.el.querySelectorAll('[data-i]')].find((q) => inEl(q, x, y)); if (!c) { grab = { choi: true, dx: this.noi.x - x, dy: this.noi.y - y }; return true; }
     const i = +c.dataset.i, id = this.o[i]; gunSound('tick'); if (id === 'bong') { if (this.bong) { this.catBong(); this.ve(); return true; } this.lay('bong', x, y); this.chop(); return true; }
     const e = document.createElement('div'), z = this.H0 * (DOCHOI[id] && id !== 'hoa' ? 0.4 : 0.3); e.className = 'food'; e.style.zIndex = 9; e.innerHTML = doVe(id, z); document.body.append(e); this.cam = { id, i, el: e, z, x, y }; grab = { choi: true, cam: true }; this.theo(); return true;
