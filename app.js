@@ -9,7 +9,7 @@ chibi.onPtr((p) => {
     mouse.x = p.x; mouse.y = p.y; mouse.moved = T; mouse.wall = Date.now(); onMove(p);
   } else if (p.type === 'down') onDown(p);
   else if (p.type === 'up') { if (grab) { onMove(p); onUp(); } }
-  else if (p.type === 'dbl') { const q = !choi.at(p.x, p.y) && !choi.cam && !juke.hit(p.x, p.y) && petAt(p.x, p.y); if (q && !food.on && !focus.on) q.dbl(); }
+  else if (p.type === 'dbl') { const q = !choi.at(p.x, p.y) && !choi.cam && !juke.hit(p.x, p.y) && !thucung.at(p.x, p.y) && petAt(p.x, p.y); if (q && !food.on && !focus.on) q.dbl(); }
 });
 const petAt = (x, y) => [...pets].reverse().find((p) => !['hang', 'hunt', 'away', 'card', 'duel', 'cau'].includes(p.state) && p.hit(x, y));
 const onHud = (x, y) => { if (!playing()) return false; const r = $('hudx').getBoundingClientRect(); return x > r.left - 6 && x < r.right + 6 && y > r.top - 6 && y < r.bottom + 6; };
@@ -26,7 +26,7 @@ function onDown(e) {
   if (food.on) { const it = food.hit(e.x, e.y); if (it) { food.held = it; grab = { item: it }; return; } }
   if (cards.on) { const b = cards.rect; if (e.x > b[0] && e.x < b[2] && e.y > b[1] && e.y < b[3]) { cards.click(e.x, e.y); return; } }
   if (tea.on) { const it = tea.hit(e.x, e.y); if (it) { tea.held = it; grab = { item: it, tea: true }; return; } }
-  if (juke.hit(e.x, e.y)) { grab = { juke: true, sx: e.x, sy: e.y, dx: juke.x - e.x, dy: juke.y - e.y, moved: false }; return; } const p = petAt(e.x, e.y); if (p && !playing() && !focus.on && !tea.on && p.handAt(e.x, e.y)) { ban.catchHand(p, e.x, e.y); return; } if (p) grab = { pet: p, sx: e.x, sy: e.y, dx: p.x - e.x, dy: p.y - e.y, moved: false }; else if (!vuon.down(e.x, e.y, true)) nha.down(e.x, e.y, true);
+  if (juke.hit(e.x, e.y)) { grab = { juke: true, sx: e.x, sy: e.y, dx: juke.x - e.x, dy: juke.y - e.y, moved: false }; return; } if (thucung.down(e.x, e.y)) return; const p = petAt(e.x, e.y); if (p && !playing() && !focus.on && !tea.on && p.handAt(e.x, e.y)) { ban.catchHand(p, e.x, e.y); return; } if (p) grab = { pet: p, sx: e.x, sy: e.y, dx: p.x - e.x, dy: p.y - e.y, moved: false }; else if (!vuon.down(e.x, e.y, true)) nha.down(e.x, e.y, true);
 }
 function onMove(e) {
   const now = performance.now(); trail.push({ t: now, x: e.x, y: e.y }); trail = trail.filter((q) => now - q.t < 110);
@@ -64,6 +64,7 @@ function sendBoxes() {
   if (food.on) { for (const i of [...food.items].reverse()) { if (grab && grab.item === i) held = boxes.length; const s = i.size * 0.62; boxes.push(r([i.x - s, i.y - s, i.x + s, i.y + s])); } }
   if (tea.on) for (const i of tea.items) { if (grab && grab.item === i) held = boxes.length; const s = i.size * 0.62; boxes.push(r([i.x - s, i.y - s, i.x + s, i.y + s])); }
   if (juke.on) { if (grab && grab.juke) held = boxes.length; boxes.push(r(juke.box())); } // hộp nhạc nằm trước NPC nên được ưu tiên
+  for (const b of thucung.boxes()) boxes.push(r(b));
   for (const p of [...pets].reverse()) { if (['hang', 'hunt', 'away', 'gather', 'card', 'duel', 'cau'].includes(p.state)) continue; /* đang đuổi hoặc bám chuột thì không chắn cú bấm của người dùng */ if (grab && (grab.pet === p || grab.tay === p)) held = boxes.length; boxes.push(r(p.box())); }
   for (const b of vuon.boxes(true)) boxes.push(r(b)); // thân cây xếp sau cùng để không giành cú bấm vào NPC
   for (const b of nha.boxes(true)) boxes.push(r(b));
@@ -147,7 +148,7 @@ let stepAll = () => {};
   stepAll = (dt) => {
     if (vangMat) { nho.step(); vuon.step(dt); return; }
     T += dt; stepFx(dt); if (performance.now() - (mouse.ms || 0) > 80) mouse.vx = mouse.vy = 0;
-    focus.step(); food.step(dt); tag.step(dt); stars.step(dt); cards.step(dt); gun.step(dt); cau.step(dt); fest.step(dt); juke.step(dt); stepToast(); duo.step(); tea.step(dt); sky.step(dt); guide.step(); ban.step(dt); choi.step(dt); nha.step(dt); nho.step(); deY.step(); vuon.step(dt);
+    focus.step(); food.step(dt); tag.step(dt); stars.step(dt); cards.step(dt); gun.step(dt); cau.step(dt); fest.step(dt); juke.step(dt); stepToast(); duo.step(); tea.step(dt); sky.step(dt); guide.step(); ban.step(dt); choi.step(dt); nha.step(dt); thucung.step(dt); nho.step(); deY.step(); vuon.step(dt);
     for (const p of pets) { if (p.state === 'drag' && !(grab && grab.pet === p)) { p.vx = p.vy = 0; p.set('fall'); } p.step(dt); p.rescue(dt); }
     collide(); for (const p of pets) p.draw();
   };

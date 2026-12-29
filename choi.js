@@ -56,7 +56,7 @@ const choi = {
     if (c.p) { if (c.p.state !== 'dua') c.p.set('dua'); c.p.vui = xa(c.p) < 0.7; this.huong(c.p, c.x, c.y); }
   },
   buong(bo) { // thả tay ra
-    const c = this.cam; this.cam = null; if (!c) return; const p = c.p, dung = p && p.script === c.m && pets.includes(p); if (dung && !bo && Math.hypot(p.x - c.x, p.y - p.H * 0.5 - c.y) < p.H * 0.75) { this.nhan(c, p); return; } if (dung) this.tra(p, c.m);
+    const c = this.cam; this.cam = null; if (!c) return; const con = !bo && !DOCHOI[c.id] && thucung.at(c.x, c.y, 16); if (con && con.st !== 'an') { if (c.p && c.p.script === c.m) this.tra(c.p, c.m); if (c.id.startsWith('m_')) { const k = c.id.slice(2); if (!(nha.d.mon[k] > 0)) { c.el.remove(); return; } nha.d.mon[k]--; nha.luu(); this.xep(); if (this.el) { this.ve(); this.dat(); } } con.an(c.id, c.el); return; } const p = c.p, dung = p && p.script === c.m && pets.includes(p); if (dung && !bo && Math.hypot(p.x - c.x, p.y - p.H * 0.5 - c.y) < p.H * 0.75) { this.nhan(c, p); return; } if (dung) this.tra(p, c.m);
     if (this.el) { const r = this.el.querySelector(`[data-i="${c.i}"]`).getBoundingClientRect(), a = c.el.animate([{ transform: c.el.style.transform, opacity: 1 }, { transform: `translate(${(r.left + r.right) / 2}px, ${(r.top + r.bottom) / 2}px) translate(-50%, -50%) scale(.6)`, opacity: 0.3 }], 260); a.onfinish = () => c.el.remove(); } else c.el.remove();
   },
   nhan(c, p) {

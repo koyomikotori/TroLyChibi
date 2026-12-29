@@ -16,7 +16,7 @@ const FILE_AFF = path.join(BASE, 'than-thiet.json');
 const { Backup, writeSafe } = require('./backup.js');
 const SOCA = require('./ca.js');
 const VUON = require('./cay.js');
-const DODAT = require('./dodat.js');
+const DODAT = require('./dodat.js'), VETHU = require('./thu.js');
 const DIR_BAK = path.join(BASE, 'sao-luu'), bak = new Backup(DIR_BAK); let restored = 0;
 const outfit = require('./outfit.js');
 const { nap, WEAR, BAG, MARKS, SLOTS, GAMES, PLAYS, PLAY_STARS, SETS, SET_STARS, setOf, BOND_AT, BOND_NAME, BOND, HABIT, DAILY, DAILY_STARS, DAILY_BONUS } = require('./items.js');
@@ -149,7 +149,7 @@ const dayKey = () => { const d = new Date(); d.setHours(d.getHours() - 4); retur
 function daily() {
   const n = aff.ngay, key = dayKey(), ok = n && typeof n === 'object' && Array.isArray(n.viec) && n.viec.length === 3 && n.viec.every((v) => v && DAILY.some((d) => d.id === v.id));
   if (ok && n.ngay === key) return n;
-  const old = ok ? n.viec.map((v) => v.id) : [], here = cast(), can = (d) => (!d.song || songs().length > 0) && (!d.vuon || !!(aff.vuon && aff.vuon.hien)) && (!d.bep || !!aff.nha.do.bep) && (!d.two || here.length > 1) && (!d.wear || (aff.do.length > 0 && here.some(isDrawn)));
+  const old = ok ? n.viec.map((v) => v.id) : [], here = cast(), can = (d) => (!d.song || songs().length > 0) && (!d.vuon || !!(aff.vuon && aff.vuon.hien)) && (!d.bep || !!aff.nha.do.bep) && (!d.thu || Object.values(aff.nha.thu).some((q) => !q.an)) && (!d.two || here.length > 1) && (!d.wear || (aff.do.length > 0 && here.some(isDrawn)));
   const viec = ['nhe', 'choi', 'cung'].map((set) => { const all = DAILY.filter((d) => d.set === set && can(d)), l = all.filter((d) => !old.includes(d.id)), q = l.length ? l : all; return { id: q[Math.floor(Math.random() * q.length)].id, co: 0 }; }); // tránh trùng việc hôm trước
   aff.ngay = { ngay: key, viec, da: [], bao: false }; lateAff(); return aff.ngay;
 }
@@ -210,13 +210,14 @@ function muaVuon(kieu, c) {
   const g = kieu === 'o' ? VUON.O_GIA[aff.vuon.o.length] : kieu === 'hat' && Object.hasOwn(VUON.CAY, c) ? VUON.CAY[c].gia : undefined; if (!(g >= 0) || aff.sao < g) return { ok: false }; aff.sao -= g; if (kieu === 'o') aff.vuon.o.push(null); lateAff(); return { ok: true };
 }
 /* ---- Đồ đặt và bếp ---- */
-function sachNha(v, co) { // co: các món đã mua; trang không tự thêm được món chưa mua
-  const o = { do: {}, kho: {}, mon: {}, nau: {}, an: !!(v && v.an) }, so = (x, b) => (Number.isFinite(x) ? Math.max(0, Math.min(b, Math.round(x))) : 0); if (!v || typeof v !== 'object') v = {};
+function sachNha(v, co, thu) { // co: các món đã mua; trang không tự thêm được món chưa mua
+  const o = { do: {}, thu: {}, kho: {}, mon: {}, nau: {}, an: !!(v && v.an) }, so = (x, b) => (Number.isFinite(x) ? Math.max(0, Math.min(b, Math.round(x))) : 0); if (!v || typeof v !== 'object') v = {};
   for (const k of co) if (Object.hasOwn(DODAT.DO, k)) { const q = (v.do && v.do[k]) || {}; o.do[k] = { x: Number.isFinite(q.x) ? Math.max(0, Math.min(1, q.x)) : 0.6, an: !!q.an, den: typeof q.den === 'boolean' ? q.den : null }; }
+  let ra = 0; for (const k of thu) if (Object.hasOwn(VETHU.THU, k)) { const an = !!(v.thu && v.thu[k] && v.thu[k].an) || ra >= VETHU.TOIDA; if (!an) ra++; o.thu[k] = { an }; }
   for (const c in VUON.CAY) { const n = so(v.kho && v.kho[c], DODAT.KHO); if (n) o.kho[c] = n; } for (const m in DODAT.MON) { const n = so(v.mon && v.mon[m], 20), t = so(v.nau && v.nau[m], 1e6); if (n) o.mon[m] = n; if (t) o.nau[m] = t; } return o;
 }
-aff.nha = sachNha(aff.nha, Object.keys((aff.nha && aff.nha.do) || {}));
-function muaNha(k) { const g = typeof k === 'string' && Object.hasOwn(DODAT.DO, k) ? DODAT.DO[k].gia : 0; if (!g || aff.nha.do[k] || aff.sao < g) return { ok: false, sao: aff.sao }; aff.sao -= g; aff.nha.do[k] = { x: 0.6, an: false, den: null }; lateAff(); return { ok: true, sao: aff.sao }; }
+aff.nha = sachNha(aff.nha, Object.keys((aff.nha && aff.nha.do) || {}), Object.keys((aff.nha && aff.nha.thu) || {}));
+function muaNha(k) { if (typeof k === 'string' && k.startsWith('thu:')) { const c = k.slice(4), gt = Object.hasOwn(VETHU.THU, c) ? VETHU.THU[c].gia : 0; if (!gt || aff.nha.thu[c] || aff.sao < gt) return { ok: false, sao: aff.sao }; aff.sao -= gt; aff.nha.thu[c] = { an: Object.values(aff.nha.thu).filter((q) => !q.an).length >= VETHU.TOIDA }; lateAff(); return { ok: true, sao: aff.sao }; } const g = typeof k === 'string' && Object.hasOwn(DODAT.DO, k) ? DODAT.DO[k].gia : 0; if (!g || aff.nha.do[k] || aff.sao < g) return { ok: false, sao: aff.sao }; aff.sao -= g; aff.nha.do[k] = { x: 0.6, an: false, den: null }; lateAff(); return { ok: true, sao: aff.sao }; }
 /* ---- Thời tiết thật ---- */
 let troi = null, troiLoi = false, troiHen = null, troiLan = 0;
 const troiNow = () => (cfg.noiO && troi && Date.now() - troi.luc < 5400000 ? troi : null); // quá 90 phút thì coi như không biết
@@ -572,7 +573,7 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle('photo', () => ({ cfg, all: allChars().map(({ id, label }) => ({ id, label })), cast: cast(), have: haveAll(), bac: Object.fromEntries(DRAWN.map((c) => [c.id, bondOf(c.id)])), own: Object.fromEntries(DRAWN.map((c) => [c.id, ownList(c.id)])) }));
     ipcMain.handle('photo:save', (_e, buf) => savePhoto(buf));
     ipcMain.handle('photo:copy', async (_e, buf) => { const b = Buffer.from(buf); if (!isPng(b)) return false; try { await clipboard.write([new ClipboardItem({ 'image/png': new Blob([b], { type: 'image/png' }) })]); return true; } catch (e) { console.error(e); return false; } });
-    ipcMain.on('vuon', (_e, d) => { if (aff.vuon) { aff.vuon = sachVuon(d, aff.vuon.o.length); const s = Object.values(aff.vuon.so), n = s.reduce((x, q) => x + q[0], 0), cs = aff.chiSo; if (n !== cs.vuon_hai) { cs.vuon_hai = n; cs.vuon_loai = s.length; cs.vuon_vang = s.reduce((x, q) => x + q[2], 0); checkMarks(); } lateAff(); } }); ipcMain.handle('vuon:mua', (_e, k, c) => muaVuon(k, c)); ipcMain.handle('vuon:sao', () => aff.sao); ipcMain.on('nha', (_e, d) => { aff.nha = sachNha(d, Object.keys(aff.nha.do)); lateAff(); }); ipcMain.handle('nha:mua', (_e, k) => muaNha(k));
+    ipcMain.on('vuon', (_e, d) => { if (aff.vuon) { aff.vuon = sachVuon(d, aff.vuon.o.length); const s = Object.values(aff.vuon.so), n = s.reduce((x, q) => x + q[0], 0), cs = aff.chiSo; if (n !== cs.vuon_hai) { cs.vuon_hai = n; cs.vuon_loai = s.length; cs.vuon_vang = s.reduce((x, q) => x + q[2], 0); checkMarks(); } lateAff(); } }); ipcMain.handle('vuon:mua', (_e, k, c) => muaVuon(k, c)); ipcMain.handle('vuon:sao', () => aff.sao); ipcMain.on('nha', (_e, d) => { aff.nha = sachNha(d, Object.keys(aff.nha.do), Object.keys(aff.nha.thu)); lateAff(); }); ipcMain.handle('nha:mua', (_e, k) => muaNha(k));
     ipcMain.handle('nhip', () => { const id = isDrawn(cfg.nhanVat) ? cfg.nhanVat : (cast().find(isDrawn) || 'linhnhi'); const doi = [id, ...cast().filter((c) => c !== id && isDrawn(c))]; return { cfg, songs: songs(), npc: { id, ten: DRAWN.find((c) => c.id === id).label }, doi: doi.map((c) => ({ id: c, wear: wearOf(c) })), tu: fits.list, ky: aff.nhip }; }); ipcMain.handle('nhip:xong', (_e, r) => xongNhip(r)); ipcMain.on('nhip:tre', (_e, v) => { if (Number.isFinite(v) && Math.abs(v) <= 400) { cfg.nhipTre = Math.round(v); clearTimeout(saveTimer); saveTimer = setTimeout(saveCfg, 400); } });
     ipcMain.on('photo:dir', () => { fs.mkdirSync(DIR_PIC, { recursive: true }); shell.openPath(DIR_PIC); });
     ipcMain.handle('char', (_e, id) => charData(id));

@@ -256,6 +256,7 @@
     { id: 'mua', set: 'nhe', k: 'mua', need: 2, name: 'Rủ NPC nhảy múa 2 lần', go: 'dance' },
     { id: 'mac', set: 'nhe', k: 'mac', need: 1, name: 'Mặc một phụ kiện cho NPC', wear: true, go: 'tab:shop' },
     { id: 'cham', set: 'nhe', k: 'cham', need: 1, name: 'Chải tóc hoặc lau mặt cho NPC', go: 'tui' },
+    { id: 'thu', set: 'nhe', k: 'thu', need: 5, thu: true, name: 'Vuốt ve hoặc cho thú cưng ăn 5 lần' },
     { id: 'anh', set: 'nhe', k: 'anh', need: 1, name: 'Chụp một tấm ảnh kỷ niệm', go: 'photo' },
     { id: 'ngon', set: 'choi', k: 'ngon', need: 12, name: 'Cho NPC ăn 12 món ngon', go: 'food' },
     { id: 'an', set: 'choi', k: 'an', need: 15, max: true, name: 'Đạt 15 điểm một ván Cho ăn', go: 'food' },

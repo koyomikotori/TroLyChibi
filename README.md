@@ -12,6 +12,7 @@ Các bạn chibi đi lại, trò chuyện và chơi đùa trên màn hình Windo
 - **Vườn cây** ngay trên đáy màn hình: 12 loại cây, NPC tự tưới, nhổ cỏ và đi tìm phân bón.
 - Túi đồ: đưa đồ ăn tận tay, ném bóng qua lại, chải tóc, lau mặt; NPC biết hỏi rủ bạn chơi.
 - Đồ đặt trên thanh taskbar (ghế, xích đu, võng, lều, đèn, hồ cá) cho NPC dùng; bếp lửa nấu 12 món từ nông sản trong vườn.
+- Sáu loại thú cưng chạy theo NPC trên thanh taskbar, vuốt ve và cho ăn được.
 - Tủ đồ hơn 150 món, 30 bộ trang phục có tiết mục riêng, 11 vở diễn chung (3 vở cho ba nhân vật).
 - Chơi với chính bạn: nắm tay dắt đi, đập tay, oẳn tù tì, chọc má, cù lét. Dặn việc thì tới giờ NPC đưa giấy nhớ.
 - Nhiệm vụ hằng ngày, thành tựu, ngày lễ, chụp ảnh kỷ niệm, hẹn giờ tập trung.
