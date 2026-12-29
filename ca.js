@@ -1,10 +1,11 @@
-// Sổ cá: 4 vùng nước, mỗi vùng 5 loài và 1 cá trùm. Dùng chung cho trò câu cá và menu.
+// Sổ cá: 7 vùng nước, mỗi vùng 5 loài và 1 cá trùm. Dùng chung cho trò câu cá và menu.
 // kg: [nhẹ, nặng], r: độ hiếm 1-4, d: độ sâu ưa thích 0-1, win: có bao nhiêu giây để giật cần, xa: phải kéo bao xa, luc: sức vùng, nghi: nghỉ giữa hai lần vùng, kieu: lao (chạy), lan (lặn), nhay (nhảy khỏi mặt nước)
 const SOCA = (() => {
   const O = '#33304a';
   const VUNG = [
     { id: 'ao', name: 'Ao làng', trum: 'chepcu' }, { id: 'song', name: 'Sông chiều', trum: 'cahochua' },
-    { id: 'bien', name: 'Biển san hô', trum: 'cakiem' }, { id: 'dem', name: 'Biển đêm', trum: 'rongbien' }
+    { id: 'bien', name: 'Biển san hô', trum: 'cakiem' }, { id: 'dem', name: 'Biển đêm', trum: 'rongbien' },
+    { id: 'bang', name: 'Hồ băng', trum: 'kylan', gia: 3 }, { id: 'lua', name: 'Vực núi lửa', trum: 'hoalong', gia: 5 }, { id: 'may', name: 'Biển mây', trum: 'con', gia: 8 } // gia: mỗi con ở vùng này được thêm bấy nhiêu sao
   ];
   const CA = {
     longtong: { v: 0, name: 'Cá lòng tong', kg: [0.05, 0.2], r: 1, d: 0.2, win: 0.95, xa: 7, luc: 0.5, nghi: 2.4, kieu: ['lao'], a: 40, b: 11, c: '#a9c4cf', bl: '#eef6f6', f: '#8fb0bd', tail: 'che', vay: 'tam', hoa: 'soc' },
@@ -30,7 +31,25 @@ const SOCA = (() => {
     muc: { v: 3, name: 'Mực phát sáng', kg: [0.2, 1.8], r: 2, d: 0.6, win: 0.5, xa: 14, luc: 1, nghi: 1.2, kieu: ['lao', 'nhay'], muc: 1, a: 44, b: 15, c: '#c58ae0', bl: '#f0d4ff', f: '#9b62bf' },
     matrang: { v: 3, name: 'Cá mặt trăng', kg: [80, 400], r: 3, d: 0.35, win: 0.55, xa: 20, luc: 1.05, nghi: 1.5, kieu: ['lan', 'lao'], a: 34, b: 33, c: '#a9b4c9', bl: '#e6ebf4', f: '#8490ab', tail: 'cut', vay: 'cao', hoa: 'dom' },
     rongbac: { v: 3, name: 'Cá rồng bạch kim', kg: [2, 9], r: 3, d: 0.2, win: 0.45, xa: 19, luc: 1.15, nghi: 1.15, kieu: ['nhay', 'lao', 'nhay'], a: 56, b: 16, c: '#eef0ea', bl: '#ffffff', f: '#f2c96a', tail: 'tron', vay: 'sau', hoa: 'vay', rau: 2 },
-    rongbien: { v: 3, name: 'Rồng biển', trum: 1, kg: [150, 300], r: 4, d: 0.6, win: 0.55, xa: 36, luc: 1.22, nghi: 1.15, kieu: ['lao', 'lan', 'nhay', 'lao', 'lan'], a: 66, b: 13, c: '#3fa7a0', bl: '#d5f3dc', f: '#e5484d', tail: 'lua', vay: 'bom', hoa: 'vay', rau: 2, sung: 1 }
+    rongbien: { v: 3, name: 'Rồng biển', trum: 1, kg: [150, 300], r: 4, d: 0.6, win: 0.55, xa: 36, luc: 1.22, nghi: 1.15, kieu: ['lao', 'lan', 'nhay', 'lao', 'lan'], a: 66, b: 13, c: '#3fa7a0', bl: '#d5f3dc', f: '#e5484d', tail: 'lua', vay: 'bom', hoa: 'vay', rau: 2, sung: 1 },
+    hoibang: { v: 4, name: 'Cá hồi băng', kg: [1, 6], r: 1, d: 0.35, win: 0.64, xa: 13, luc: 0.84, nghi: 1.43, kieu: ['nhay', 'lao'], a: 52, b: 16, c: '#f29a92', bl: '#fde6df', f: '#d9726c', tail: 'che', vay: 'tam', hoa: 'dom' },
+    ngan: { v: 4, name: 'Cá ngần pha lê', kg: [0.1, 0.5], r: 2, d: 0.2, win: 0.56, xa: 12, luc: 0.86, nghi: 1.32, kieu: ['lao', 'lao'], a: 50, b: 9, c: '#d8f4ff', bl: '#ffffff', f: '#a5dcf2', tail: 'che', vay: 'nho', hoa: 'soc' },
+    tuyet: { v: 4, name: 'Cá tuyết đốm', kg: [3, 18], r: 2, d: 0.8, win: 0.59, xa: 15, luc: 0.9, nghi: 1.43, kieu: ['lan', 'lao'], a: 52, b: 19, c: '#a8a07c', bl: '#f6f2e0', f: '#857d5b', tail: 'tron', vay: 'dai', hoa: 'dom', rau: 1 },
+    choga: { v: 4, name: 'Cá chó nanh băng', kg: [3, 14], r: 3, d: 0.5, win: 0.52, xa: 17, luc: 0.99, nghi: 1.26, kieu: ['lao', 'nhay', 'lao'], a: 60, b: 13, c: '#6fa3a8', bl: '#e4f3ee', f: '#4a7f8a', tail: 'che', vay: 'sau', hoa: 'dom', rang: 1 },
+    tam: { v: 4, name: 'Cá tầm tuyết', kg: [40, 180], r: 3, d: 0.92, win: 0.54, xa: 20, luc: 0.99, nghi: 1.38, kieu: ['lan', 'lao', 'lan'], a: 62, b: 15, c: '#e6edf5', bl: '#ffffff', f: '#a9bdd6', tail: 'liem', vay: 'gai', rau: 4 },
+    kylan: { v: 4, name: 'Kỳ lân biển', trum: 1, kg: [400, 900], r: 4, d: 0.55, win: 0.59, xa: 34, luc: 1.09, nghi: 1.26, kieu: ['lao', 'nhay', 'lan', 'lao'], a: 58, b: 25, c: '#8fb0d6', bl: '#f4f9ff', f: '#5f86b5', tail: 'liem', vay: 'tam', hoa: 'dom', kiem: 1 },
+    than: { v: 5, name: 'Cá than hồng', kg: [0.3, 2], r: 1, d: 0.6, win: 0.59, xa: 13, luc: 0.86, nghi: 1.42, kieu: ['lao', 'nhay'], a: 40, b: 20, c: '#4a3a45', bl: '#ff8a3c', f: '#ff5a2e', tail: 'tron', vay: 'gai', hoa: 'dom' },
+    dabong: { v: 5, name: 'Cá đá bọt', kg: [1, 7], r: 2, d: 0.95, win: 0.56, xa: 15, luc: 0.91, nghi: 1.42, kieu: ['lan', 'lan'], a: 36, b: 28, c: '#8d8798', bl: '#c4bfd0', f: '#6a6478', tail: 'cut', vay: 'nho', hoa: 'dom', gai: 1 },
+    kimhoa: { v: 5, name: 'Cá kim hoả', kg: [0.5, 4], r: 2, d: 0.3, win: 0.52, xa: 15, luc: 0.94, nghi: 1.24, kieu: ['lao', 'lao', 'nhay'], a: 58, b: 9, c: '#ffb03c', bl: '#fff0b8', f: '#ff5a2e', tail: 'liem', vay: 'tam', hoa: 'soc', kiem: 1 },
+    luonlua: { v: 5, name: 'Lươn dung nham', kg: [4, 20], r: 3, d: 0.85, win: 0.5, xa: 18, luc: 0.99, nghi: 1.3, kieu: ['lan', 'lao', 'lan'], a: 66, b: 10, c: '#3f2f3a', bl: '#ff7a3a', f: '#ffb03c', tail: 'nhon', vay: 'dai', hoa: 'lua', rang: 1 },
+    matquy: { v: 5, name: 'Cá mặt quỷ', kg: [2, 12], r: 3, d: 0.75, win: 0.48, xa: 18, luc: 1.01, nghi: 1.3, kieu: ['lan', 'nhay', 'lao'], a: 42, b: 27, c: '#a83a3f', bl: '#f2b8a0', f: '#7a2434', tail: 'tron', vay: 'gai', hoa: 'dom', rang: 1, gai: 1 },
+    hoalong: { v: 5, name: 'Hoả long ngư', trum: 1, kg: [300, 700], r: 4, d: 0.65, win: 0.56, xa: 35, luc: 1.08, nghi: 1.27, kieu: ['nhay', 'lao', 'lan', 'nhay', 'lao'], a: 64, b: 19, c: '#e2462f', bl: '#ffd97a', f: '#ff9a3c', tail: 'lua', vay: 'bom', hoa: 'vay', rau: 4, sung: 1 },
+    chuonmay: { v: 6, name: 'Cá chuồn mây', kg: [0.2, 1.5], r: 1, d: 0.2, win: 0.56, xa: 13, luc: 0.86, nghi: 1.38, kieu: ['nhay', 'nhay'], a: 48, b: 12, c: '#9fc4ff', bl: '#ffffff', f: '#d6e6ff', tail: 'liem', vay: 'buomlon' },
+    bonggon: { v: 6, name: 'Cá kẹo bông', kg: [0.1, 0.9], r: 2, d: 0.5, win: 0.54, xa: 14, luc: 0.88, nghi: 1.38, kieu: ['lan', 'nhay'], a: 34, b: 28, c: '#ffc2dc', bl: '#fff4fa', f: '#ff9fc8', tail: 'lua', vay: 'buom', hoa: 'mat', mom: 1 },
+    cadieu: { v: 6, name: 'Cá diều giấy', kg: [0.5, 5], r: 2, d: 0.3, win: 0.51, xa: 16, luc: 0.93, nghi: 1.31, kieu: ['lao', 'nhay', 'lao'], a: 44, b: 24, c: '#ffd34d', bl: '#fff6c9', f: '#e5484d', tail: 'lua', vay: 'cao', hoa: 'khoang' },
+    cauvong: { v: 6, name: 'Cá cầu vồng', kg: [2, 12], r: 3, d: 0.6, win: 0.47, xa: 19, luc: 0.98, nghi: 1.25, kieu: ['nhay', 'lao', 'lan'], a: 54, b: 19, c: '#8fe0c8', bl: '#ffe3f0', f: '#a98bea', tail: 'lua', vay: 'dai', hoa: 'cauvong' },
+    saobang: { v: 6, name: 'Cá sao băng', kg: [5, 30], r: 3, d: 0.8, win: 0.46, xa: 20, luc: 1.01, nghi: 1.25, kieu: ['lao', 'lao', 'nhay'], a: 56, b: 15, c: '#4a3f98', bl: '#c9b3ff', f: '#ffe45c', tail: 'lua', vay: 'sau', hoa: 'sao' },
+    con: { v: 6, name: 'Cá Côn', trum: 1, kg: [2000, 9000], r: 4, d: 0.6, win: 0.56, xa: 35, luc: 1.02, nghi: 1.35, kieu: ['lan', 'lao', 'nhay', 'lao', 'lan', 'nhay'], a: 60, b: 31, c: '#3f5f9c', bl: '#f2f7ff', f: '#8fb4f0', tail: 'liem', vay: 'buomlon', hoa: 'sao' }
   };
   let uid = 0;
   function ve(id) { // vẽ cá nhìn sang phải, tâm ở (0, 0)
@@ -44,6 +63,8 @@ const SOCA = (() => {
     if (st === 'vay') for (let i = 0; i < 4; i++) for (let j = -1; j < 2; j++) hoa += p(`M${a * 0.2 - i * a * 0.24 + (j ? 0 : -a * 0.12)} ${j * b * 0.42 - 4} q-7 4 0 8`, 'stroke-width="1.800" opacity=".45"');
     if (st === 'soc') hoa = p(`M${a * 0.4} ${-b * 0.05} H${-a * 0.9}`, `stroke="${f}" stroke-width="${b * 0.28}"`); if (st === 'lua') hoa = [0.45, 0.2, -0.05, -0.3, -0.55].map((k) => p(`M${a * k} ${-b} L${a * k - 5} ${b}`, `stroke="${f}" stroke-width="5"`)).join('');
     if (st === 'dom') hoa = `<g fill="${f}" stroke="none">${[[0.2, -0.5, 4], [-0.08, 0.02, 4.6], [-0.3, -0.45, 3.8], [-0.52, 0, 3.6], [0.12, 0.4, 3], [-0.3, 0.42, 3]].map(([x, y, r]) => `<circle cx="${a * x}" cy="${b * y}" r="${r}"/>`).join('')}</g>`;
+    if (st === 'cauvong') hoa = ['#ff7a8a', '#ffb45c', '#ffe45c', '#7ccb63', '#6fb4f2'].map((q, i) => p(`M${a * 0.36} ${-b * 0.55 + i * b * 0.22} H${-a}`, `stroke="${q}" stroke-width="${b * 0.23}"`)).join('');
+    if (st === 'sao') hoa = `<g fill="#fff6c9" stroke="none">${[[0.18, -0.45, 1], [-0.12, 0.05, 1.3], [-0.38, -0.4, 0.9], [-0.55, 0.05, 0.8], [0.05, 0.45, 0.8], [-0.32, 0.4, 0.7]].map(([x, y, r]) => `<path transform="translate(${a * x} ${b * y}) scale(${r})" d="M0 -6 l1.700 4.300 l4.300 1.700 l-4.300 1.700 l-1.700 4.300 l-1.700 -4.300 l-4.300 -1.700 l4.300 -1.700z"/>`).join('')}</g>`;
     if (st === 'koi') hoa = `<g fill="#f0572f" stroke="none"><ellipse cx="${a * 0.5}" cy="${-b * 0.6}" rx="13" ry="9"/><ellipse cx="${-a * 0.08}" cy="${-b * 0.55}" rx="13" ry="11"/><ellipse cx="${-a * 0.62}" cy="${-b * 0.1}" rx="9" ry="8"/></g><circle cx="${-a * 0.3}" cy="${b * 0.1}" r="4" fill="${O}" stroke="none"/>`;
     if (st === 'khoang') hoa = [0.36, -0.14, -0.66].map((k) => p(`M${a * k} ${-b} Q${a * k + 7} 0 ${a * k} ${b}`, `stroke="${O}" stroke-width="12"`) + p(`M${a * k} ${-b} Q${a * k + 7} 0 ${a * k} ${b}`, 'stroke="#fff" stroke-width="7.500"')).join(''); if (st === 'mat') hoa = p(`M${a * 0.55} ${-b} V${b}`, `stroke="${O}" stroke-width="8"`) + `<circle cx="${-a * 0.55}" cy="${-b * 0.35}" r="5" fill="${O}" stroke="#fff" stroke-width="2"/>`;
     const ex = a * 0.6, ey = -b * 0.2, er = Math.min(6.4, Math.max(4, b * 0.3)); let ext = '';

@@ -32,6 +32,12 @@ CHƠI CÙNG
   Đấu súng       : mini game leo hạng 8 trận. Giữ chuột trên bao súng ở góc trái, nghe "Rút!" thì
                    kéo lên bắn. Ai trúng trước thắng luôn: bạn trúng thì lên hạng, NPC trúng thì dừng.
                    Hết đạn thì đưa chuột về bao súng để nạp. Cứ 2 trận có một màn bắn chai.
+                   Có thêm 3 bản đồ đánh nhóm 1 chọi 2, 1 chọi 3: Mỏ vàng (mở khi qua 4 trận ở thị trấn),
+                   Chuyến tàu, Hẻm núi trăng đỏ (thắng bản đồ trước để mở). Mỗi trận bạn có 3 tim.
+                   Ai hiện dấu ! là sắp bắn: đưa chuột về bao súng để núp sau thùng gỗ, kéo ra để bắn trả.
+                   Thiếu NPC thì có nhân vật khách tới chơi cùng. Hạ liền hai người, không dính đạn: thêm sao.
+  Câu cá         : 7 vùng nước, hạ cá trùm thì mở vùng kế. Ba vùng sau (Hồ băng, Vực núi lửa,
+                   Biển mây) cá khoẻ hơn, mỗi con được thêm 3, 5, 8 sao, cá trùm 45, 65, 100 sao.
   Việc hằng ngày : menu -> Chơi. Mỗi ngày 3 việc nhỏ, mỗi việc 5 sao, xong hết thêm 15 sao.
                    Bấm vào dòng để làm ngay. Việc mới có lúc 4 giờ sáng, bỏ lỡ không bị phạt.
   Nút hành động  : bấm Ngồi, Ngủ... là NPC giữ nguyên như vậy cho tới khi bạn bấm vào, xoa đầu, kéo NPC

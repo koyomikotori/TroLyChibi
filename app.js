@@ -123,7 +123,7 @@ function diVang(v) {
 }
 let stepAll = () => {};
 (async () => {
-  ITEMS.nap(await chibi.fits()); const data = await chibi.load(); cfg = data.cfg; fest.done = data.le || {}; texts = data.texts; food.best = data.best || 0; cau.so = data.ca || {}; cau.best = data.trum || 0; choi.ky = data.bong || 0; if (data.tally) Object.assign(tag.tally, data.tally); Object.assign(world, data.world || {});
+  ITEMS.nap(await chibi.fits()); const data = await chibi.load(); cfg = data.cfg; fest.done = data.le || {}; texts = data.texts; food.best = data.best || 0; cau.so = data.ca || {}; cau.best = data.trum || 0; choi.ky = data.bong || 0; gun.qua = data.sung || [0, 0]; if (data.tally) Object.assign(tag.tally, data.tally); Object.assign(world, data.world || {});
   sounds = data.sounds.map((s) => ({ ...s, event: eventOf(s.name) }));
   const born = async (c) => {
     const art = c.id === 'lunette' ? createLunette() : c.id === 'mai' ? createMai() : c.id === 'linhnhi' || !c.images.length ? createLinhNhi() : await createImageArt(c.images) || createLinhNhi();

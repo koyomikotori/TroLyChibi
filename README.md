@@ -8,7 +8,7 @@ Các bạn chibi đi lại, trò chuyện và chơi đùa trên màn hình Windo
 
 - **Ba nhân vật** Linh Nhi, Lunette và Mai, thả thêm được nhân vật tự vẽ.
 - Leo cửa sổ, ngồi xem cùng khi bạn làm việc, che ô lúc trời mưa, nặn người tuyết, nhảy theo nhạc.
-- **7 mini game:** cho ăn, đuổi bắt, hứng sao, lật thẻ, đấu súng nút bần, câu cá, và game nhịp điệu tự xếp nốt từ file nhạc của bạn.
+- **7 mini game:** cho ăn, đuổi bắt, hứng sao, lật thẻ, đấu súng nút bần (4 bản đồ, có đánh 1 chọi 2 và 1 chọi 3), câu cá (7 vùng nước, 42 loài), và game nhịp điệu tự xếp nốt từ file nhạc của bạn.
 - **Vườn cây** ngay trên đáy màn hình: 12 loại cây, NPC tự tưới, nhổ cỏ và đi tìm phân bón.
 - Túi đồ: đưa đồ ăn tận tay, ném bóng qua lại, chải tóc, lau mặt; NPC biết hỏi rủ bạn chơi.
 - Đồ đặt trên thanh taskbar (ghế, xích đu, võng, lều, đèn, hồ cá) cho NPC dùng; bếp lửa nấu 12 món từ nông sản trong vườn.
