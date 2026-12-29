@@ -200,6 +200,7 @@ window.createRig = function (design) {
       const s = sin(t * 2.6), br = sin(t * 2.1);
       g.hip = 284 + br * 0.5; g.lx = 16 + s * 8; g.rx = 12 - s * 8; g.ly = 50 - Math.abs(s) * 3; g.ry = 50 - Math.abs(s) * 3; g.la = -s * 16; g.ra = s * 16;
       g.aL = -30; g.eL = 8; g.aR = 30; g.eR = -8; g.head = sin(t * 1.3) * 5;
+      if (c.du !== undefined) { const k = c.du, f = Math.max(0, k), b = Math.max(0, -k); rate = 14; g.hip = 284; g.lx = 20 + f * 22 - b * 16; g.rx = 15 + f * 22 - b * 16; g.ly = 50 - f * 22 - b * 8; g.ry = 48 - f * 22 - b * 8; g.la = -f * 58 + b * 46; g.ra = -f * 52 + b * 40; g.lean = -f * 9 + b * 6; g.head = f * 6 - b * 5; g.aL = 24; g.eL = 128; g.aR = 40; g.eR = 112; eyes = k > 0.5 ? 'eHappy' : 'eOpen'; mouth = Math.abs(k) > 0.4 ? 'open' : 'cat'; } // đu tới thì duỗi chân ngả ra sau, đu lui thì co chân
     } else if (state === 'watch') { // ngồi quay lưng, cùng nhìn vào màn hình
       const peek = !back, s = sin(t * 15);
       g.hip = 270 + sin(t * 2.1) * 0.6; legs = false; g.lx = g.rx = 0; g.head = (c.tilt || 0) * 9 + sin(t * 0.8) * 3;
