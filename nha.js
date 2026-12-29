@@ -74,7 +74,7 @@ const nha = {
   },
 
   /* ---- Bấm và kéo ---- */
-  khung(k) { const [w, h] = DOD[k].khung, S = this.S, x = this.x(k), y = FLOOR(); if (k === 'xichdu') return [[x - 118 * S, y - 335 * S, x + 118 * S, y - 300 * S], [x - 60 * S, y - 80 * S, x + 60 * S, y - 44 * S], [x - 122 * S, y - 90 * S, x - 92 * S, y], [x + 92 * S, y - 90 * S, x + 122 * S, y]]; if (k === 'vong') return [[x - 112 * S, y - 142 * S, x + 112 * S, y - 50 * S], [x - 176 * S, y - 200 * S, x - 142 * S, y], [x + 142 * S, y - 200 * S, x + 176 * S, y]]; if (k === 'leu') return [[x - w * S, y - h * 0.45 * S, x + w * S, y], [x - w * 0.5 * S, y - h * S, x + w * 0.5 * S, y - h * 0.45 * S]]; return [[x - w * S, y - h * S, x + w * S, y]]; },
+  khung(k) { const [w, h] = DOD[k].khung, S = this.S, x = this.x(k), y = FLOOR(); if (k === 'xichdu') return [[x - 118 * S, y - 335 * S, x + 118 * S, y - 300 * S], [x - 60 * S, y - 80 * S, x + 60 * S, y - 44 * S], [x - 122 * S, y - 90 * S, x - 92 * S, y], [x + 92 * S, y - 90 * S, x + 122 * S, y]]; if (k === 'vong') return [[x - 146 * S, y - 140 * S, x + 146 * S, y - 18 * S], [x - 210 * S, y - 230 * S, x - 176 * S, y], [x + 176 * S, y - 230 * S, x + 210 * S, y]]; if (k === 'leu') return [[x - w * S, y - h * 0.45 * S, x + w * S, y], [x - w * 0.5 * S, y - h * S, x + w * 0.5 * S, y - h * 0.45 * S]]; return [[x - w * S, y - h * S, x + w * S, y]]; },
   boxes(sau) { if (!sau) return this.bang ? [elBox(this.bang.el)] : []; return this.on ? Object.keys(this.o).flatMap((k) => this.khung(k)) : []; },
   at(x, y) { return this.on ? Object.keys(this.o).reverse().find((k) => this.khung(k).some((b) => x > b[0] && x < b[2] && y > b[1] && y < b[3])) : null; },
   down(x, y, sau) {

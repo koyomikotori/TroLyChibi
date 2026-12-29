@@ -474,7 +474,7 @@ class Pet {
   }
 
   /* ---- Chuột ---- */
-  box() { const h = this.H, flat = this.lie > 0.5, w = flat ? h * 0.5 : this.pw * 0.45; return [this.x - w, this.y - (flat ? h * 0.5 : this.ph * (this.low ? 0.88 : 0.98)), this.x + w, this.y + 2]; }
+  box() { if (this.nghieng < -40) { const h = this.H; return [this.x - h * 0.36, this.y - h * 0.84, this.x + h * 0.4, this.y - h * 0.14]; } /* đang nằm võng */ const h = this.H, flat = this.lie > 0.5, w = flat ? h * 0.5 : this.pw * 0.45; return [this.x - w, this.y - (flat ? h * 0.5 : this.ph * (this.low ? 0.88 : 0.98)), this.x + w, this.y + 2]; }
   hit(x, y) { const b = this.box(); return x > b[0] && x < b[2] && y > b[1] && y <= b[3]; }
   tickle(x, y) { // cù lét: rê chuột qua lại trên bụng
     const b = this.bung = this.bung || { n: 0, last: -99, x, dir: 0, run: 0, rest: 0 }, d = x - b.x; b.x = x; if (!d) return;
