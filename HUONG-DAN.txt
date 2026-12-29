@@ -33,8 +33,9 @@ CHƠI CÙNG
                    kéo lên bắn. Ai trúng trước thắng luôn: bạn trúng thì lên hạng, NPC trúng thì dừng.
                    Hết đạn thì đưa chuột về bao súng để nạp. Cứ 2 trận có một màn bắn chai.
                    Có thêm 3 bản đồ đánh nhóm 1 chọi 2, 1 chọi 3: Mỏ vàng (mở khi qua 4 trận ở thị trấn),
-                   Chuyến tàu, Hẻm núi trăng đỏ (thắng bản đồ trước để mở). Mỗi trận bạn có 3 tim.
-                   Ai hiện dấu ! là sắp bắn: đưa chuột về bao súng để núp sau thùng gỗ, kéo ra để bắn trả.
+                   Chuyến tàu, Hẻm núi trăng đỏ (thắng bản đồ trước để mở). Bạn có 3 tim cho cả bản đồ, không hồi lại.
+                   Ai hiện dấu ! là sắp bắn, bắn trúng người đó là chặn được. Trận nào địch có chỗ nấp thì
+                   bạn cũng có thùng gỗ: đưa chuột về bao súng để núp. Các trận khác là rút súng nhanh.
                    Thiếu NPC thì có nhân vật khách tới chơi cùng. Hạ liền hai người, không dính đạn: thêm sao.
   Câu cá         : 7 vùng nước, hạ cá trùm thì mở vùng kế. Ba vùng sau (Hồ băng, Vực núi lửa,
                    Biển mây) cá khoẻ hơn, mỗi con được thêm 3, 5, 8 sao, cá trùm 45, 65, 100 sao.

@@ -31,14 +31,23 @@ const DOIBAY = '<path d="M0 0 Q-8 -12 -26 -8 Q-20 -2 -20 6 Q-10 0 -5 8 L0 4 L5 8
 const MAN = [
   { ten: 'Thị trấn miền Tây', mo: '1 chọi 1, leo 8 trận', nen: '#7cc8ea, #fdf1d2 55%, #e8bd83 56%', so: 1 },
   { ten: 'Mỏ vàng bỏ hoang', mo: '1 chọi 2, 5 trận', nen: '#33283a, #5c4752 55%, #7d6157 56%', so: 2, canh: canhMo, vat: 'goong', dat: 566, thang: 'Dẹp xong băng mỏ vàng!', tran: [
-    { n: 2, acc: 0.5, aim: 0.8, gap: [1.5, 2.4], cach: 1.1, sao: 8 }, { n: 2, acc: 0.6, aim: 0.7, gap: [1.2, 2.1], cach: 0.95, nup: 1, sao: 10 }, { n: 2, acc: 0.66, aim: 0.64, gap: [1, 1.9], cach: 0.85, di: 70, sao: 13, thuong: 1 },
-    { n: 3, acc: 0.55, aim: 0.7, gap: [1.6, 2.6], cach: 0.95, sao: 16 }, { n: 2, acc: 0.7, aim: 0.6, gap: [1, 1.7], cach: 0.8, nup: 1, hp: [2, 2], sao: 22 }] },
+    { n: 2, acc: 0.62, aim: 0.69, gap: [1.22, 1.87], cach: 0.83, di: 80, toc: 170, sao: 8 },
+    { n: 2, acc: 0.66, aim: 0.66, gap: [1.07, 1.86], cach: 0.84, nup: 1, sao: 10 },
+    { n: 2, acc: 0.66, aim: 0.64, gap: [1.08, 1.73], cach: 0.76, di: 110, toc: 210, sao: 13, thuong: 1 },
+    { n: 3, acc: 0.64, aim: 0.65, gap: [1.37, 2.16], cach: 0.79, di: 90, toc: 200, sao: 16 },
+    { n: 2, acc: 0.68, aim: 0.62, gap: [1.08, 1.66], cach: 0.76, di: 130, toc: 240, hp: [2, 2], sao: 24 }] },
   { ten: 'Chuyến tàu tốc hành', mo: '1 chọi 3, tàu đang chạy', nen: '#5b4a94, #ffd58a 55%, #9c6a45 56%', so: 3, canh: canhTau, vat: 'thung', dat: 508, thang: 'Cứu được cả chuyến tàu!', tran: [
-    { n: 2, acc: 0.64, aim: 0.62, gap: [1, 1.8], cach: 0.85, di: 80, sao: 12 }, { n: 3, acc: 0.6, aim: 0.64, gap: [1.4, 2.4], cach: 0.85, sao: 16 }, { n: 3, acc: 0.64, aim: 0.6, gap: [1.4, 2.2], cach: 0.8, nup: 1, sao: 20, thuong: 1 },
-    { n: 2, acc: 0.74, aim: 0.52, gap: [0.8, 1.5], cach: 0.65, hp: [2, 2], di: 100, sao: 24 }, { n: 3, acc: 0.68, aim: 0.56, gap: [1.2, 2], cach: 0.72, nup: 1, hp: [1, 3, 1], sao: 34 }] },
+    { n: 2, acc: 0.7, aim: 0.56, gap: [0.95, 1.5], cach: 0.66, di: 150, toc: 290, sao: 14 },
+    { n: 3, acc: 0.68, aim: 0.58, gap: [1.22, 1.9], cach: 0.67, di: 120, toc: 290, sao: 18 },
+    { n: 3, acc: 0.73, aim: 0.55, gap: [1.22, 1.92], cach: 0.69, nup: 1, sao: 22, thuong: 1 },
+    { n: 2, acc: 0.72, aim: 0.53, gap: [0.88, 1.43], cach: 0.63, di: 180, toc: 340, hp: [2, 2], sao: 28 },
+    { n: 3, acc: 0.7, aim: 0.54, gap: [1.16, 1.84], cach: 0.65, di: 140, toc: 330, hp: [1, 3, 1], sao: 40 }] },
   { ten: 'Hẻm núi trăng đỏ', mo: '1 chọi 3, có tướng cướp', nen: '#1e0c26, #d0603f 55%, #94505a 56%', so: 3, canh: canhHem, vat: 'da', dat: 560, thang: 'Tướng cướp trăng đỏ đầu hàng!', tran: [
-    { n: 3, acc: 0.66, aim: 0.56, gap: [1.2, 2.1], cach: 0.75, di: 80, sao: 20 }, { n: 3, acc: 0.7, aim: 0.52, gap: [1.1, 1.9], cach: 0.68, nup: 1, sao: 24 }, { n: 3, acc: 0.74, aim: 0.5, gap: [1.1, 1.8], cach: 0.62, hp: [2, 1, 2], sao: 30, thuong: 1 },
-    { n: 3, acc: 0.78, aim: 0.47, gap: [1, 1.7], cach: 0.58, nup: 1, hp: [2, 2, 2], sao: 36 }, { n: 3, acc: 0.8, aim: 0.45, gap: [0.95, 1.6], cach: 0.52, hp: [2, 6, 2], trum: 1, di: 60, sao: 60 }] }
+    { n: 3, acc: 0.72, aim: 0.53, gap: [1.12, 1.78], cach: 0.61, di: 120, toc: 280, sao: 22 },
+    { n: 3, acc: 0.78, aim: 0.49, gap: [0.95, 1.64], cach: 0.59, nup: 1, sao: 26 },
+    { n: 3, acc: 0.72, aim: 0.51, gap: [1.06, 1.72], cach: 0.59, di: 130, toc: 300, hp: [2, 1, 1], sao: 34, thuong: 1 },
+    { n: 3, acc: 0.82, aim: 0.46, gap: [0.86, 1.47], cach: 0.53, nup: 1, hp: [2, 1, 2], sao: 40 },
+    { n: 3, acc: 0.74, aim: 0.5, gap: [1.06, 1.65], cach: 0.57, di: 140, toc: 310, hp: [2, 3, 2], trum: 1, sao: 75 }] }
 ];
 const TIMSUNG = (v) => `<svg viewBox="0 0 24 22" width="22" height="20" stroke="${GO}" stroke-width="2.400" stroke-linejoin="round"><path d="M12 20 Q1 12 2 6.500 Q4 1 8.500 2 Q11 2.600 12 5.500 Q13 2.600 15.500 2 Q20 1 22 6.500 Q23 12 12 20Z" fill="${v ? '#e5484d' : '#33304a44'}"/></svg>`;
 
@@ -67,12 +76,12 @@ Object.assign(gun, {
     for (const f of this.doi) { f.bar.remove(); f.dau.remove(); if (f.prop) f.prop.remove(); if (f.cap) f.cap.remove(); if (!doi.includes(f.p)) this.thaDoi(f.p, 'happy'); } if (this.vatEl) this.vatEl.remove(); this.vatEl = null;
     const cho = lv.n === 2 ? [[600, -34, 0.86], [975, 0, 1]] : [[520, -40, 0.82], [775, 4, 1], [1045, -30, 0.88]]; this.npc = null;
     this.doi = doi.map((p, i) => {
-      const [sx, dy, tl] = cho[i], trum = lv.trum && (lv.hp[i] > 4), size = 262 * tl * (trum ? 1.2 : 1), hp = lv.hp ? lv.hp[i] : 1; const f = { p, i, sx, gy: m.dat + dy, size, hp, max: hp, trum, st: 'cho', at: 0, ra: false, x: this.X_(sx + 330), mu: true };
+      const [sx, dy, tl] = cho[i], trum = lv.trum && i === 1, size = 262 * tl * (trum ? 1.2 : 1), hp = lv.hp ? lv.hp[i] : 1; const f = { p, i, sx, gy: m.dat + dy, size, hp, max: hp, trum, st: 'cho', at: 0, ra: false, x: this.X_(sx + 330), mu: true };
       this.npc = p; const cu = this.prop; this.seat(p, { size, ground: f.gy }); f.prop = this.prop; f.cap = this.cap; this.prop = this.cap = cu && cu.isConnected ? null : null; p.x = f.x; f.vat = lv.nup ? { x: sx + 62, s: size / 252 } : null; f.bar = document.createElement('div'); f.bar.className = 'mau'; this.put(f.bar); f.dau = document.createElement('div'); f.dau.className = 'canhbao'; f.dau.textContent = '!'; this.put(f.dau); this.veMau(f); return f;
     });
     if (lv.nup) { const e = this.vatEl = document.createElement('div'), o = this.rect; e.innerHTML = `<svg viewBox="0 0 1240 640" width="${o[2] - o[0]}" height="${o[3] - o[1]}" preserveAspectRatio="none" stroke="${GO}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">${[...this.doi].sort((a, b) => a.gy - b.gy).map((f) => `<g transform="translate(${f.vat.x} ${f.gy + 7}) scale(${f.vat.s})">${VAT[m.vat]}</g>`).join('')}</svg>`; this.front.insertBefore(e, this.front.children[1]); }
-    this.npc = this.doi[0].p; Object.assign(this, { phase: 'intro', at: T + 1.7, ammo: GUN_AMMO, hatOn: true, cool: 0, tim: 3, dinh: 0, khoaBan: 0, lien: 0, ha: 0, prop: null, cap: null }); this.load(); this.veTim(); this.el.who.textContent = lv.trum ? 'Tướng cướp trăng đỏ' : `Còn ${lv.n} tay súng`; const noi = pick(this.doi).p; noi.say(lv.trum ? 'sungtrum' : 'sungnhom', {}, false);
-    this.tell(lv.trum ? 'Trận cuối: tướng cướp và hai tay súng!' : lv.nup ? 'Địch biết nấp! Chờ họ ló ra rồi bắn' : `${lv.n} tay súng cùng lúc! Thấy dấu ! thì núp`, 2.6);
+    this.npc = this.doi[0].p; Object.assign(this, { phase: 'intro', at: T + 1.7, ammo: GUN_AMMO, hatOn: true, cool: 0, tim: this.round ? this.tim : 3, dinh: 0, khoaBan: 0, lien: 0, ha: 0, prop: null, cap: null }); this.load(); this.veTim(); this.el.nup.style.display = lv.nup ? '' : 'none'; this.el.who.textContent = lv.trum ? 'Tướng cướp trăng đỏ' : `Còn ${lv.n} tay súng`; const noi = pick(this.doi).p; noi.say(lv.trum ? 'sungtrum' : 'sungnhom', {}, false);
+    
   },
   X_(x) { return this.rect[0] + x * this.k; },
   veTim() { this.el.tim.innerHTML = [0, 1, 2].map((i) => TIMSUNG(i < this.tim)).join(''); },
@@ -80,8 +89,9 @@ Object.assign(gun, {
   thaDoi(p, then) { if (p.khach) { emit('dust', 8, p.x, p.y - p.H * 0.4, p.H * 0.25); this.khach = this.khach.filter((q) => q !== p); p.remove(); } else this.release(p, then); },
   move(p, dt) {
     const f = this.man ? this.doi.find((q) => q.p === p) : null; if (!f) { if (this.man || this.phase === 'chon') { this.release(p, 'idle'); return; } gunGoc.move.call(this, p, dt); return; }
-    const u = this.k, H = p.H, ph = this.phase; p.y = this.rect[1] + f.gy * u; p.dir = -1; p.kick = approach(p.kick || 0, 0, 9, dt); let goal = this.X_(f.sx + (f.lech || 0)); if (f.vat && ph !== 'bonus' && !f.ra) goal = this.X_(f.nap ? f.vat.x : f.sx - 78 * f.vat.s);
-    const ox = p.x, sp = (ph === 'intro' ? 230 : f.vat ? 420 : 190) * u; p.x += clampTo(goal - p.x, -sp * dt, sp * dt); p.dist += Math.abs(p.x - ox); p.vx = 0; f.toi = Math.abs(goal - p.x) < 3; if (p.duelPose === 'walk' && f.toi) this.pose(p, 'duel');
+    const u = this.k, H = p.H, ph = this.phase; p.y = this.rect[1] + f.gy * u; p.dir = -1; p.kick = approach(p.kick || 0, 0, 9, dt); let goal = this.X_(f.sx + (f.lech || 0)); if (f.vat && ph !== 'bonus' && !f.ra) goal = this.X_(f.nap ? f.vat.x : f.sx - 78 * f.vat.s - Math.abs(f.lech || 0));
+    const ox = p.x, sp = (ph === 'intro' ? 230 : f.vat ? 420 : this.lv.toc || 190) * u * (f.st === 'ngam' && !f.vat ? 0.6 : 1); if (f.st === 'dau' || f.st === 'thua') goal = p.x; p.x += clampTo(goal - p.x, -sp * dt, sp * dt); p.dist += Math.abs(p.x - ox); p.vx = 0; f.toi = Math.abs(goal - p.x) < 3; if (p.duelPose === 'walk' && f.toi) this.pose(p, 'duel');
+    if (ph === 'dan' && !f.toi && f.hp > 0) p.y -= Math.abs(Math.sin(p.dist / (26 * u))) * 7 * u; // chạy né
     if (this.man === 2) p.y += Math.sin(T * 9 + f.i) * 1.6 * u; // tàu lắc
     const o = this.rect, len = ph === 'dan' && f.hp > 0; f.bar.style.transform = `translate(${p.x - o[0]}px, ${p.y - o[1] - p.ph * 1.2}px) translate(-50%, -100%)`; f.dau.style.display = len && f.st === 'ngam' ? '' : 'none'; f.dau.style.transform = `translate(${p.x - o[0]}px, ${p.y - o[1] - p.ph * 1.24 - (f.max > 1 ? 16 : 0)}px) translate(-50%, -100%) scale(${1 + Math.sin(T * 22) * 0.1})`;
     if (f.prop) { const up = p.duelPose === 'aimgun', w = H * 0.4; f.prop.style.display = p.duelPose === 'giveup' ? 'none' : ''; f.prop.style.transform = `translate(${p.x - H * 0.26 - o[0] - w * 0.33}px, ${p.y - H * 0.42 - o[1] - w * 0.3}px) scaleX(-1) rotate(${up ? -(p.kick || 0) * 40 : 65}deg)`; f.cap.style.display = f.mu ? '' : 'none'; f.cap.style.transform = `translate(${p.x - o[0] - H * 0.26}px, ${p.y - p.ph * 1.06 - o[1]}px)`; }
@@ -90,8 +100,8 @@ Object.assign(gun, {
   /* ---- Bắn nhau ---- */
   shoot(x, y) {
     if (this.phase === 'chon') { const e = [...this.el.chon.querySelectorAll('.cho')].find((q) => inEl(q, x, y)); if (e) this.chonMan(+e.dataset.i); return; }
-    if (!this.man || this.phase !== 'dan') { gunGoc.shoot.call(this, x, y); return; } if (T < this.cool || Math.hypot(x - this.hol.x, y - this.hol.y) < this.hol.r) return; if (this.ammo <= 0) { gunSound('click'); this.tell('Hết đạn! Đưa chuột về bao súng để nạp', 1.4); return; }
-    this.cool = T + 0.17; this.ammo--; this.kick = 1; this.load(); gunSound('pop'); const a = Math.atan2(y - this.pivot.y, x - this.pivot.x), L = 130 * this.k, hit = this.trungAi(x, y); this.corkFly(this.pivot.x + Math.cos(a) * L, this.pivot.y + Math.sin(a) * L, x, y, 1.5 * this.k, 0.6 * this.k, 0.08, hit || (() => emit('puff', 2, x, y, 6))); if (!this.ammo) this.tell('Hết đạn! Núp để nạp', 1.6);
+    if (!this.man || this.phase !== 'dan') { gunGoc.shoot.call(this, x, y); return; } if (T < this.cool || Math.hypot(x - this.hol.x, y - this.hol.y) < this.hol.r) return; if (this.ammo <= 0) { gunSound('click');  return; }
+    this.cool = T + 0.17; this.ammo--; this.kick = 1; this.load(); gunSound('pop'); const a = Math.atan2(y - this.pivot.y, x - this.pivot.x), L = 130 * this.k, hit = this.trungAi(x, y); this.corkFly(this.pivot.x + Math.cos(a) * L, this.pivot.y + Math.sin(a) * L, x, y, 1.5 * this.k, 0.6 * this.k, 0.08, hit || (() => emit('puff', 2, x, y, 6)));
   },
   trungAi(x, y) {
     if (this.lv.nup) for (const f of this.doi) { const s = f.vat.s * this.k, cx = this.X_(f.vat.x), cy = this.rect[1] + (f.gy + 7) * this.k; if (Math.abs(x - cx) < 92 * s && y > cy - 236 * s && y < cy) return () => { gunSound('click'); emit('puff', 3, x, y, 7); this.bang('Cộc!', x, y); }; }
@@ -104,12 +114,12 @@ Object.assign(gun, {
     const con = this.doi.filter((q) => q.hp > 0).length; this.el.who.textContent = con ? `Còn ${con} tay súng` : 'Sạch bóng!'; if (!con) { const tr = this.doi.find((q) => q.trum); (tr || f).p.say(tr ? 'sungtrumthua' : 'sungthua', {}, true); this.thangTran(); }
   },
   banTra(f) { // một tay súng nổ súng vào bạn
-    const p = f.p, cu = this.npc; this.npc = p; const m = this.muzzle(); this.npc = cu; const good = Math.random() < this.lv.acc, o = this.rect, u = this.k, nup = () => this.nupY < 0.45, tx = good ? this.pivot.x + rand(-60, 60) * u : this.pivot.x + pick([-1, 1]) * rand(230, 330) * u, ty = good ? o[3] - 60 * u : o[3] - rand(20, 200) * u; p.kick = 1; gunSound('npc'); emit('puff', 2, m.x, m.y, 5);
+    const p = f.p, cu = this.npc; this.npc = p; const m = this.muzzle(); this.npc = cu; const good = Math.random() < this.lv.acc, o = this.rect, u = this.k, nup = () => this.lv.nup && this.nupY < 0.45, tx = good ? this.pivot.x + rand(-60, 60) * u : this.pivot.x + pick([-1, 1]) * rand(230, 330) * u, ty = good ? o[3] - 60 * u : o[3] - rand(20, 200) * u; p.kick = 1; gunSound('npc'); emit('puff', 2, m.x, m.y, 5);
     this.corkFly(m.x, m.y, tx, ty, 0.5 * u, 4.4 * u, 0.32, () => { if (this.phase !== 'dan') return; if (nup()) { gunSound('click'); emit('puff', 4, this.pivot.x + rand(-60, 60) * u, o[3] - 110 * u, 14); if (good) this.bang('Cộc!', tx, ty - 50 * u); return; } if (!good || T < this.khien) { emit('puff', 3, tx, ty, 14); return; }
-      this.tim--; this.dinh++; this.khien = T + 1; this.veTim(); gunSound('hit'); this.shake(); this.bang('BỐP!', tx, ty - 60 * u); if (this.tim <= 0) this.thuaTran(); else this.tell(`Trúng đạn! Còn ${this.tim} tim`, 1.4); });
+      this.tim--; this.dinh++; this.khien = T + 1; this.veTim(); gunSound('hit'); this.shake(); this.bang('BỐP!', tx, ty - 60 * u); if (this.tim <= 0) this.thuaTran(); });
   },
-  thangTran() { const s = this.lv.sao, sach = !this.dinh; this.phase = 'win'; this.at = T + 2.6; this.stars += s + (sach ? 3 : 0); const p = this.doi[0].p; emit('text', 1, this.X_(780), this.rect[1] + 180 * this.k, 4, `+${s} ★`); this.tell(sach ? 'Thắng! Không dính phát nào, thưởng thêm 3 ★' : 'Thắng trận này rồi!', 2.4); emit('star', 10, p.x, p.y - p.H * 0.8, 60); },
-  thuaTran() { this.phase = 'lose'; this.at = T + 3.6; for (const f of this.doi) if (f.hp > 0) { f.ra = true; this.pose(f.p, 'dance'); } const c = this.doi.find((f) => f.hp > 0); if (c) c.p.say('sungthang', {}, false); this.tell(`Hết tim rồi! Bạn qua được ${this.round} trận`, 3.6); this.settle(true); },
+  thangTran() { const s = this.lv.sao, sach = !this.dinh; this.phase = 'win'; this.at = T + 2.6; this.stars += s + (sach ? 3 : 0); const p = this.doi[0].p; emit('text', 1, this.X_(780), this.rect[1] + 180 * this.k, 4, `+${s} ★`);  emit('star', 10, p.x, p.y - p.H * 0.8, 60); },
+  thuaTran() { this.phase = 'lose'; this.at = T + 3.6; for (const f of this.doi) if (f.hp > 0) { f.ra = true; this.pose(f.p, 'dance'); } const c = this.doi.find((f) => f.hp > 0); if (c) c.p.say('sungthang', {}, false);  this.settle(true); },
   settle(full) { if (!this.man) { gunGoc.settle.call(this, full); return; } if (this.saved) return; this.saved = true; wallet(this.stars); if (this.won) chibi.stat('sung_thang', this.won); if (full) { chibi.task('van', 'sung'); for (const p of pets) p.gain(3 + this.round); } },
   close(then) {
     const l = this.doi; this.doi = []; this.dangChon = false; const m = this.man, n = this.npc; if (m || !n) this.npc = null; for (const f of l) this.thaDoi(f.p, then); for (const p of [...this.khach]) this.thaDoi(p); this.vatEl = null; gunGoc.close.call(this, then); this.man = 0;
@@ -117,7 +127,7 @@ Object.assign(gun, {
 
   step(dt) {
     if (!this.on) return; const h = $('hud').children;
-    if (this.phase === 'chon') { h[0].textContent = 'Đấu súng'; h[1].textContent = '0 ★'; h[2].textContent = 'Bấm vào nơi bạn muốn thách đấu'; this.drawFront('chon', false, null, dt); return; }
+    if (this.phase === 'chon') { h[0].textContent = 'Đấu súng'; h[1].textContent = '0 ★'; this.drawFront('chon', false, null, dt); return; }
     if (!this.man) { gunGoc.step.call(this, dt); if (this.on && this.won > this.qua[0]) this.qua[0] = this.won; return; }
     if (this.doi.some((f) => !f.p.khach && !pets.includes(f.p))) { this.stop(); return; }
     for (const p of this.khach) { p.step(dt); p.draw(); } for (const f of this.doi) if (f.p.state !== 'duel') { this.npc = f.p; const l = this.lv; this.seat(f.p, { size: f.size, ground: f.gy }); if (this.prop) { this.prop.remove(); this.cap.remove(); this.prop = this.cap = null; } this.lv = l; this.npc = this.doi[0].p; }
@@ -127,23 +137,23 @@ Object.assign(gun, {
     if (f === 'intro') { if (T > this.at) this.phase = 'wait'; }
     else if (f === 'wait') { this.count(''); if (inn) { this.phase = 'count'; this.n = 3; this.at = T + 0.6; gunSound('tick'); } }
     else if (f === 'count') {
-      this.count(this.n); if (!inn) { this.count(''); this.phase = 'wait'; this.tell('Rút sớm rồi! Đếm lại nha', 1.6); } else if (T > this.at) { this.n--; this.at = T + 0.6; gunSound('tick'); if (!this.n) { this.phase = 'dan'; gunSound('go'); for (const q of this.doi) q.p.hideBubble(0); this.goAt = T; this.khien = T + 0.5; this.doi.forEach((q, i) => { q.st = 'nghi'; q.nap = !!q.vat; q.at = T + 1.3 + i * lv.cach + rand(0, 0.7); }); } }
+      this.count(this.n); if (!inn) { this.count(''); this.phase = 'wait'; this.bang('Rút sớm!', this.X_(620), this.rect[1] + 250 * this.k); } else if (T > this.at) { this.n--; this.at = T + 0.6; gunSound('tick'); if (!this.n) { this.phase = 'dan'; gunSound('go'); for (const q of this.doi) q.p.hideBubble(0); this.goAt = T; this.khien = T + 0.5; this.doi.forEach((q, i) => { q.st = 'nghi'; q.nap = !!q.vat; q.at = T + (q.vat ? 1.1 : 0.55) + i * lv.cach * 0.5 + rand(0, 0.35); }); } }
     } else if (f === 'dan') { this.count(T - this.goAt < 0.4 ? 'Rút!' : ''); for (const q of this.doi) this.nghiDich(q, lv); }
     else if (f === 'win') {
       this.count(''); for (const q of this.doi) if (q.p.duelPose === 'ouch' && T > q.at) this.pose(q.p, 'giveup');
-      if (T > this.at) { if (this.round === tran.length - 1) { this.phase = 'champ'; this.at = T + 4.4; for (const q of this.doi) { q.ra = true; this.pose(q.p, 'dance'); } this.qua[1] = Math.max(this.qua[1], this.man); chibi.stat('sung_doi', this.man); this.settle(true); this.tell(MAN[this.man].thang, 4.4); for (let i = 0; i < 5; i++) emit('star', 7, rand(this.rect[0], this.rect[2]), rand(this.rect[1], this.rect[3]), 70); }
+      if (T > this.at) { if (this.round === tran.length - 1) { this.phase = 'champ'; this.at = T + 4.4; for (const q of this.doi) { q.ra = true; this.pose(q.p, 'dance'); } this.qua[1] = Math.max(this.qua[1], this.man); chibi.stat('sung_doi', this.man); this.settle(true);  for (let i = 0; i < 5; i++) emit('star', 7, rand(this.rect[0], this.rect[2]), rand(this.rect[1], this.rect[3]), 70); }
         else if (lv.thuong) { const c = this.doi[lv.n - 1]; for (const q of this.doi) { q.ra = false; q.nap = false; this.pose(q.p, 'duel'); } if (this.vatEl) { this.vatEl.remove(); this.vatEl = null; } this.npc = c.p; c.mu = true; this.home = this.X_(c.sx); this.bonus(); } else { this.round++; this.vaoTran(); } }
     } else if (f === 'bonus') {
-      const p = this.npc; this.left -= dt; if (this.tossAt && T > this.tossAt) { this.tossAt = 0; this.pose(p, 'offer'); } if ((this.toss -= dt) <= 0 && this.left > 2) { this.throwBottle(); this.toss = rand(0.6, 0.95); } if (this.left <= 0) { this.phase = 'rest'; this.at = T + 1.4; this.tell(`Trúng ${this.got}/${this.thrown} chai`, 1.4); }
+      const p = this.npc; this.left -= dt; if (this.tossAt && T > this.tossAt) { this.tossAt = 0; this.pose(p, 'offer'); } if ((this.toss -= dt) <= 0 && this.left > 2) { this.throwBottle(); this.toss = rand(0.6, 0.95); } if (this.left <= 0) { this.phase = 'rest'; this.at = T + 1.4;  }
     } else if (f === 'rest') { if (T > this.at) { this.round++; this.vaoTran(); } }
     else if (T > this.at) { this.close(f === 'champ' ? 'dance' : 'happy'); return; }
-    h[0].textContent = f === 'bonus' || f === 'rest' ? 'Màn thưởng' : `${MAN[this.man].ten} ${this.round + 1}/${tran.length}`; h[1].textContent = `${this.stars} ★`; const nguy = f === 'dan' && this.doi.some((q) => q.hp > 0 && q.st === 'ngam');
-    h[2].textContent = T < this.noteTill ? this.note : f === 'wait' ? 'Đưa chuột vào bao súng để núp' : f === 'count' ? 'Giữ yên, chờ hiệu lệnh...' : f === 'bonus' ? `Còn ${Math.ceil(this.left)}s, trúng ${this.got}` : f === 'dan' ? (inn ? 'Đang núp, kéo chuột ra để bắn' : nguy ? 'Coi chừng, sắp bị bắn!' : 'Bắn đi!') : '...';
+    h[0].textContent = f === 'bonus' || f === 'rest' ? `Bắn chai ${Math.max(0, Math.ceil(this.left))}s` : `${MAN[this.man].ten} ${this.round + 1}/${tran.length}`; h[1].textContent = `${this.stars} ★`;
     this.drawFront(f === 'dan' ? 'fight' : f, inn, null, dt); this.el.nup.style.transform = `translate(${66 * this.k}px, ${this.rect[3] - this.rect[1] - 172 * this.k + this.nupY * 230 * this.k}px)`; this.canhDong(dt);
   },
   nghiDich(f, lv) { // mỗi tay súng: nghỉ (hoặc nấp), ngắm có dấu !, bắn, rồi lại nghỉ
     const p = f.p; if (f.st === 'thua') { if (T > f.at && p.duelPose === 'ouch') this.pose(p, 'giveup'); return; } if (f.st === 'dau') { if (T > f.at) { this.pose(p, 'duel'); f.nap = !!f.vat; f.st = 'nghi'; f.at = T + rand(0.4, 0.9); } return; }
-    if (f.st === 'nghi') { if (lv.di && p.every('di' + f.i, 1 / 60, 1.1)) f.lech = rand(-1, 1) * lv.di * (lv.n === 3 ? 0.7 : 1); if (T > f.at && T > this.khoaBan) { this.khoaBan = T + lv.cach; f.nap = false; f.st = 'ngam'; f.at = T + lv.aim * rand(0.92, 1.1) * (f.vat ? 1.25 : 1); f.no = f.trum ? 2 : 1; } }
+    if (f.vat) { if (f.nap) f.lech = rand(0, 34); } else if (lv.di && f.toi && T > (f.doi || 0)) { const cu = f.lech || 0; f.lech = (cu > 0 ? -1 : cu < 0 ? 1 : pick([-1, 1])) * rand(0.35, 1) * lv.di; f.doi = T + rand(0.05, 0.4); }
+    if (f.st === 'nghi') { if (T > f.at && T > this.khoaBan) { this.khoaBan = T + lv.cach; f.nap = false; f.st = 'ngam'; f.at = T + lv.aim * rand(0.92, 1.1) * (f.vat ? 1.25 : 1); f.no = f.trum ? 2 : 1; } }
     else if (f.st === 'ngam') { if (!f.vat || f.toi) this.pose(p, 'aimgun'); if (T > f.at) { this.banTra(f); if (--f.no > 0) f.at = T + 0.4; else { f.st = 'xong'; f.at = T + 0.42; } } }
     else if (f.st === 'xong' && T > f.at) { this.pose(p, 'duel'); f.nap = !!f.vat; f.st = 'nghi'; f.at = T + rand(...lv.gap); }
   },

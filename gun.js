@@ -89,7 +89,7 @@ const gun = {
     const u = this.k, hs = 150 * u; this.hol = { x: x + 100 * u, y: y + V - 92 * u, r: 66 * u }; this.pivot = { x: x + 262 * u, y: y + V + 4 * u };
     Object.assign(this.el.hol.style, { width: hs + 'px', transform: `translate(${25 * u}px, ${V - 160 * u}px)` }); Object.assign(this.el.ring.style, { width: 132 * u - 10 + 'px', height: 132 * u - 10 + 'px', left: 34 * u + 'px', top: V - 158 * u + 'px' });
     Object.assign(this.el.mine.style, { width: 90 * 2.9 * u + 'px', transformOrigin: `${30 * 2.9 * u}px ${30 * 2.9 * u}px` }); Object.assign(this.el.us.style, { left: '16px', top: '14px' });
-    $('hud').classList.add('on', 'wide'); this.enter();
+    $('hud').classList.add('on', 'gon'); this.enter();
   },
   inside(x, y) { const b = this.rect; return x > b[0] && x < b[2] && y > b[1] && y < b[3]; },
   holstered() { return Math.hypot(mouse.x - this.hol.x, mouse.y - this.hol.y) < this.hol.r; },
@@ -169,7 +169,7 @@ const gun = {
   },
   /* ---- Tính thưởng, dọn dẹp ---- */
   settle(full) { if (this.saved) return; this.saved = true; wallet(this.stars); if (this.won) { chibi.stat('sung_tran', this.won); chibi.stat('sung_thang', this.won); } if (full) { chibi.task('van', 'sung'); for (const p of pets) p.gain(3 + this.won); } },
-  close(then) { this.on = false; const p = this.npc; this.npc = null; if (p) this.release(p, then); for (const e of [this.stage, this.front]) if (e) e.remove(); this.stage = this.front = null; this.shots = []; $('big').classList.remove('on'); $('hud').classList.remove('on', 'wide'); },
+  close(then) { this.on = false; const p = this.npc; this.npc = null; if (p) this.release(p, then); for (const e of [this.stage, this.front]) if (e) e.remove(); this.stage = this.front = null; this.shots = []; $('big').classList.remove('on'); $('hud').classList.remove('on', 'gon'); },
   stop() { if (!this.on) return; this.settle(false); this.close('idle'); },
   count(s) { const b = $('big'); b.textContent = s; b.classList.toggle('on', !!s); },
   step(dt) {
@@ -192,8 +192,7 @@ const gun = {
       if (this.left <= 0) { this.phase = 'rest'; this.at = T + 1.4; this.tell(`Trúng ${this.got}/${this.thrown} chai`, 1.4); }
     } else if (f === 'rest') { if (T > this.at) { this.round++; this.enter(); } }
     else if (T > this.at) { this.close(f === 'champ' ? 'dance' : 'happy'); return; }
-    h[0].textContent = f === 'bonus' || f === 'rest' ? 'Màn thưởng' : `Trận ${this.round + 1}/${GUN_LV.length}`; h[1].textContent = `${this.stars} ★`;
-    h[2].textContent = T < this.noteTill ? this.note : f === 'wait' ? 'Đưa chuột vào bao súng ở góc trái' : f === 'count' ? 'Giữ yên, chờ hiệu lệnh...' : f === 'bonus' ? `Còn ${Math.ceil(this.left)}s, trúng ${this.got}` : f === 'fight' ? 'Bắn!' : '...';
+    h[0].textContent = f === 'bonus' || f === 'rest' ? `Bắn chai ${Math.max(0, Math.ceil(this.left))}s` : `Trận ${this.round + 1}/${GUN_LV.length}`; h[1].textContent = `${this.stars} ★`;
     this.drawFront(f, inn, p, dt);
   },
   stepShots(dt) {
