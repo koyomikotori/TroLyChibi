@@ -5,7 +5,7 @@ class Thu {
   constructor(id, i) {
     this.id = id; this.D = THU[id]; this.i = i; this.dir = 1; this.x = pets[0] ? pets[0].x : innerWidth / 2; this.y = 0; this.st = 'dung'; this.since = T; this.until = T + 2; this.dist = 0; this.v = 0; this.vuotAt = -9; this.vuotN = 0; this.nap = 0; this.nhay = 0; this.pha = rand(0, 9);
     const e = this.el = document.createElement('div'); e.className = 'thu'; e.innerHTML = `<svg width="1" height="1" stroke="#33304a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g class="ca2">${this.D.ve}</g></svg>`; document.body.append(e); this.all = e.querySelector('.ca2');
-    this.b = {}; for (const k of ['duoi', 'than', 'dau', 'tai', 'canh', 's1', 's2', 't1', 't2']) { const q = e.querySelector('.' + k); if (q) this.b[k] = [q, +q.dataset.x || 0, +q.dataset.y || 0]; }
+    this.b = {}; for (const k of ['duoi', 'than', 'dau', 'tai', 'canh', 'thungoi', 'thunam', 's1', 's2', 't1', 't2']) { const q = e.querySelector('.' + k); if (q) this.b[k] = [q, +q.dataset.x || 0, +q.dataset.y || 0]; }
   }
   get S() { return cfg.chieuCao / 300 * 0.92; }
   set(st, s = 3) { this.st = st; this.since = T; this.until = T + s; }
@@ -50,8 +50,8 @@ class Thu {
       const w = this.dist / (this.S * (this.chay ? 17 : 11));
       if (k === 'chay') { const a = this.chay ? 40 : 27; if (this.chay) chan(sin(w) * a, sin(w + 0.6) * a, -sin(w) * a, -sin(w + 0.6) * a); else chan(sin(w) * a, -sin(w) * a, -sin(w) * a, sin(w) * a); y = Math.abs(sin(w)) * (this.chay ? 7 : 2.5); R = this.chay ? sin(w * 2 + 0.6) * -4 : 0; P.dau = [sin(w * 2) * 2.4, 0, Math.abs(sin(w)) * -1.5]; P.canh = [-18 + sin(t * 14) * 16]; P.duoi[0] += this.chay ? 14 : 0; }
       else { const q = (this.dist / (this.S * (k === 'nhay' ? 82 : 66))) % 1, a = sin(q * Math.PI); y = a * (k === 'nhay' ? 26 : 22); if (k === 'nhay') { R = (0.5 - q) * -26; P.s2 = [(0.5 - q) * -50]; P.t1 = [q < 0.5 ? -40 * a : 30 * a]; P.t2 = [q < 0.5 ? -52 * a : 22 * a]; P.tai = [-26 * a]; } else { sy = 0.8 + a * 0.34; sx = 1 / sy ** 0.7; } }
-    } else if (st === 'ngoi') { const q = Math.min(1, u / 0.25); if (k === 'chay') { P.than = [-24 * q, 2 * q, 5 * q]; P.s1 = P.s2 = [0, 6 * q, 0, 1 + 0.15 * q, 1 - 0.35 * q]; P.dau = [P.dau[0], -9 * q, -7 * q]; P.canh = [-20 * q, -2 * q, 2 * q]; P.duoi = [P.duoi[0] - 22 * q, 6 * q, 20 * q]; P.t1 = P.t2 = [0, -3 * q, 0]; } else if (k === 'nhay') P.dau = [P.dau[0] + (u % 5 > 3.6 ? 10 : 0), -4 * q, 0]; }
-    else if (st === 'nam' || st === 'ngu') { const q = Math.min(1, u / 0.35), z = st === 'ngu' ? 1 : 0; if (k === 'chay') { bo(q); P.dau = [(z ? 8 : 0) * q + P.dau[0] * (1 - z), 4 * q, (z ? 25 : 14) * q + br * 0.6]; P.duoi[0] = z ? -26 * q : P.duoi[0]; } else if (k === 'nhay') { P.dau = [z * 6 * q, 2 * q, (z ? 15 : 7) * q + br]; P.tai = [-62 * q * (z || 0.6)]; } else { sy = 1 - 0.16 * q + br * 0.03; sx = 1 / sy; } if (z) mat = 'nham'; }
+    } else if (st === 'ngoi') { const q = Math.min(1, u / 0.25); if (k === 'chay') { sy = 0.86 + 0.14 * q + br * 0.012; P.dau = [P.dau[0], -11, -14 + br * 0.6]; P.canh = [P.canh[0] - 6, -2, -4]; P.duoi = [P.duoi[0], this.id === 'rong' ? 2 : 6, { meo: 27, cho: 28, cao: 22, rong: 17 }[this.id]]; } else if (k === 'nhay') P.dau = [P.dau[0] + (u % 5 > 3.6 ? 10 : 0), -4 * q, 0]; }
+    else if (st === 'nam' || st === 'ngu') { const q = Math.min(1, u / 0.35), z = st === 'ngu' ? 1 : 0; if (k === 'chay') { sy = 0.88 + 0.12 * q + br * 0.012; bo(1); P.dau = [(z ? 8 : 0) * q + P.dau[0] * (1 - z), 4 * q, (z ? 25 : 14) * q + br * 0.6]; P.duoi[0] = z ? -26 * q : P.duoi[0]; } else if (k === 'nhay') { P.dau = [z * 6 * q, 2 * q, (z ? 15 : 7) * q + br]; P.tai = [-62 * q * (z || 0.6)]; } else { sy = 1 - 0.16 * q + br * 0.03; sx = 1 / sy; } if (z) mat = 'nham'; }
     else if (st === 'vuot') { mat = 'cuoi'; const m = sin(t * 8); if (k === 'chay') { P.dau = [m * 5, 2, 3]; P.duoi = [sin(t * 16) * 16]; P.than = [0, 0, 1.5]; } else if (k === 'nhay') { P.dau = [m * 5, 0, 3]; P.tai = [-20 + m * 8]; } else { sy = 0.9 + m * 0.07; sx = 1 / sy; } }
     else if (st === 'an') { const m = Math.max(0, sin(t * 13)); mat = u > 1.5 ? 'cuoi' : mat; if (k === 'nay') { sy = 0.92 + m * 0.12; sx = 1 / sy; } else P.dau = [10 + m * 7, 5, 12 + m * 3]; }
     else if (st === 'tro') {
@@ -68,7 +68,7 @@ class Thu {
       else if (a === 'lua') { const m = u > 0.6 && u < 1.6; R = m ? -5 : 0; P.dau = [u < 0.6 ? -14 * u / 0.6 : m ? 6 + sin(t * 40) * 1.5 : 0]; P.canh = [-26]; mat = m ? 'cuoi' : 'mo'; }
       else if (a === 'bay') { const q = Math.min(1, u / 0.6, Math.max(0, (this.until - T) / 0.5)); y = 66 * q * q * (3 - 2 * q) + sin(t * 5) * 5 * q; P.canh = [-24 + sin(t * 26) * 34]; chan(24 * q, 30 * q, 20 * q, 26 * q); R = -6 * q; mat = 'cuoi'; }
     }
-    this.y = Math.max(0, y) * this.S; for (const n in this.b) this.dat(n, ...P[n]); if (mat !== this.mat) { this.mat = mat; this.el.dataset.mat = mat; }
+    this.y = Math.max(0, y) * this.S; const ng = k !== 'chay' ? '' : st === 'ngoi' ? 'thungoi' : st === 'nam' || st === 'ngu' ? 'thunam' : ''; if (ng !== this.ng) { this.ng = ng; for (const n of ['than', 's1', 's2', 't1', 't2', 'thungoi', 'thunam']) if (this.b[n]) this.b[n][0].setAttribute('display', (n.startsWith('thu') ? n === ng : !ng) ? 'inline' : 'none'); } for (const n in this.b) if (P[n]) this.dat(n, ...P[n]); if (mat !== this.mat) { this.mat = mat; this.el.dataset.mat = mat; }
     const g = k === 'nay' ? 0 : -34; this.all.setAttribute('transform', `translate(${(ox * this.dir).toFixed(1)} ${(-y + oy).toFixed(2)}) scale(${(this.dir * flip * sx).toFixed(3)} ${sy.toFixed(3)}) translate(0 ${g}) rotate(${R.toFixed(2)}) translate(0 ${-g})`); this.el.style.transform = `translate(${this.x}px, ${FLOOR()}px) scale(${this.S})`;
   }
 
